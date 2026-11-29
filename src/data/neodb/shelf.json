@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-14T00:53:53.896Z",
+  "syncedAt": "2026-11-29T01:19:44.844Z",
   "source": "https://neodb.social",
   "shelves": {
     "progress": [
@@ -41,6 +41,18 @@
       }
     ],
     "complete": [
+      {
+        "createdTime": "2026-11-28T14:09:42.973Z",
+        "comment": "",
+        "ratingGrade": 9,
+        "item": {
+          "uuid": "1vsedg65CG0GhS8EpZB5K7",
+          "url": "https://neodb.social/movie/1vsedg65CG0GhS8EpZB5K7",
+          "category": "movie",
+          "title": "Love Letter",
+          "cover": "https://neodb.social/m/item/doubanmovie/2026/10/08/953fabea-d26e-4775-a2bc-6e817f89c768.webp"
+        }
+      },
       {
         "createdTime": "2026-10-30T16:42:16.276Z",
         "comment": "",
@@ -3893,18 +3905,6 @@
           "category": "movie",
           "title": "PicNic",
           "cover": "https://neodb.social/m/movie/2021/09/163587f516-89e0-47d7-91f9-b4b259524f91.jpg"
-        }
-      },
-      {
-        "createdTime": "2024-12-14T13:52:01.082Z",
-        "comment": "",
-        "ratingGrade": null,
-        "item": {
-          "uuid": "1vsedg65CG0GhS8EpZB5K7",
-          "url": "https://neodb.social/movie/1vsedg65CG0GhS8EpZB5K7",
-          "category": "movie",
-          "title": "Love Letter",
-          "cover": "https://neodb.social/m/item/doubanmovie/2026/10/08/953fabea-d26e-4775-a2bc-6e817f89c768.webp"
         }
       },
       {
