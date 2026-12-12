@@ -2,7 +2,7 @@
 title: 飞书同步探针
 description: ''
 publishedAt: '2026-12-13T00:56:36+08:00'
-updatedAt: '2026-12-13T01:07:26+08:00'
+updatedAt: '2026-12-13T01:13:43+08:00'
 category: Life
 subcategories: []
 tags:
@@ -35,3 +35,5 @@ console.log(a);
 > 引用一行
 
 ![](./assets/D4QebucfqoJ878xbJtqcvXpCngd.png)
+
+第二段：增量同步验证。
