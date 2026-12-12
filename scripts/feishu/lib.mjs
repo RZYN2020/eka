@@ -1,0 +1,209 @@
+import { createHash } from 'node:crypto';
+import matter from 'gray-matter';
+
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const MAX_SLUG_LENGTH = 80;
+
+const ZERO_WIDTH_PATTERN = /[\u200b\u200c\u2060\ufeff]/g;
+const TITLE_LINE_PATTERN = /^<title>[\s\S]*?<\/title>[ \t]*\r?\n?/;
+const METADATA_BLOCK_PATTERN = /^```(?:ya?ml)[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*(?:\r?\n|$)/;
+const IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+const FEISHU_FILE_URL_PATTERN = /https?:\/\/[^/\s)]*(?:feishu|larksuite)[^/\s)]*\/file\/([A-Za-z0-9_-]+)/g;
+const SHANGHAI_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+	timeZone: 'Asia/Shanghai',
+	year: 'numeric',
+	month: '2-digit',
+	day: '2-digit',
+	hour: '2-digit',
+	minute: '2-digit',
+	second: '2-digit',
+	hour12: false,
+});
+
+export function normalizeSlug(value) {
+	return String(value ?? '')
+		.normalize('NFKC')
+		.trim()
+		.toLowerCase()
+		.replace(/[\s_]+/g, '-')
+		.replace(/[^a-z0-9-]+/g, '-')
+		.replace(/-{2,}/g, '-')
+		.replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Article slug: the `slug` written in the Feishu metadata block wins, otherwise
+ * a stable token-derived fallback keeps URLs and file names deterministic.
+ */
+export function resolveSlug(metadata, docToken) {
+	const token = normalizeSlug(docToken);
+	const authored =
+		typeof metadata?.slug === 'string'
+			? metadata.slug
+			: typeof metadata?.urlname === 'string'
+				? metadata.urlname
+				: '';
+	const candidates = [];
+	if (authored && normalizeSlug(authored) !== token) candidates.push(normalizeSlug(authored));
+	if (token) candidates.push(`feishu-${token}`);
+
+	for (const candidate of candidates) {
+		if (candidate.length > 0 && candidate.length <= MAX_SLUG_LENGTH && SLUG_PATTERN.test(candidate)) {
+			return candidate;
+		}
+	}
+
+	throw new Error(
+		`无法为文档 ${docToken || '(未知)'} 生成合法 slug（候选：${candidates.join(', ') || '无'}）。` +
+			'请在文档顶部的 yaml 代码块里写 slug: my-post（小写字母、数字、连字符）。',
+	);
+}
+
+function formatShanghai(date) {
+	const parts = Object.fromEntries(
+		SHANGHAI_FORMATTER.formatToParts(date).map(({ type, value }) => [type, value]),
+	);
+	return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}+08:00`;
+}
+
+export function formatShanghaiDate(seconds) {
+	const value = Number(seconds);
+	if (!Number.isFinite(value) || value <= 0) {
+		throw new Error(`飞书返回的时间戳不可用：${seconds}`);
+	}
+	return formatShanghai(new Date(value * 1000));
+}
+
+export function toIso(value, label = '时间') {
+	if (value === undefined || value === null || value === '') return undefined;
+	if (value instanceof Date) {
+		if (Number.isNaN(value.getTime())) throw new Error(`${label} 不是合法时间`);
+		return formatShanghai(value);
+	}
+	const text = String(value).trim();
+	if (!text) return undefined;
+	if (Number.isNaN(new Date(text).getTime())) throw new Error(`${label} 不是合法时间：${text}`);
+	return text;
+}
+
+export function asArray(value) {
+	if (value === undefined || value === null || value === '') return [];
+	const items = Array.isArray(value) ? value : String(value).split(/[,，]/);
+	return items.map((item) => String(item ?? '').trim()).filter(Boolean);
+}
+
+export function toBoolean(value, fallback) {
+	if (value === undefined || value === null || value === '') return fallback;
+	if (typeof value === 'boolean') return value;
+	return ['true', '1', 'yes', 'on'].includes(String(value).trim().toLowerCase());
+}
+
+export function toNumber(value, fallback) {
+	if (value === undefined || value === null || value === '') return fallback;
+	const parsed = Number(value);
+	return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+export function isBlankBody(body) {
+	const text = String(body ?? '').replace(ZERO_WIDTH_PATTERN, '');
+	return text.replace(/\s+/g, '') === '';
+}
+
+/**
+ * Structural pages (a category page created from a title, a draft that only has
+ * headings) must not become posts. An article that is nothing but headings and no
+ * text or image is treated as a placeholder.
+ */
+export function isPlaceholderBody(body, title) {
+	if (!String(title ?? '').trim()) return false;
+	const source = String(body ?? '');
+	if (/!\[[^\]]*\]\(/.test(source)) return false;
+	return source.replace(/^#{1,6}[ \t]+.*$/gm, '').replace(/\s+/g, '') === '';
+}
+
+export function stripTitleLine(markdown) {
+	return String(markdown ?? '')
+		.replace(TITLE_LINE_PATTERN, '')
+		.replace(/^\s*\n/, '');
+}
+
+/**
+ * Metadata lives in a yaml code block at the top of the Feishu document. It is
+ * the only block type Feishu never rewrites, so it survives export verbatim.
+ */
+export function takeMetadataBlock(markdown) {
+	const match = String(markdown ?? '').match(METADATA_BLOCK_PATTERN);
+	if (!match) return { metadata: {}, body: String(markdown ?? '') };
+	let metadata;
+	try {
+		metadata = matter(`---\n${match[1]}\n---\n`).data ?? {};
+	} catch (error) {
+		throw new Error(
+			`文档顶部的 yaml 代码块解析失败：${error instanceof Error ? error.message : String(error)}。` +
+				'请确认它是最前面的一段、语言标记为 yaml，且缩进正确。',
+			{ cause: error },
+		);
+	}
+	return {
+		metadata: typeof metadata === 'object' ? metadata : {},
+		body: String(markdown)
+			.slice(match[0].length)
+			.replace(/^\s*\n/, ''),
+	};
+}
+
+export function renderArticle(data, body) {
+	const text = String(body ?? '').replace(/\r\n/g, '\n');
+	const normalized = `${text.replace(/^[ \t]*\n+/, '').replace(/\s+$/, '')}\n`;
+	const frontMatter = Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined));
+	return matter.stringify(normalized, frontMatter);
+}
+
+export function hashContent(content) {
+	return `sha256:${createHash('sha256').update(String(content)).digest('hex')}`;
+}
+
+export function imageTokens(body) {
+	const tokens = new Set();
+	for (const match of String(body).matchAll(IMAGE_PATTERN)) {
+		const url = match[2];
+		FEISHU_FILE_URL_PATTERN.lastIndex = 0;
+		const fileMatch = FEISHU_FILE_URL_PATTERN.exec(url);
+		if (fileMatch) tokens.add(fileMatch[1]);
+	}
+	return tokens;
+}
+
+export function rewriteFeishuImages(body, mapping) {
+	return String(body).replace(FEISHU_FILE_URL_PATTERN, (url, token) => mapping.get(token) ?? url);
+}
+
+export function imageExtension(contentType, buffer) {
+	const type = String(contentType ?? '')
+		.split(';')[0]
+		.trim()
+		.toLowerCase();
+	const byType = {
+		'image/png': 'png',
+		'image/jpeg': 'jpg',
+		'image/jpg': 'jpg',
+		'image/gif': 'gif',
+		'image/webp': 'webp',
+		'image/svg+xml': 'svg',
+		'image/bmp': 'bmp',
+		'image/avif': 'avif',
+	};
+	if (byType[type]) return byType[type];
+
+	const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array();
+	if (bytes[0] === 0x89 && bytes[1] === 0x50) return 'png';
+	if (bytes[0] === 0xff && bytes[1] === 0xd8) return 'jpg';
+	if (bytes[0] === 0x47 && bytes[1] === 0x49) return 'gif';
+	if (bytes[0] === 0x52 && bytes[1] === 0x49) return 'webp';
+	return 'bin';
+}
+
+export function findPathEntry(pathsConfig, titles) {
+	if (!titles.length) return pathsConfig?.root ?? null;
+	return pathsConfig?.paths?.[titles.join('/')] ?? pathsConfig?.root ?? null;
+}

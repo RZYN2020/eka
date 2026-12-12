@@ -63,6 +63,21 @@ GitHub Actions 会在每天北京时间 04:20 运行同一同步，并在数据�
 `shelf.json`。仓库需要配置只读的 `NEODB_ACCESS_TOKEN` Actions secret；
 提交会触发 Cloudflare Pages 的 Git 部署。
 
+## 飞书知识库同步
+
+文章也可以写在飞书知识库 `Blog` 的「文章」页面下，由
+`scripts/sync-feishu.mjs` 单向同步到 `src/content/writing/`：飞书是唯一内容源，
+仓库里的文章是产物，不会被写回飞书。
+
+```sh
+pnpm sync:feishu
+```
+
+写作约定（yaml 代码块元数据、目录即分类、图片本地化、3 MiB 预算）和回退方式
+见 `docs/feishu-sync.md`。定时任务 `.github/workflows/feishu-sync.yml` 每天
+北京时间 00:00 运行，提交后照常触发 Cloudflare Pages 部署；同步失败或仓库里的
+同步文章被手改时会报错而不是覆盖。
+
 ## Terminal Easter egg
 
 Cloudflare Pages Functions 会为终端客户端提供纯文本首页：

@@ -15,6 +15,7 @@
 | Change                     | Minimum validation                                |
 | -------------------------- | ------------------------------------------------- |
 | Article text/frontmatter   | `pnpm check && pnpm verify:fast`                  |
+| Feishu sync config/scripts | `pnpm verify:fast`                                |
 | Shared component or CSS    | format, lint, check, build, full verify           |
 | Article visual effect      | full verify plus desktop/mobile screenshot review |
 | Map data or runtime        | full verify and `pnpm check:map`                  |

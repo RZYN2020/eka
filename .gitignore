@@ -32,3 +32,6 @@ log/app.log
 # Added by CJADK
 .codex/
 .claude/
+
+# Feishu sync credentials (local only)
+.elog.env

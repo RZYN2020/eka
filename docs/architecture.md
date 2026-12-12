@@ -4,7 +4,10 @@ Eka is a static Astro publication. The repository has one content source and kee
 
 ## Main boundaries
 
-- `src/content/writing/`: articles and their presentation metadata.
+- `src/content/writing/`: articles and their presentation metadata. Articles may
+  also be synced from the Feishu `Blog` wiki by `scripts/sync-feishu.mjs`; those
+  keep their images in `src/content/writing/<slug>/assets/` and a `feishu:`
+  marker in front matter.
 - `src/content.config.ts`: the authoritative writing schema.
 - `src/layouts/`: page composition; layouts must not contain article-slug special cases.
 - `src/components/`: reusable Astro UI. Article decorations live under `components/effects/`.

@@ -14,6 +14,7 @@
 		"preview": "astro preview",
 		"astro": "astro",
 		"sync:neodb": "node --env-file-if-exists=.env scripts/sync-neodb.mjs",
+		"sync:feishu": "node scripts/sync-feishu.mjs",
 		"optimize:geojson": "node scripts/optimize-geojson.mjs",
 		"check": "astro check",
 		"format": "node scripts/format.mjs --write",

@@ -1,0 +1,106 @@
+const BASE_URL = 'https://open.feishu.cn/open-apis';
+
+export class FeishuError extends Error {
+	constructor(message, { code, status } = {}) {
+		super(message);
+		this.name = 'FeishuError';
+		this.code = code;
+		this.status = status;
+	}
+}
+
+function buildUrl(path, query) {
+	const url = new URL(`${BASE_URL}${path}`);
+	for (const [key, value] of Object.entries(query ?? {})) {
+		if (value === undefined || value === null || value === '') continue;
+		url.searchParams.set(key, String(value));
+	}
+	return url;
+}
+
+async function fetchTenantToken(appId, appSecret) {
+	const response = await fetch(`${BASE_URL}/auth/v3/tenant_access_token/internal`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ app_id: appId, app_secret: appSecret }),
+	});
+	const payload = await response.json().catch(() => ({}));
+	if (payload.code !== 0 || !payload.tenant_access_token) {
+		throw new FeishuError(
+			`获取 tenant_access_token 失败（code=${payload.code ?? response.status}）：${payload.msg ?? '未知错误'}`,
+			{ code: payload.code, status: response.status },
+		);
+	}
+	return payload.tenant_access_token;
+}
+
+export async function createFeishuClient({ appId, appSecret }) {
+	const token = await fetchTenantToken(appId, appSecret);
+	const authHeaders = { Authorization: `Bearer ${token}` };
+
+	async function requestJson(path, { method = 'GET', query, body } = {}) {
+		const response = await fetch(buildUrl(path, query), {
+			method,
+			headers: {
+				...authHeaders,
+				...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+			},
+			body: body === undefined ? undefined : JSON.stringify(body),
+		});
+		const payload = await response.json().catch(() => ({}));
+		if (!response.ok || payload.code !== 0) {
+			throw new FeishuError(
+				`飞书接口失败 ${method} ${path}（code=${payload.code ?? response.status}）：${payload.msg ?? '未知错误'}`,
+				{ code: payload.code, status: response.status },
+			);
+		}
+		return payload;
+	}
+
+	async function requestBinary(path, { query } = {}) {
+		const response = await fetch(buildUrl(path, query), { headers: authHeaders });
+		if (!response.ok) {
+			const text = await response.text().catch(() => '');
+			throw new FeishuError(
+				`飞书文件下载失败 GET ${path}（status=${response.status}）：${text.slice(0, 200)}`,
+				{ status: response.status },
+			);
+		}
+		return {
+			buffer: Buffer.from(await response.arrayBuffer()),
+			contentType: response.headers.get('content-type') ?? '',
+		};
+	}
+
+	async function listNodes(spaceId, parentNodeToken) {
+		const items = [];
+		let pageToken;
+		do {
+			const payload = await requestJson(`/wiki/v2/spaces/${spaceId}/nodes`, {
+				query: { parent_node_token: parentNodeToken, page_size: 50, page_token: pageToken },
+			});
+			const data = payload.data ?? {};
+			items.push(...(data.items ?? []));
+			pageToken = data.has_more ? data.page_token : undefined;
+		} while (pageToken);
+		return items;
+	}
+
+	async function fetchMarkdown(documentToken) {
+		const payload = await requestJson(`/docs_ai/v1/documents/${documentToken}/fetch`, {
+			method: 'POST',
+			body: { format: 'markdown' },
+		});
+		const content = payload.data?.document?.content;
+		if (typeof content !== 'string') {
+			throw new FeishuError(`读取文档 markdown 失败：${documentToken}`);
+		}
+		return content;
+	}
+
+	async function downloadMedia(fileToken) {
+		return requestBinary(`/drive/v1/medias/${fileToken}/download`);
+	}
+
+	return { token, listNodes, fetchMarkdown, downloadMedia };
+}

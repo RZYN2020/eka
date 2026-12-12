@@ -47,14 +47,12 @@ for (const [relativePath, limit] of [
 	}
 }
 
-const duplicateCandidates = [
-	...(await walk(path.join(root, 'src/content/writing'))).filter((file) =>
-		/\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(file),
-	),
-	...(await walk(path.join(root, 'public/content-assets'))).filter((file) =>
-		/\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(file),
-	),
-];
+// Article assets under src/content/writing may legitimately repeat: the same
+// image pasted into two Feishu documents is synced into two article folders.
+// Duplicate detection therefore only guards the hand-maintained public assets.
+const duplicateCandidates = (await walk(path.join(root, 'public/content-assets'))).filter((file) =>
+	/\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(file),
+);
 const assetsByDigest = new Map();
 for (const file of duplicateCandidates) {
 	const digest = createHash('sha256')
