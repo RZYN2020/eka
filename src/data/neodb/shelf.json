@@ -1,20 +1,8 @@
 {
-  "syncedAt": "2026-12-10T08:50:57.548Z",
+  "syncedAt": "2026-12-12T10:33:14.581Z",
   "source": "https://neodb.social",
   "shelves": {
     "progress": [
-      {
-        "createdTime": "2026-12-05T14:34:57.179Z",
-        "comment": "",
-        "ratingGrade": 10,
-        "item": {
-          "uuid": "0aGSBoXRjlhchJ39O7cAY2",
-          "url": "https://neodb.social/movie/0aGSBoXRjlhchJ39O7cAY2",
-          "category": "movie",
-          "title": "Braveheart",
-          "cover": "https://neodb.social/m/movie/2021/09/1337f72dcd-906b-4ef6-8d1d-a32e0a52df27.jpg"
-        }
-      },
       {
         "createdTime": "2026-09-28T15:54:12.899Z",
         "comment": "",
@@ -53,6 +41,18 @@
       }
     ],
     "complete": [
+      {
+        "createdTime": "2026-12-09T14:00:00Z",
+        "comment": "",
+        "ratingGrade": 10,
+        "item": {
+          "uuid": "0aGSBoXRjlhchJ39O7cAY2",
+          "url": "https://neodb.social/movie/0aGSBoXRjlhchJ39O7cAY2",
+          "category": "movie",
+          "title": "Braveheart",
+          "cover": "https://neodb.social/m/movie/2021/09/1337f72dcd-906b-4ef6-8d1d-a32e0a52df27.jpg"
+        }
+      },
       {
         "createdTime": "2026-11-28T14:09:42.973Z",
         "comment": "",
