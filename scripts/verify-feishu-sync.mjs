@@ -186,6 +186,10 @@ expect(workflow.includes('pnpm sync:feishu'), 'feishu-sync.yml 未运行 pnpm sy
 expect(workflow.includes('secrets.FEISHU_APP_ID'), 'feishu-sync.yml 未注入 FEISHU_APP_ID。');
 expect(workflow.includes('pnpm verify:fast'), 'feishu-sync.yml 缺少 verify:fast 门禁。');
 expect(workflow.includes('pnpm build'), 'feishu-sync.yml 缺少 build 门禁。');
+expect(
+	workflow.indexOf('pnpm build') < workflow.indexOf('pnpm verify:fast'),
+	'feishu-sync.yml 必须先 build 再 verify:fast（verify 依赖 dist 产物）。',
+);
 
 const gitignore = await fs.readFile(path.join(root, '.gitignore'), 'utf8');
 expect(gitignore.includes('.elog.env'), '.gitignore 未忽略 .elog.env。');

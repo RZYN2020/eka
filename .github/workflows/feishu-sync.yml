@@ -44,11 +44,11 @@ jobs:
       - name: Sync Feishu wiki documents
         run: pnpm sync:feishu
 
-      - name: Validate content
-        run: pnpm verify:fast
-
       - name: Build site for validation
         run: pnpm build
+
+      - name: Validate content
+        run: pnpm verify:fast
 
       - name: Commit synced content
         run: |
