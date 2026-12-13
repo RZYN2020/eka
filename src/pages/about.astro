@@ -10,9 +10,11 @@ if (!aboutPage) {
 	);
 }
 const { Content } = await render(aboutPage);
+const aboutDescription =
+	aboutPage.data.description || '关于 Eka：一个在北京写代码、怀念南京，也把博客当作铁盒子的人。';
 ---
 
-<BaseLayout title="About" description="关于 Eka：一个在北京写代码、怀念南京，也把博客当作铁盒子的人。">
+<BaseLayout title="About" description={aboutDescription}>
 	<section class="about-panel">
 		<header class="page-heading about-heading">
 			<h1>About</h1>

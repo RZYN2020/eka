@@ -1,5 +1,5 @@
 // Categories come from the Feishu wiki tree; form tags stay hand-written.
-export { categories } from './taxonomy.generated.js';
+export { categories } from '../generated/taxonomy.js';
 
 export const formTags = [
 	'Book',

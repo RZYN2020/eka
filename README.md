@@ -21,10 +21,7 @@ pnpm exec astro dev --background
 
 Use `pnpm exec astro dev status`, `pnpm exec astro dev logs`, and `pnpm exec astro dev stop` to manage the background server.
 
-文章的唯一编辑源是飞书知识库（见下文「飞书知识库同步」）；
-`src/content/writing/` 与 `src/config/taxonomy.generated.js` 都是同步产物。
-如果停用同步，仓库仍然是一个普通的 Astro Markdown 博客，可以直接手写文章，
-只是需要自行维护分类文件。历史站点迁移已经完成。
+文章、站点信息、About 正文和本 README 的唯一编辑源都是飞书知识库（见下文「飞书知识库同步」）；`src/content/writing/`、`src/content/pages/` 与 `src/generated/` 都是同步产物。如果停用同步，仓库仍然是一个普通的 Astro Markdown 博客，可以直接手写文章，只是需要自行维护分类与站点配置文件。历史站点迁移已经完成。
 
 ## 博客历史
 

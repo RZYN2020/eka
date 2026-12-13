@@ -1,13 +1,13 @@
-import siteGenerated from './site.generated.json';
+import { siteContent } from '../generated/site.js';
 
 // 首页 “Latest writing” 默认只显示这个分类；设为 null 显示全部。
 const homeWritingCategory: string | null = 'Tech';
 
 export const site = {
 	url: 'https://yongzhen.space',
-	title: siteGenerated.title,
-	fullTitle: siteGenerated.fullTitle,
-	description: siteGenerated.description,
+	title: siteContent.title,
+	fullTitle: siteContent.fullTitle,
+	description: siteContent.description,
 	home: {
 		category: homeWritingCategory,
 	},

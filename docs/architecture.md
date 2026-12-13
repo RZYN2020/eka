@@ -8,6 +8,10 @@ Eka is a static Astro publication. The repository has one content source and kee
   `Blog` wiki is mirrored into this directory by `scripts/sync-feishu.mjs`; the
   files stay plain Markdown (images in `<slug>/assets/`, no source markers), so
   the directory can be maintained by hand whenever the sync is not running.
+- `src/content/pages/`: page prose mirrored from the wiki (today `about.md`);
+  the layouts around it stay code.
+- `src/generated/`: every artifact the sync produces (`taxonomy.js`, `site.js`).
+  Nothing here is hand-edited; `src/config/` contains only hand-written config.
 - `src/content.config.ts`: the authoritative writing schema.
 - `src/layouts/`: page composition; layouts must not contain article-slug special cases.
 - `src/components/`: reusable Astro UI. Article decorations live under `components/effects/`.

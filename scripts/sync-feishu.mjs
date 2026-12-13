@@ -11,7 +11,7 @@ import { loadLocalEnv, resolveSource } from './feishu/source.mjs';
 const CONTENT_DIR = path.resolve('src/content/writing');
 const CONTENT_RELATIVE = 'src/content/writing';
 const CONFIG_FILE = new URL('./feishu/config.json', import.meta.url);
-const TAXONOMY_FILE = path.resolve('src/config/taxonomy.generated.js');
+const TAXONOMY_FILE = path.resolve('src/generated/taxonomy.js');
 const ASSETS_DIR = 'assets';
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const FETCH_CONCURRENCY = 2;
@@ -330,7 +330,7 @@ async function applySyncedPages({ client, syncConfig, stats, failures }) {
 	for (const job of jobs) {
 		const target = String(job.target ?? '');
 		const label = job.label ?? (target || String(job.title ?? job.nodeToken ?? '(未命名)'));
-		const expectedExtension = job.kind === 'site' ? '.json' : '.md';
+		const expectedExtension = job.kind === 'site' ? '.js' : '.md';
 		if (!target.endsWith(expectedExtension)) {
 			failures.push(`文档页 ${label}：target 必须是 ${expectedExtension} 文件`);
 			continue;
@@ -354,17 +354,17 @@ async function applySyncedPages({ client, syncConfig, stats, failures }) {
 		const markdown = await client.fetchMarkdown(node.obj_token);
 		let content;
 		try {
-			if (job.kind === 'site') {
-				content = renderSiteConfig(markdown);
-			} else {
-				const rendered = renderDocPage({
-					markdown,
-					title: job.title ?? node.title,
-					includeTitle: job.heading !== false,
-				});
-				const prettierConfig = (await prettier.resolveConfig(absolute)) ?? {};
-				content = await prettier.format(rendered, { ...prettierConfig, filepath: absolute });
-			}
+			const rendered =
+				job.kind === 'site'
+					? renderSiteConfig(markdown)
+					: renderDocPage({
+							markdown,
+							title: job.title ?? node.title,
+							includeTitle: job.heading !== false,
+							yaml: job.yaml === true,
+						});
+			const prettierConfig = (await prettier.resolveConfig(absolute)) ?? {};
+			content = await prettier.format(rendered, { ...prettierConfig, filepath: absolute });
 		} catch (error) {
 			failures.push(`文档页 ${label}：${error instanceof Error ? error.message : String(error)}`);
 			continue;
@@ -565,7 +565,7 @@ async function main() {
 	await removeEmptyDirectories(CONTENT_DIR);
 	await applySyncedPages({ client, syncConfig, stats, failures });
 
-	if (taxonomyChanged) console.log('  分类文件：src/config/taxonomy.generated.js 已更新');
+	if (taxonomyChanged) console.log('  分类文件：src/generated/taxonomy.js 已更新');
 	printSummary(stats);
 	if (failures.length) {
 		console.error(`\n[feishu] 校验未通过（${failures.length} 项）：`);
