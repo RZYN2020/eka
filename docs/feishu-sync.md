@@ -92,6 +92,22 @@ keeps the content untouched:
 This is how the music player, the cycling route map and the embedded slide deck
 survive the round trip.
 
+Two forms are accepted:
+
+1. a code block with the language `eka-raw` (what the importer writes);
+2. **any** code block whose first line is `eka-raw` — this is the form to use in
+   the Feishu editor, because its language picker has no custom entries:
+
+   ````text
+   ```text
+   eka-raw
+   <iframe src="/slides/number_intuition/index.html" width="100%" height="700px"></iframe>
+   ```
+   ````
+
+Feishu shows these blocks as source code, never as rendered content; the site is
+what renders them after the sync.
+
 ### Images
 
 Images are downloaded into `<slug>/assets/` and rewritten to

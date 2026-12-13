@@ -150,6 +150,12 @@ expect(
 );
 expect(!unwrapEkaRaw(rawWrapped).includes('```eka-raw'), 'eka-raw 围栏没有被移除。');
 expect(unwrapEkaRaw('```js\nconst a = 1;\n```\n').includes('```js'), '普通代码块不应被改写。');
+const markerWrapped = '```text\neka-raw\n<iframe src="/slides/x"></iframe>\n```\n';
+expect(
+	unwrapEkaRaw(markerWrapped).includes('<iframe src="/slides/x"></iframe>'),
+	'eka-raw 首行标记没有被展开。',
+);
+expect(!unwrapEkaRaw(markerWrapped).includes('```text'), 'eka-raw 首行标记的围栏没有被移除。');
 
 const rendered = matter(matter.stringify('正文。\n', article.data));
 expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter 丢失字段。');
