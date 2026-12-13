@@ -6,6 +6,7 @@ const checks = [
 	['NeoDB 同步逻辑', 'scripts/verify-neodb-sync.mjs', 'fast'],
 	['内容模型', 'scripts/verify-content-model.mjs', 'fast'],
 	['飞书同步', 'scripts/verify-feishu-sync.mjs', 'fast'],
+	['Markdown 富文本块', 'scripts/verify-markdown.mjs', 'fast'],
 	['项目契约', 'scripts/verify-project-contracts.mjs', 'fast'],
 	['仓库健康度', 'scripts/verify-repo-health.mjs', 'fast'],
 	['地图存储', 'scripts/verify-map-storage.mjs', 'fast'],

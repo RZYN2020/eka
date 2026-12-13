@@ -1112,3 +1112,55 @@
 		display: grid;
 	}
 }
+
+/* Feishu rich blocks (docs/feishu-sync.md) */
+.prose-eka .callout {
+	display: flex;
+	gap: 10px;
+	margin: 1.4em 0;
+	padding: 12px 14px;
+	border-left: 3px solid var(--accent);
+	border-radius: 6px;
+	background: var(--accent-wash);
+}
+
+.prose-eka .callout__emoji {
+	flex: none;
+	line-height: 1.7;
+}
+
+.prose-eka .callout > :where(p, ul, ol) {
+	margin: 0;
+}
+
+.prose-eka .feishu-grid {
+	display: flex;
+	gap: 16px;
+	margin: 1.4em 0;
+}
+
+.prose-eka .feishu-grid__column {
+	flex: 1 1 0%;
+	min-width: 0;
+}
+
+.prose-eka .feishu-block-missing {
+	color: var(--faint);
+}
+
+.prose-eka .mermaid-figure {
+	margin: 1.4em 0;
+	text-align: center;
+	overflow-x: auto;
+}
+
+.prose-eka .mermaid-figure svg {
+	max-width: 100%;
+	height: auto;
+}
+
+@media (max-width: 720px) {
+	.prose-eka .feishu-grid {
+		flex-direction: column;
+	}
+}

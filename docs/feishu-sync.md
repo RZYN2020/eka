@@ -125,9 +125,15 @@ the snapshot is cached by whiteboard token. This needs the app scope
 Whiteboards fed from Mermaid export as a ```mermaid code block instead of a board
 token, so they stay code blocks on the blog (there is no Mermaid renderer).
 
-Other Feishu-only presentation is not part of the contract: callout styling,
-font colours and sizes are lost, and those pages should use an html code block or
-an image when the appearance matters.
+Two more Feishu blocks are rendered by the site through a rehype transform
+(`src/lib/feishu-blocks.js`): a callout becomes an `aside.callout` with its emoji,
+and a two-column grid becomes a flex row (stacked on narrow screens). Mermaid code
+blocks — what a Mermaid-backed whiteboard exports as — are rendered in the browser
+by `src/scripts/mermaid.ts`, which loads the mermaid bundle only on pages that
+contain such a block.
+
+Font colours, font sizes, text highlights and cell backgrounds are lost: those
+pages should use an html code block or an image when the appearance matters.
 
 ### Images
 

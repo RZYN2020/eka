@@ -3,7 +3,9 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeRaw from 'rehype-raw';
 import { site } from './src/config/site.ts';
+import { transformFeishuBlocks } from './src/lib/feishu-blocks.js';
 
 function remarkArticleImageSizes() {
 	return (tree) => {
@@ -22,6 +24,10 @@ function remarkArticleImageSizes() {
 	};
 }
 
+function rehypeFeishuBlocks() {
+	return (tree) => transformFeishuBlocks(tree);
+}
+
 export default defineConfig({
 	site: site.url,
 	output: 'static',
@@ -35,7 +41,7 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkArticleImageSizes, remarkMath],
-			rehypePlugins: [rehypeKatex],
+			rehypePlugins: [rehypeRaw, rehypeKatex, rehypeFeishuBlocks],
 		}),
 		shikiConfig: {
 			themes: {
