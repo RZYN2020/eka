@@ -2,6 +2,7 @@
 title: Scheme 拾遗：S-Expression，Continuation 以及 Macro
 description: ''
 publishedAt: '2023-03-30T12:36:48.000Z'
+updatedAt: '2026-12-13T14:45:15+08:00'
 category: Tech
 subcategories:
   - System
@@ -28,11 +29,11 @@ neodbIds: []
 在 LISP System 中，有 S-Expressions 和 S-Functions(对应 Scheme 中的过程/procedure) 两个概念。S-Expressions 即是 Symbolic Expression，和数学意义上的 expression (表达式)意义相同。S-expressions 本身仅仅是一种数据结构，没有任何求值的含义。  
 S-Expression 的定义如下：
 
-![](./assets/IEj9bLrtZoQe87xkIrzcBJlUn1g.png)
+![这张图展示了S-Expression的定义规则及相关示例，明确说明了S-Expression的两类判定标准…](./assets/IEj9bLrtZoQe87xkIrzcBJlUn1g.png)
 
 (以及list的定义如下)
 
-![](./assets/KmcDbSI5yow4Xxxbyhhc4DTnnGc.png)
+![这张图片对应的是文档中关于S-Expression和list定义的相关内容…](./assets/KmcDbSI5yow4Xxxbyhhc4DTnnGc.png)
 
 在 S-Expression 之上，我们又可以定义对其进行操作的 S-function (S-function事实上为 partial function，因为有可能无限循环)
 
@@ -54,9 +55,9 @@ S-Expression 的定义如下：
 
 有趣的是，我们可以通过 S-Expressions 来表示 S-Functions，同理可以把任意一个 M-expression 用 S-Expression 表达：
 
-![](./assets/RtoubkPqBomOvlx9sybcf9g3nfc.png)
+![这张图片展示了将M-Expression转换为对应S-Expression的四条明确转换规则…](./assets/RtoubkPqBomOvlx9sybcf9g3nfc.png)
 
-![](./assets/Ot7bb6jyxo8REjxWRuSczJpBntb.png)
+![这张图展示了M-expression转换为S-expression的形式化约定与对应示例，明确列出两条核心转换规则…](./assets/Ot7bb6jyxo8REjxWRuSczJpBntb.png)
 
 (这样就有平时用的 Scheme 的感觉了，，)
 
@@ -73,7 +74,7 @@ Scheme 于1970年代在 MIT AI Lab 被 [Guy L. Steele](https://en.wikipedia.org/
 
 上一节说了 M-Expression 有求值语义，eval 函数也能求值，但并未说明到底怎样求值。具体来说，eval 接收到一个 S-Expression 后，对 S-Expression 的所有子Expression(接收到的 S-Expression 应为一个list，子 Expression 指的是 list 中的各个子项)逐个调用eval函数。第一个子 Expression 应为一个过程，剩余的 expression 为这个过程的参数，然后eval会调用apply将参数作用到过程上并返回结果。对于 Scheme 语言中定义的基本过程，apply 会直接计算并返回结果，对于复合过程，apply 会将函数形参替换为实际值，再调用 eval 对函数体求值并返回。
 
-![](./assets/SitfbvhzBowA4BxivXccHBU3nXg.png)
+![这是一幅复古风格的插画，画面里是一位身着古典长袍、头戴包头帽的长须古代学者形象。他右手持着一枚圆规…](./assets/SitfbvhzBowA4BxivXccHBU3nXg.png)
 
 可以看到，对一个 S-Expression 求值的过程可以看作一次次的对 eval 的调用。而每个 eval 调用结束之后都有下面还要进行的求值，这个后面还要进行的求值就叫做当前求值的 Continuation(延续)。
 

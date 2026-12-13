@@ -18,7 +18,7 @@ const FETCH_CONCURRENCY = 2;
 const FETCH_DELAY_MS = 250;
 const SHRINK_RATIO = 0.25;
 const SHRINK_MIN = 10;
-const IMAGE_REFERENCE_PATTERN = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+const IMAGE_REFERENCE_PATTERN = /^!\[[^\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)[ \t]*$/gm;
 const IMAGE_EXTENSIONS = new Set(['.avif', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp']);
 
 /**

@@ -2,7 +2,7 @@
 title: 深度学习基础知识总结
 description: ''
 publishedAt: '2025-01-13T11:29:29.000Z'
-updatedAt: '2026-12-13T13:19:56+08:00'
+updatedAt: '2026-12-13T14:44:36+08:00'
 category: Tech
 subcategories:
   - AI
@@ -38,7 +38,7 @@ neodbIds: []
 
 [一份算法列表](https://s3.amazonaws.com/assets.datacamp.com/email/other/ML+Cheat+Sheet_2.pdf)
 
-![](./assets/M9xFbLdZ2oqLP0xL44Xc6fhbnlf.png)
+![这是一份机器学习算法速查流程图，起始于“START”节点，可根据任务属性逐步筛选适配的算法…](./assets/M9xFbLdZ2oqLP0xL44Xc6fhbnlf.png)
 
 除如图所示的监督和非监督学习外，**强化学习**也是一类基本学习算法。
 
@@ -207,7 +207,7 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 
 **神经网络**是由具有适应性的简单单元组成的广泛并行互连的网络，它的组织能够模拟生物神经系统对真实世界物体所作出的交互反应。神经网络中最基本的成分是**神经元** (neuron)模型。
 
-![](./assets/RtD5b1WZ7osWeSxYW4ucRBtsnTC.png)
+![这是文档中用来示例M-P神经元结构的示意图。图中浅绿色的圆形主体标注为“Neuron”，代表神经元本身…](./assets/RtD5b1WZ7osWeSxYW4ucRBtsnTC.png)
 
 （M-P 神经元）
 
@@ -215,13 +215,13 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 
 感知机 (Perceptron) 由两层 神经元 组成，感知机能容易地实现逻辑与、或、非运算。
 
-![](./assets/CEsYb2C3foIcdZxFlfac3iWbnhg.png)
+![这是一张对应感知机结构的示意图，直观呈现了感知机由两层神经元组成的核心架构。图中下方为输入层，包含两个输入神经元…](./assets/CEsYb2C3foIcdZxFlfac3iWbnhg.png)
 
 史一般的，常见的神经网络是形如图所示的层级结构，每层神经元与下  
 层神经元全互连。神经元之间不存在同层连接，也不存在跨层连接。这样 的  
 神经网络结构通常称为" 多层前馈神经网络 " (multi-layer feedforward neural networks)
 
-![](./assets/XmDFbAvaRo2FU5xaqTxcO6xRnsd.png)
+![这张图是多层前馈神经网络的层级结构示意图，直观呈现了这类网络的典型连接规则。图从左到右依次排布：左侧绿色节点组成输入层…](./assets/XmDFbAvaRo2FU5xaqTxcO6xRnsd.png)
 
 ### 反向传播算法
 

@@ -2,7 +2,7 @@
 title: 编译器的结构与任务
 description: ''
 publishedAt: '2023-03-06T03:52:38.000Z'
-updatedAt: '2026-12-13T13:18:01+08:00'
+updatedAt: '2026-12-13T14:44:45+08:00'
 category: Tech
 subcategories:
   - System
@@ -171,7 +171,7 @@ B_dispTab:
 
 虽然说上面cool的对象模型很好地支持了动态绑定，但仔细想想，`classTag`似乎又是多余的——在new一个对象时完全可以静态决定其原型和初始化方法的位置。但是由于cool还是实现了另一种功能，因此`classTag`还是必要的：
 
-![](./assets/LCqTbuQaVoVigwx99jMcIEJ6ndb.png)
+![这张图片展示了Cool语言中case表达式的标准语法结构：以关键字case开头后接待判定的表达式expr0…](./assets/LCqTbuQaVoVigwx99jMcIEJ6ndb.png)
 
 由于cool支持上图所示的`case expression`，也就是当`expr0`为不同类型时执行不同的代码，具体来说，会执行在`typek`中在继承链条上距离`expr0`的实际类型最近的分支的代码。比如 A继承自B，B继承自C，假设a为A类对象
 
@@ -190,4 +190,4 @@ esac
 
 另外，关于如何在编译到机器码的语言中实现GC，这是我之前总也想不到的，但学习了cool之后才发现，原来只需要在每次new完一个对象之后调用GC处理函数就会进入GC过程，而只要分配对象时只需在对象头前预留一定的空间，GC就可以在这些空间做一些标记，从而实现垃圾回收相关算法了。
 
-![](./assets/SlFtbC0hcohhEQxN8w6cAxqEnoe.png)
+![这是一段MIPS汇编代码，三行指令依次为：第一行`addiu $sp $sp -4`…](./assets/SlFtbC0hcohhEQxN8w6cAxqEnoe.png)

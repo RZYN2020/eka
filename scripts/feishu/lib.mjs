@@ -7,7 +7,10 @@ export const MAX_SLUG_LENGTH = 80;
 const ZERO_WIDTH_PATTERN = /[\u200b\u200c\u2060\ufeff]/g;
 const TITLE_LINE_PATTERN = /^<title>[\s\S]*?<\/title>[ \t]*\r?\n?/;
 const METADATA_BLOCK_PATTERN = /^```(?:ya?ml)[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*(?:\r?\n|$)/;
-const IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+// Images are block-level (their own line). Anchoring to the line avoids
+// matching Rust `vec![...]` or other `![` inside code, and the greedy alt still
+// tolerates brackets in Feishu's generated image descriptions.
+const IMAGE_PATTERN = /^!\[([^\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)[ \t]*$/gm;
 const FEISHU_FILE_URL_PATTERN = /https?:\/\/[^/\s)]*(?:feishu|larksuite)[^/\s)]*\/file\/([A-Za-z0-9_-]+)/g;
 const SHANGHAI_FORMATTER = new Intl.DateTimeFormat('en-CA', {
 	timeZone: 'Asia/Shanghai',
@@ -283,6 +286,36 @@ export function rewriteWhiteboards(body, mapping) {
 	return String(body ?? '').replace(WHITEBOARD_PATTERN, (tag, token) => {
 		const url = mapping.get(token);
 		return url ? `![画板](${url})` : tag;
+	});
+}
+
+const MAX_ALT_LENGTH = 60;
+
+/**
+ * Feishu now fills missing image captions with generated descriptions; keep a
+ * short, single-line version so articles (and imageCaptions) stay readable.
+ */
+export function shortenImageAlt(alt) {
+	let text = String(alt ?? '')
+		.replace(/\s+/g, ' ')
+		.replace(/[[\]]/g, '')
+		.trim();
+	if (text.length <= MAX_ALT_LENGTH) return text;
+	const cut = text.slice(0, MAX_ALT_LENGTH);
+	const boundary = Math.max(
+		cut.lastIndexOf('。'),
+		cut.lastIndexOf('，'),
+		cut.lastIndexOf('；'),
+		cut.lastIndexOf('、'),
+		cut.lastIndexOf('：'),
+	);
+	return `${(boundary > 10 ? cut.slice(0, boundary) : cut).trim()}…`;
+}
+
+export function rewriteImageAlts(body) {
+	return String(body ?? '').replace(IMAGE_PATTERN, (whole, alt, url) => {
+		const clean = shortenImageAlt(alt);
+		return clean === alt ? whole : `![${clean}](${url})`;
 	});
 }
 

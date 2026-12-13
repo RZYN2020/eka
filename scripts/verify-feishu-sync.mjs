@@ -9,7 +9,9 @@ import {
 	isPlaceholderBody,
 	localSlug,
 	rewriteFeishuImages,
+	rewriteImageAlts,
 	rewriteWhiteboards,
+	shortenImageAlt,
 	resolveSlug,
 	stripTitleLine,
 	takeMetadataBlock,
@@ -187,6 +189,17 @@ const longFence = '````html\n<div>\n```\n</div>\n````\n';
 expect(unwrapHtmlBlocks(longFence).includes('```'), '四反引号围栏的 html 代码块没有被展开。');
 expect(!unwrapHtmlBlocks(longFence).includes('````html'), '四反引号围栏没有被移除。');
 expect(unwrapHtmlBlocks('```eka-raw\n<div></div>\n```\n').includes('```eka-raw'), 'eka-raw 不再是特殊标记。');
+
+expect(imageTokens('let mut stack = vec![(0, 0)];').size === 0, 'Rust 的 vec![...] 不应被识别成图片。');
+const longAlt = [
+	'![这张图片展示了把 M-Expression 转换为 S-Expression 的规则 [a] b]（很长）](https://feishu.cn/file/TokA1.png)',
+	'![短图注](https://feishu.cn/file/TokA2.png)',
+].join('\n');
+const rewrittenAlt = rewriteImageAlts(longAlt);
+expect(rewrittenAlt.includes('TokA1.png'), '超长/带括号的图片 alt 不应导致图片引用丢失。');
+expect(!rewrittenAlt.includes('[a] b]'), '图片 alt 里的方括号应被清理。');
+expect(shortenImageAlt('a'.repeat(100)).endsWith('…'), '超长 alt 应被截断。');
+expect(shortenImageAlt('短图注') === '短图注', '短 alt 不应被改写。');
 
 const whiteboardBody = '前文\n\n<whiteboard token="J6w1wRPsVhW9bdbY9bec4WS3nse"></whiteboard>\n\n后文\n';
 expect(whiteboardTokens(whiteboardBody).size === 1, '未识别画板 token。');

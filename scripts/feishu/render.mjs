@@ -12,6 +12,7 @@ import {
 	renderArticle,
 	resolveSlug,
 	rewriteFeishuImages,
+	rewriteImageAlts,
 	rewriteWhiteboards,
 	whiteboardTokens,
 	stripTitleLine,
@@ -139,6 +140,7 @@ export async function materializeArticle({ article, directory, downloadMedia, do
 	}
 
 	let body = rewriteFeishuImages(article.body, mapping);
+	body = rewriteImageAlts(body);
 
 	// Whiteboards have no Markdown form, so they are snapshotted to images. The
 	// snapshot is the whole board canvas, so trim the empty margins and keep the

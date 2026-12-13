@@ -26,7 +26,7 @@ const STATE_FILE = path.resolve('.feishu-import.json');
 const LARK_PROFILE = process.env.LARK_PROFILE ?? 'yzspace';
 const TEMP_DIR = '/tmp/feishu-import';
 const PLACEHOLDER_PREFIX = 'EKAIMGPLACEHOLDER';
-const IMAGE_LINE_PATTERN = /^\s*!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)\s*$/;
+const IMAGE_LINE_PATTERN = /^\s*!\[([^\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)\s*$/;
 const BLOCK_HTML_PATTERN =
 	/^\s*<\/?\s*(?:details|summary|div|iframe|figure|figcaption|video|audio|span|a|p|img|section|table|br)\b/i;
 

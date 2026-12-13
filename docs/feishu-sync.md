@@ -142,6 +142,11 @@ pages should use an html code block or an image when the appearance matters.
 
 ### Images
 
+Feishu may attach generated descriptions as image captions; the sync keeps them as
+alt text but truncates to 60 characters (and strips brackets) so articles and
+`imageCaptions` stay readable. Images are matched only at the start of a line, so
+code like Rust `vec![...]` is never mistaken for an image.
+
 Images are downloaded into `<slug>/assets/` and rewritten to
 `./assets/<token>.<ext>`, so Astro's image pipeline still optimizes them.
 
