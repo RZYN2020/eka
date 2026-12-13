@@ -55,6 +55,12 @@ The table of contents appears automatically when an article has at least three l
 
 Set `imageCaptions: true` to show concise captions derived from an article's image alt text. Leave it disabled when the alt text is only decorative or is not suitable as a visible caption.
 
+`neodbIds` links an article to public NeoDB shelf entries: the article footer
+renders an「关联书影音」card for each id, and the Media page lists a
+「阅读笔记」backlink on the matching card. Ids are the UUIDs in NeoDB item URLs
+(`https://neodb.social/book/<uuid>`); ids outside the public shelf are skipped
+with a build warning.
+
 `effects` is optional and accepts only registered decorative effects (`snow`,
 `lushan`). Each effect declares the layer it renders in (`ambient` or
 `backdrop`); most articles should omit it. See `docs/visual-effects.md` before

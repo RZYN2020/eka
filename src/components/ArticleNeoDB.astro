@@ -1,0 +1,153 @@
+---
+import shelfDataJson from '../data/neodb/shelf.json';
+import { resolveNeoDBUrl } from '../lib/neodb.js';
+
+interface ShelfMark {
+	ratingGrade: number | null;
+	item: {
+		uuid: string;
+		url: string;
+		category: string;
+		title: string;
+		cover: string;
+	};
+}
+
+interface Props {
+	ids: string[];
+}
+
+const { ids } = Astro.props;
+const shelf = shelfDataJson as {
+	source: string;
+	shelves: Record<string, ShelfMark[]>;
+};
+const marks = new Map(
+	Object.values(shelf.shelves)
+		.flat()
+		.map((mark) => [mark.item.uuid, mark]),
+);
+const items = ids
+	.map((id) => marks.get(id))
+	.filter((mark): mark is ShelfMark => Boolean(mark));
+const missing = ids.filter((id) => !marks.has(id));
+if (missing.length) {
+	console.warn(`[neodb] neodbIds 指向了不在公开书架里的条目，已跳过：${missing.join(', ')}`);
+}
+
+const categoryLabels: Record<string, string> = {
+	book: '书籍',
+	movie: '电影',
+	tv: '剧集',
+	performance: '演出',
+};
+---
+
+{
+	items.length > 0 && (
+		<aside class="article-neodb" aria-label="关联的书影音">
+			<h2 class="article-neodb__title">关联书影音</h2>
+			<ul class="article-neodb__list">
+				{items.map((mark) => (
+					<li>
+						<a
+							class="article-neodb__item"
+							href={resolveNeoDBUrl(mark.item.url, shelf.source)}
+							target="_blank"
+							rel="noreferrer"
+						>
+							{mark.item.cover ? (
+								<img
+									src={mark.item.cover}
+									alt=""
+									loading="lazy"
+									decoding="async"
+									referrerpolicy="no-referrer"
+								/>
+							) : (
+								<span class="article-neodb__placeholder" aria-hidden="true" />
+							)}
+							<span class="article-neodb__text">
+								<span class="article-neodb__name">{mark.item.title}</span>
+								<span class="article-neodb__meta">
+									{categoryLabels[mark.item.category] ?? mark.item.category}
+									{mark.ratingGrade !== null && ` · ★ ${mark.ratingGrade}`}
+									<span> · 在 NeoDB 查看 ↗</span>
+								</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</aside>
+	)
+}
+
+<style>
+	.article-neodb {
+		margin-top: var(--space-8);
+		padding-top: var(--space-5);
+		border-top: 1px solid var(--line);
+		max-width: 44rem;
+	}
+
+	.article-neodb__title {
+		margin: 0 0 var(--space-3);
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--faint);
+	}
+
+	.article-neodb__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.article-neodb__item {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-2);
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		background: var(--paper-raised);
+		text-decoration: none;
+	}
+
+	.article-neodb__item:hover {
+		border-color: var(--faint);
+	}
+
+	.article-neodb__item img,
+	.article-neodb__placeholder {
+		width: 44px;
+		height: 62px;
+		flex: none;
+		border-radius: 3px;
+		background: var(--line);
+		object-fit: cover;
+	}
+
+	.article-neodb__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.article-neodb__name {
+		font-size: 0.9rem;
+		color: var(--ink);
+	}
+
+	.article-neodb__meta {
+		font-size: 0.75rem;
+		color: var(--faint);
+	}
+</style>

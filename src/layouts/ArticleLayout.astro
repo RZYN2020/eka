@@ -4,6 +4,7 @@ import CategoryPath from '../components/CategoryPath.astro';
 import TagList from '../components/TagList.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ArticleImages from '../components/ArticleImages.astro';
+import ArticleNeoDB from '../components/ArticleNeoDB.astro';
 import Comments from '../components/Comments.astro';
 import ArticleNavigation from '../components/ArticleNavigation.astro';
 import ArticleEffects from '../components/effects/ArticleEffects.astro';
@@ -63,6 +64,7 @@ const hasBackdrop = effects.some((name) => effectLayer(name) === 'backdrop');
 				<ArticleImages />
 			</div>
 		</div>
+		<ArticleNeoDB ids={entry.data.neodbIds} />
 		<ArticleNavigation newer={newer} older={older} />
 		<Comments />
 	</article>
