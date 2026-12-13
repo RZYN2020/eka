@@ -2,7 +2,6 @@
 title: 扬州游记
 description: ''
 publishedAt: '2025-05-31T14:44:19.000Z'
-updatedAt: '2026-12-13T12:19:58+08:00'
 category: Life
 subcategories:
   - Journal

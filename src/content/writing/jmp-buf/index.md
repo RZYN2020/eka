@@ -2,7 +2,6 @@
 title: 浅析jmp_buf的定义
 description: ''
 publishedAt: '2021-11-14T01:23:52.000Z'
-updatedAt: '2026-12-13T12:14:17+08:00'
 category: Tech
 subcategories:
   - System

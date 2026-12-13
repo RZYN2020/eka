@@ -2,7 +2,6 @@
 title: Scheme 拾遗：S-Expression，Continuation 以及 Macro
 description: ''
 publishedAt: '2023-03-30T12:36:48.000Z'
-updatedAt: '2026-12-13T12:18:36+08:00'
 category: Tech
 subcategories:
   - System

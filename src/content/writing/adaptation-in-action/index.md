@@ -2,7 +2,6 @@
 title: Adaptation in Action (and RL Basic)
 description: ''
 publishedAt: '2025-05-15T13:17:13.000Z'
-updatedAt: '2026-12-13T13:09:22+08:00'
 category: Tech
 subcategories:
   - AI

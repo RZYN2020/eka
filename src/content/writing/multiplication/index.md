@@ -2,7 +2,6 @@
 title: Multiplication
 description: ''
 publishedAt: '2022-03-20T12:41:38.000Z'
-updatedAt: '2026-12-13T12:17:01+08:00'
 category: Tech
 subcategories:
   - Algorithm

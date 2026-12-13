@@ -2,7 +2,7 @@
 title: 深度学习基础知识总结
 description: ''
 publishedAt: '2025-01-13T11:29:29.000Z'
-updatedAt: '2026-12-13T12:06:31+08:00'
+updatedAt: '2026-12-13T13:19:56+08:00'
 category: Tech
 subcategories:
   - AI
@@ -36,7 +36,7 @@ neodbIds: []
 
 > 都有哪些机器学习算法？
 
-[一份算法列表](https://s3.amazonaws.com/assets.datacamp.com/email/other/ML Cheat Sheet_2.pdf)
+[一份算法列表](https://s3.amazonaws.com/assets.datacamp.com/email/other/ML+Cheat+Sheet_2.pdf)
 
 ![](./assets/M9xFbLdZ2oqLP0xL44Xc6fhbnlf.png)
 

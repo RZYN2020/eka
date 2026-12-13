@@ -2,7 +2,6 @@
 title: Optimize the Performance of a LM
 description: ''
 publishedAt: '2025-05-10T09:47:01.000Z'
-updatedAt: '2026-12-13T12:17:56+08:00'
 category: Tech
 subcategories:
   - AI

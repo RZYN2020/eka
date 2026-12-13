@@ -2,7 +2,6 @@
 title: 庐山游记
 description: ''
 publishedAt: '2026-06-12T15:23:35.000Z'
-updatedAt: '2026-12-13T12:16:39+08:00'
 category: Life
 subcategories:
   - Journal

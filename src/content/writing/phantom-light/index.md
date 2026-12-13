@@ -2,7 +2,6 @@
 title: 幻光
 description: ''
 publishedAt: '2026-04-11T11:06:30.000Z'
-updatedAt: '2026-12-13T12:17:59+08:00'
 category: Life
 subcategories:
   - Journal

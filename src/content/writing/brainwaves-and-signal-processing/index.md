@@ -2,7 +2,6 @@
 title: 脑电波与信号处理
 description: ''
 publishedAt: '2025-09-12T09:15:11.000Z'
-updatedAt: '2026-12-13T12:02:59+08:00'
 category: Tech
 subcategories:
   - Application

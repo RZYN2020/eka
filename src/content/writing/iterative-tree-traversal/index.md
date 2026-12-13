@@ -2,7 +2,6 @@
 title: 树的非递归遍历—用栈模拟递归
 description: ''
 publishedAt: '2021-11-09T10:02:23.000Z'
-updatedAt: '2026-12-13T12:14:07+08:00'
 category: Tech
 subcategories:
   - Algorithm

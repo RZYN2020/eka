@@ -2,7 +2,7 @@
 title: Building a Transformer LM
 description: ''
 publishedAt: '2025-04-06T01:58:31.000Z'
-updatedAt: '2026-12-13T12:13:46+08:00'
+updatedAt: '2026-12-13T13:19:55+08:00'
 category: Tech
 subcategories:
   - AI
@@ -28,7 +28,7 @@ neodbIds: []
 
 ![Large Language Model Market Size 2025 to 2034](./assets/AnQVbuPYmoTIwzxFqhJcsGU8nvd.webp)
 
-自从 2022 年 ChatGPT 发布后，LLM 开始席卷世界，俨然有一次新的科技浪潮之势。大模型资本市场以每年近 40% 的速度狂飙突进，在 2025 年初已接近 77 亿美元，且预计在 2034 年可达千亿级别，与之相比，较为成熟但应用领域略窄的的计算机视觉市场规模也有 250 亿美元。
+自从 2022 年 ChatGPT 发布后，LLM 开始席卷世界，俨然有一次新的科技浪潮之势。大模型资本市场以每年近 40% 的速度狂飙突进，在 2025 年初已接近 [77 亿美元](https://www.precedenceresearch.com/large-language-model-market)，且预计在 2034 年可达千亿级别，与之相比，较为成熟但应用领域略窄的的计算机视觉市场规模也有 250 亿美元。
 
 资本市场的火热与否在于应用的前景，而大模型的应用前景也显然十分广阔。现在许多 app 已接入 AI， 增强功能，而 RAG, Agent 等技术也正在迅速发展，更何况未来还有大模型辅助智能制造的广阔的场景。
 
