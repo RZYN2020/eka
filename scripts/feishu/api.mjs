@@ -82,8 +82,10 @@ export async function createFeishuClient({ appId, appSecret }) {
 		return payload;
 	}
 
-	async function requestBinary(path, { query } = {}) {
-		const response = await fetch(buildUrl(path, query), { headers: authHeaders });
+	async function requestBinary(path, { query, headers } = {}) {
+		const response = await fetch(buildUrl(path, query), {
+			headers: { ...authHeaders, ...(headers ?? {}) },
+		});
 		if (!response.ok) {
 			const text = await response.text().catch(() => '');
 			throw new FeishuError(
@@ -130,7 +132,13 @@ export async function createFeishuClient({ appId, appSecret }) {
 	}
 
 	async function downloadWhiteboard(whiteboardId) {
-		return withRetry(() => requestBinary(`/board/v1/whiteboards/${whiteboardId}/download_as_image`));
+		// The API may answer with image/svg+xml; ask for vector first and accept
+		// whatever raster format it falls back to.
+		return withRetry(() =>
+			requestBinary(`/board/v1/whiteboards/${whiteboardId}/download_as_image`, {
+				headers: { Accept: 'image/svg+xml, image/png;q=0.9, image/webp;q=0.8, */*;q=0.5' },
+			}),
+		);
 	}
 
 	return { token, listNodes, fetchMarkdown, downloadMedia, downloadWhiteboard };
