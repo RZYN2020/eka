@@ -2,7 +2,7 @@
 title: 从北京骑行天津
 description: 从北京到天津，往返三百多公里的骑行记录。
 publishedAt: '2026-10-05T04:35:00.000Z'
-updatedAt: '2026-12-13T12:10:05+08:00'
+updatedAt: '2026-12-13T13:09:19+08:00'
 category: Life
 subcategories:
   - Journal
