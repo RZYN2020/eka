@@ -9,10 +9,12 @@ import {
 	isPlaceholderBody,
 	localSlug,
 	rewriteFeishuImages,
+	rewriteWhiteboards,
 	resolveSlug,
 	stripTitleLine,
 	takeMetadataBlock,
 	unwrapHtmlBlocks,
+	whiteboardTokens,
 } from './feishu/lib.mjs';
 import { parseArticle } from './feishu/render.mjs';
 import { resolveSource } from './feishu/source.mjs';
@@ -170,6 +172,16 @@ const longFence = '````html\n<div>\n```\n</div>\n````\n';
 expect(unwrapHtmlBlocks(longFence).includes('```'), '四反引号围栏的 html 代码块没有被展开。');
 expect(!unwrapHtmlBlocks(longFence).includes('````html'), '四反引号围栏没有被移除。');
 expect(unwrapHtmlBlocks('```eka-raw\n<div></div>\n```\n').includes('```eka-raw'), 'eka-raw 不再是特殊标记。');
+
+const whiteboardBody = '前文\n\n<whiteboard token="J6w1wRPsVhW9bdbY9bec4WS3nse"></whiteboard>\n\n后文\n';
+expect(whiteboardTokens(whiteboardBody).size === 1, '未识别画板 token。');
+expect(
+	rewriteWhiteboards(
+		whiteboardBody,
+		new Map([['J6w1wRPsVhW9bdbY9bec4WS3nse', './assets/whiteboard-x.png']]),
+	).includes('![画板](./assets/whiteboard-x.png)'),
+	'画板标签没有被改写成图片。',
+);
 
 const rendered = matter(matter.stringify('正文。\n', article.data));
 expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter 丢失字段。');

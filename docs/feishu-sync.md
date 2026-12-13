@@ -113,6 +113,17 @@ Every code block keeps its language: a `js` block stays a code block. Because an
 `html` block is always unwrapped, HTML _source_ cannot be shown as code inside an
 article.
 
+### Whiteboards and other Feishu-only blocks
+
+A whiteboard has no Markdown representation, so the sync snapshots it: the
+`<whiteboard token="…">` export is replaced with `![画板](./assets/whiteboard-<token>.png)`
+(a static image, not interactive). This needs the app scope
+`board:whiteboard:node:read`.
+
+Other Feishu-only presentation is not part of the contract: callout styling,
+font colours and sizes are lost, and those pages should use an html code block or
+an image when the appearance matters.
+
 ### Images
 
 Images are downloaded into `<slug>/assets/` and rewritten to

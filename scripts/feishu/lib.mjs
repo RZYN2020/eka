@@ -230,6 +230,25 @@ export function unwrapHtmlBlocks(body) {
 	});
 }
 
+const WHITEBOARD_PATTERN = /<whiteboard\b[^>]*\btoken="([^"]+)"[^>]*>(?:\s*<\/whiteboard>)?/g;
+
+/**
+ * Feishu whiteboards have no Markdown representation; the export is an empty
+ * `<whiteboard token>` tag. The sync snapshots each board to a PNG instead.
+ */
+export function whiteboardTokens(body) {
+	const tokens = new Set();
+	for (const match of String(body ?? '').matchAll(WHITEBOARD_PATTERN)) tokens.add(match[1]);
+	return tokens;
+}
+
+export function rewriteWhiteboards(body, mapping) {
+	return String(body ?? '').replace(WHITEBOARD_PATTERN, (tag, token) => {
+		const url = mapping.get(token);
+		return url ? `![画板](${url})` : tag;
+	});
+}
+
 export function rewriteFeishuImages(body, mapping) {
 	return String(body).replace(FEISHU_FILE_URL_PATTERN, (url, token) => mapping.get(token) ?? url);
 }

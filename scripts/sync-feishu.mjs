@@ -403,6 +403,7 @@ async function main() {
 			article,
 			directory,
 			downloadMedia: client.downloadMedia,
+			downloadWhiteboard: client.downloadWhiteboard,
 		});
 
 		if (existsSync(targetFile)) {

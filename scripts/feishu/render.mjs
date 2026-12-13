@@ -11,6 +11,8 @@ import {
 	renderArticle,
 	resolveSlug,
 	rewriteFeishuImages,
+	rewriteWhiteboards,
+	whiteboardTokens,
 	stripTitleLine,
 	takeMetadataBlock,
 	unwrapHtmlBlocks,
@@ -92,7 +94,7 @@ async function findExistingAsset(assetsDir, token) {
  * Download Feishu images into `<slug>/assets/` and rewrite the links to relative
  * paths. Existing files are reused, which keeps re-syncs cheap.
  */
-export async function materializeArticle({ article, directory, downloadMedia }) {
+export async function materializeArticle({ article, directory, downloadMedia, downloadWhiteboard }) {
 	const assetsDir = path.join(directory, ASSETS_DIR);
 	const mapping = new Map();
 	for (const token of imageTokens(article.body)) {
@@ -108,7 +110,25 @@ export async function materializeArticle({ article, directory, downloadMedia }) 
 		mapping.set(token, `./${ASSETS_DIR}/${fileName}`);
 	}
 
-	const body = rewriteFeishuImages(article.body, mapping);
+	let body = rewriteFeishuImages(article.body, mapping);
+
+	// Whiteboards have no Markdown form, so they are snapshotted to images.
+	if (downloadWhiteboard) {
+		const whiteboards = new Map();
+		for (const token of whiteboardTokens(body)) {
+			const existing = await findExistingAsset(assetsDir, `whiteboard-${token}`);
+			if (existing) {
+				whiteboards.set(token, `./${ASSETS_DIR}/${existing}`);
+				continue;
+			}
+			const { buffer, contentType } = await downloadWhiteboard(token);
+			const fileName = `whiteboard-${token}.${imageExtension(contentType, buffer)}`;
+			await fs.mkdir(assetsDir, { recursive: true });
+			await fs.writeFile(path.join(assetsDir, fileName), buffer);
+			whiteboards.set(token, `./${ASSETS_DIR}/${fileName}`);
+		}
+		body = rewriteWhiteboards(body, whiteboards);
+	}
 	return {
 		content: renderArticle(article.data, body),
 		body,

@@ -129,5 +129,9 @@ export async function createFeishuClient({ appId, appSecret }) {
 		return withRetry(() => requestBinary(`/drive/v1/medias/${fileToken}/download`));
 	}
 
-	return { token, listNodes, fetchMarkdown, downloadMedia };
+	async function downloadWhiteboard(whiteboardId) {
+		return withRetry(() => requestBinary(`/board/v1/whiteboards/${whiteboardId}/download_as_image`));
+	}
+
+	return { token, listNodes, fetchMarkdown, downloadMedia, downloadWhiteboard };
 }
