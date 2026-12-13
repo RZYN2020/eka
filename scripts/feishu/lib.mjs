@@ -216,25 +216,17 @@ export function imageTokens(body) {
 	return tokens;
 }
 
-const EKA_RAW_FENCE_PATTERN = /^```[^\n]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
-const EKA_RAW_MARKER = 'eka-raw';
-const RAW_FENCE_LANGUAGES = new Set(['eka-raw', 'html']);
+const RAW_FENCE_PATTERN = /^(`{3,})[^\n]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gm;
 
 /**
- * Escape hatch for content Feishu cannot round-trip (custom HTML embeds, footnotes,
- * any markdown it rewrites): the author keeps it in an `eka-raw` code block, which
- * Feishu preserves verbatim, and the sync unwraps it again.
+ * An `html` code block is the way to embed site-only markup in Feishu: the sync
+ * removes the fence and keeps the HTML for the site to render. The fence may be
+ * longer than three backticks when the content itself contains fences.
  */
-export function unwrapEkaRaw(body) {
-	return String(body ?? '').replace(EKA_RAW_FENCE_PATTERN, (whole, content) => {
-		// An `html` code block is the normal way to add site-only HTML in Feishu.
-		// `eka-raw` (as the fence language or as the first line of any code block)
-		// is the escape hatch for raw Markdown or when HTML source must be shown.
-		const info = whole.split('\n', 1)[0].replace(/^```/, '').trim().toLowerCase();
-		if (RAW_FENCE_LANGUAGES.has(info)) return content;
-		const lines = content.split('\n');
-		if (lines[0]?.trim() === EKA_RAW_MARKER) return lines.slice(1).join('\n');
-		return whole;
+export function unwrapHtmlBlocks(body) {
+	return String(body ?? '').replace(RAW_FENCE_PATTERN, (whole, fence, content) => {
+		const info = whole.split('\n', 1)[0].slice(fence.length).trim().toLowerCase();
+		return info === 'html' ? content : whole;
 	});
 }
 

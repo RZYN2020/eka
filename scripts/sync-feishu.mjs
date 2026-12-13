@@ -33,6 +33,13 @@ const ALLOW_DRIFT = process.env.FEISHU_ALLOW_DRIFT === '1';
 
 const toPosix = (value) => value.split(path.sep).join('/');
 
+/**
+ * `updatedAt` is sticky: a document edit that only changes metadata must not
+ * rewrite every article just to move a timestamp. When the generated content is
+ * identical apart from `updatedAt`, the repository value wins.
+ */
+const withoutUpdatedAt = (text) => String(text).replace(/^updatedAt:.*\r?\n/m, '');
+
 async function walk(directory) {
 	const entries = await fs.readdir(directory, { withFileTypes: true });
 	const files = [];
@@ -400,7 +407,10 @@ async function main() {
 
 		if (existsSync(targetFile)) {
 			const current = await fs.readFile(targetFile, 'utf8');
-			if (current === materialized.content) {
+			if (
+				current === materialized.content ||
+				withoutUpdatedAt(current) === withoutUpdatedAt(materialized.content)
+			) {
 				stats.unchanged.push(article.slug);
 				continue;
 			}

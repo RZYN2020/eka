@@ -150,9 +150,9 @@ function splitBody(body) {
 			continue;
 		}
 		// Absolute public paths (/content-assets/...) are not uploadable images;
-		// keep the original line verbatim for the sync to unwrap.
+		// keep the original line verbatim inside an html block for the sync to unwrap.
 		if (target.startsWith('/')) {
-			lines.push('```eka-raw', line, '```');
+			lines.push('```html', line, '```');
 			continue;
 		}
 		images.push({ alt: alt.trim(), target });
@@ -162,15 +162,18 @@ function splitBody(body) {
 }
 
 /**
- * Wrap raw HTML blocks in `eka-raw` code blocks so Feishu keeps them verbatim and
- * the sync can unwrap them back into the article.
+ * Wrap raw HTML blocks in `html` code blocks so Feishu keeps them verbatim and the
+ * sync can unwrap them back into the article. Multi-line tags (for example an
+ * `<iframe` followed by attribute lines) must stay inside the same block.
  */
 function wrapRawHtml(body) {
 	const lines = String(body).split('\n');
 	const out = [];
 	let buffer = [];
 	let inFence = false;
+	let insideTag = false;
 	const flush = () => {
+		insideTag = false;
 		while (buffer.length && buffer[buffer.length - 1].trim() === '') buffer.pop();
 		if (!buffer.length) return;
 		out.push('```html', ...buffer, '```');
@@ -187,8 +190,11 @@ function wrapRawHtml(body) {
 			out.push(line);
 			continue;
 		}
-		if (BLOCK_HTML_PATTERN.test(line) || (buffer.length && line.trim() === '')) {
+		if (BLOCK_HTML_PATTERN.test(line) || (buffer.length && (insideTag || line.trim() === ''))) {
 			buffer.push(line);
+			const opens = (line.match(/<[a-zA-Z]/g) ?? []).length;
+			const closes = (line.match(/>/g) ?? []).length;
+			insideTag = opens > closes;
 			continue;
 		}
 		flush();

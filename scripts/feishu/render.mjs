@@ -13,7 +13,7 @@ import {
 	rewriteFeishuImages,
 	stripTitleLine,
 	takeMetadataBlock,
-	unwrapEkaRaw,
+	unwrapHtmlBlocks,
 	toBoolean,
 	toIso,
 	toNumber,
@@ -35,7 +35,7 @@ export function parseArticle({ markdown, node, ancestors, syncConfig = {} }) {
 	if (heading && heading[1] === nodeTitle) body = body.slice(heading[0].length).replace(/^\s*\n/, '');
 	const parsed = takeMetadataBlock(body);
 	const metadata = parsed.metadata;
-	body = unwrapEkaRaw(parsed.body);
+	body = unwrapHtmlBlocks(parsed.body);
 	const title =
 		typeof metadata.title === 'string' && metadata.title.trim() ? metadata.title.trim() : nodeTitle;
 	const slug = resolveSlug(metadata, node.obj_token);

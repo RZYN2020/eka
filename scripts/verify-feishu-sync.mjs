@@ -12,7 +12,7 @@ import {
 	resolveSlug,
 	stripTitleLine,
 	takeMetadataBlock,
-	unwrapEkaRaw,
+	unwrapHtmlBlocks,
 } from './feishu/lib.mjs';
 import { parseArticle } from './feishu/render.mjs';
 import { resolveSource } from './feishu/source.mjs';
@@ -162,22 +162,14 @@ try {
 }
 expect(missingCategory, '根节点下没有分类的文档应当报错。');
 
-const rawWrapped = '正文\n\n```eka-raw\n<div class="gps-route-map"></div>\n```\n\n结尾\n';
-expect(
-	unwrapEkaRaw(rawWrapped).includes('<div class="gps-route-map"></div>'),
-	'eka-raw 代码块没有被原样展开。',
-);
-expect(!unwrapEkaRaw(rawWrapped).includes('```eka-raw'), 'eka-raw 围栏没有被移除。');
-expect(unwrapEkaRaw('```js\nconst a = 1;\n```\n').includes('```js'), '普通代码块不应被改写。');
 const htmlFence = '```html\n<iframe src="/slides/x"></iframe>\n```\n';
-expect(unwrapEkaRaw(htmlFence).includes('<iframe src="/slides/x"></iframe>'), 'html 代码块没有被展开。');
-expect(!unwrapEkaRaw(htmlFence).includes('```html'), 'html 代码块围栏没有被移除。');
-const markerWrapped = '```text\neka-raw\n<iframe src="/slides/x"></iframe>\n```\n';
-expect(
-	unwrapEkaRaw(markerWrapped).includes('<iframe src="/slides/x"></iframe>'),
-	'eka-raw 首行标记没有被展开。',
-);
-expect(!unwrapEkaRaw(markerWrapped).includes('```text'), 'eka-raw 首行标记的围栏没有被移除。');
+expect(unwrapHtmlBlocks(htmlFence).includes('<iframe src="/slides/x"></iframe>'), 'html 代码块没有被展开。');
+expect(!unwrapHtmlBlocks(htmlFence).includes('```html'), 'html 代码块围栏没有被移除。');
+expect(unwrapHtmlBlocks('```js\nconst a = 1;\n```\n').includes('```js'), '普通代码块不应被改写。');
+const longFence = '````html\n<div>\n```\n</div>\n````\n';
+expect(unwrapHtmlBlocks(longFence).includes('```'), '四反引号围栏的 html 代码块没有被展开。');
+expect(!unwrapHtmlBlocks(longFence).includes('````html'), '四反引号围栏没有被移除。');
+expect(unwrapHtmlBlocks('```eka-raw\n<div></div>\n```\n').includes('```eka-raw'), 'eka-raw 不再是特殊标记。');
 
 const rendered = matter(matter.stringify('正文。\n', article.data));
 expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter 丢失字段。');

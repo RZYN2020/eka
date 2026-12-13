@@ -97,11 +97,11 @@ draft: false
 The whole block is optional. Without it an article still publishes with a
 token-based slug and no tags.
 
-### HTML embeds and raw content
+### HTML embeds
 
-Feishu cannot render arbitrary HTML, so site-only markup lives in a code block.
-The normal way is an **`html` code block**: the sync removes the fence and keeps
-the HTML, and the site renders it.
+Feishu cannot render arbitrary HTML, so site-only markup lives in an **`html`
+code block**: the sync removes the fence and keeps the HTML, and the site renders
+it.
 
 ````text
 ```html
@@ -109,18 +109,9 @@ the HTML, and the site renders it.
 ```
 ````
 
-`eka-raw` is the escape hatch for content Feishu would otherwise rewrite — raw
-Markdown such as footnotes, or a code sample that must stay code. It works as the
-fence language or as the first line of any code block:
-
-````text
-```eka-raw
-一段飞书会改写的 Markdown，同步时原样进入仓库
-```
-````
-
-Because an `html` fence is always unwrapped, showing HTML _source_ in an article
-needs that sample wrapped in `eka-raw` as well.
+Every code block keeps its language: a `js` block stays a code block. Because an
+`html` block is always unwrapped, HTML _source_ cannot be shown as code inside an
+article.
 
 ### Images
 
@@ -194,8 +185,8 @@ Two details matter:
   uploads each image through DocxXML (`<img path="…"/>`) and replaces the
   placeholder block. Every document is verified afterwards (image count must
   match), and the bytes round-trip unchanged.
-- **Raw HTML**: contiguous HTML blocks are automatically wrapped in `eka-raw` so
-  custom embeds survive (see above).
+- **Raw HTML**: contiguous HTML blocks (including multi-line tags) are
+  automatically wrapped in `html` code blocks so custom embeds survive (see above).
 
 After the import finishes:
 
