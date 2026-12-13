@@ -1,7 +1,7 @@
 ---
 title: Haskell 学习笔记
 description: ''
-publishedAt: '2023-10-04T16:00:00.000Z'
+publishedAt: '2023-10-05T00:00:00+08:00'
 updatedAt: '2024-01-15T00:00:00+08:00'
 category: Tech
 subcategories:

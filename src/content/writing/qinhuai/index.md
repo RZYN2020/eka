@@ -1,7 +1,8 @@
 ---
 title: 負けたくない
 description: ''
-publishedAt: '2025-05-24T12:18:58.000Z'
+publishedAt: '2025-05-24T20:18:58+08:00'
+updatedAt: '2026-12-13T14:43:20+08:00'
 category: Life
 subcategories:
   - Journal

@@ -1,7 +1,7 @@
 ---
 title: Autoboxing and IntegerCache in Java
 description: ''
-publishedAt: '2023-03-07T06:49:32.000Z'
+publishedAt: '2023-03-07T14:49:32+08:00'
 updatedAt: '2026-12-13T14:44:53+08:00'
 category: Tech
 subcategories:

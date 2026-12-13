@@ -1,7 +1,8 @@
 ---
 title: MySQL 知识点总结
 description: ''
-publishedAt: '2025-03-12T03:12:50.000Z'
+publishedAt: '2025-03-12T11:12:50+08:00'
+updatedAt: '2026-12-13T14:44:34+08:00'
 category: Tech
 subcategories:
   - Backend

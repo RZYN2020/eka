@@ -1,7 +1,8 @@
 ---
 title: 后台开发全景图：思考、方法与实践
 description: ''
-publishedAt: '2025-07-06T09:23:46.000Z'
+publishedAt: '2025-07-06T17:23:46+08:00'
+updatedAt: '2026-12-13T14:44:41+08:00'
 category: Tech
 subcategories:
   - Backend

@@ -1,7 +1,7 @@
 ---
 title: 编译器的结构与任务
 description: ''
-publishedAt: '2023-03-06T03:52:38.000Z'
+publishedAt: '2023-03-06T11:52:38+08:00'
 updatedAt: '2026-12-13T14:44:45+08:00'
 category: Tech
 subcategories:

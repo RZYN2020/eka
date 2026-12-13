@@ -1,7 +1,7 @@
 ---
 title: 深度学习基础知识总结
 description: ''
-publishedAt: '2025-01-13T11:29:29.000Z'
+publishedAt: '2025-01-13T19:29:29+08:00'
 updatedAt: '2026-12-13T14:44:36+08:00'
 category: Tech
 subcategories:

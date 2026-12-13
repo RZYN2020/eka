@@ -1,7 +1,8 @@
 ---
 title: 吉登斯「社会学」笔记
 description: ''
-publishedAt: '2024-11-23T03:31:25.000Z'
+publishedAt: '2024-11-23T11:31:25+08:00'
+updatedAt: '2026-12-13T14:40:55+08:00'
 category: Human
 subcategories:
   - Sociology

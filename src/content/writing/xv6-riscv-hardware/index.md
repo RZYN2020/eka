@@ -1,7 +1,7 @@
 ---
 title: 探究支撑os的硬件(以xv6和riscv为例)
 description: ''
-publishedAt: '2022-08-11T13:27:52.000Z'
+publishedAt: '2022-08-11T21:27:52+08:00'
 updatedAt: '2026-12-13T14:45:18+08:00'
 category: Tech
 subcategories:

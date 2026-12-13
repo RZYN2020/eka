@@ -1,7 +1,8 @@
 ---
 title: 浅谈java8中的流
 description: ''
-publishedAt: '2021-08-18T12:31:48.000Z'
+publishedAt: '2021-08-18T20:31:48+08:00'
+updatedAt: '2026-12-13T14:44:51+08:00'
 category: Tech
 subcategories:
   - Backend

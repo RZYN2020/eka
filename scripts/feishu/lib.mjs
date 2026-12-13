@@ -98,8 +98,11 @@ export function toIso(value, label = '时间') {
 
 	if (/^\d{4}-\d{2}-\d{2}T/.test(text)) {
 		const candidate = /(?:Z|[+-]\d{2}:?\d{2})$/.test(text) ? text : `${text}+08:00`;
-		if (Number.isNaN(new Date(candidate).getTime())) throw new Error(`${label} 不是合法时间：${text}`);
-		return candidate;
+		const date = new Date(candidate);
+		if (Number.isNaN(date.getTime())) throw new Error(`${label} 不是合法时间：${text}`);
+		// Always store Asia/Shanghai ISO without milliseconds, so the front matter
+		// reads the same way wherever it was authored.
+		return formatShanghai(date);
 	}
 
 	const match = text.match(HUMAN_DATE_PATTERN);

@@ -1,7 +1,7 @@
 ---
 title: Multiplication
 description: ''
-publishedAt: '2022-03-20T12:41:38.000Z'
+publishedAt: '2022-03-20T20:41:38+08:00'
 updatedAt: '2026-12-13T14:45:10+08:00'
 category: Tech
 subcategories:

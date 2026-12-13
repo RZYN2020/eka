@@ -1,8 +1,8 @@
 ---
 title: Building a Transformer LM
 description: ''
-publishedAt: '2025-04-06T01:58:31.000Z'
-updatedAt: '2026-12-13T13:19:55+08:00'
+publishedAt: '2025-04-06T09:58:31+08:00'
+updatedAt: '2026-12-13T14:44:44+08:00'
 category: Tech
 subcategories:
   - AI
