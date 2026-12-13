@@ -2,7 +2,7 @@
 title: Autoboxing and IntegerCache in Java
 description: ''
 publishedAt: '2023-03-07T14:49:32+08:00'
-updatedAt: '2026-12-13T14:44:53+08:00'
+updatedAt: '2026-12-13T15:27:54+08:00'
 category: Tech
 subcategories:
   - Backend
@@ -30,7 +30,7 @@ System.out.print(i == j); // true or false?
 
 由于之前没有准备直接上阵，在碰到这道题时一时不解。但显然这是考察autoboxing(自动装箱)机制，而一般整数转化为Integer对象时肯定是new一个新对象，按理说结果应该为false，但是考虑到在具体实现中可能为了效率考虑会预先缓存一部分整数对象，于是便猜测答案为true。下来网上一查，答案果然为true，但解释却是如下：
 
-![这张图片呈现了一段关于Java自动装箱机制的结论说明，明确标注自动装箱的数值范围在-128~127之间…](./assets/RgijblH2KoJck6xpjpNcMtvSn7e.png)
+![这段文字是对Java自动装箱相关规则的总结，高亮突出标注了核心缓存范围相关的关键信息：自动装箱机制下…](./assets/RgijblH2KoJck6xpjpNcMtvSn7e.png)
 
 这就有点奇怪了——我总觉得缓存多少是具体的编译器或者JVM抑或是相关类库实现的问题，而不该定义在语言规范中，而如果是和具体实现相关的，那么言之凿凿256个数字需要缓存就有点奇怪了。上网查查资料之后，发现256这个数字果然还是Integer类的默认实现中决定的。下面我就综合查找的资料，介绍一下这道题背后可能涉及的知识。
 

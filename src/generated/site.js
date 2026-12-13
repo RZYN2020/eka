@@ -3,5 +3,5 @@
 export const siteContent = {
 	title: 'Eka',
 	fullTitle: 'Eka',
-	description: '江雨霏霏江草齐 六朝如梦鸟空啼',
+	description: '不写作就无法思考——至少无法以一种精密且可连接的方式去思考。',
 };

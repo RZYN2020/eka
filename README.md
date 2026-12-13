@@ -32,7 +32,7 @@ Use `pnpm exec astro dev status`, `pnpm exec astro dev logs`, and `pnpm exec ast
 | 2023-04-21 ~ 2024-11-01 | Hugo + Diary               | 从 Hexo 迁到 Hugo                                                                                                |
 | 2024-11-01 ~ 2025-05-11 | Hugo + PaperMod            | 更换为 PaperMod 主题                                                                                             |
 | 2025-05-11 ~ 2026-07-26 | Hugo + LoveIt              | 更换为 LoveIt 主题                                                                                               |
-| 2026-07-26 ~ 现在       | **自建 Astro**             | 四个旧站合并为本仓库：Writing、Categories、Tags、About/Media、人生足迹与简历                                     |
+| 2026-07-26 ~ 2026-12-13 | **自建 Astro**             | 四个旧站合并为本仓库：Writing、Categories、Tags、About/Media、人生足迹与简历                                     |
 | 2026-12-13 起           | **飞书知识库为唯一内容源** | 文章在飞书知识库 `Blog` 的「文章」下撰写，`scripts/sync-feishu.mjs` 单向镜像到本仓库，再由 Cloudflare Pages 发布 |
 
 ## 目录结构
