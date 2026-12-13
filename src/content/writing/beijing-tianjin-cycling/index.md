@@ -1,7 +1,8 @@
 ---
 title: 从北京骑行天津
 description: 从北京到天津，往返三百多公里的骑行记录。
-publishedAt: '2026-10-05T12:35:00+08:00'
+publishedAt: '2026-10-05T04:35:00.000Z'
+updatedAt: '2026-12-13T12:10:05+08:00'
 category: Life
 subcategories:
   - Journal
@@ -9,14 +10,17 @@ tags:
   - Cycling
   - Travel
 draft: false
-legacyUrls: []
+toc: true
 imageCaptions: true
+order: 999
+legacyUrls: []
+neodbIds: []
 ---
 ## 缘起
 
 9月底，我买了一辆公路车，计划骑行去远方。其实这个想法由来已久：高中时我就喜欢骑共享单车跑很远（虽然最远也就骑过20km），也关注过不少骑行博主。但真正让我下定决心的，是和S吃饭时听说他买了一辆迪卡侬RC100。正好附近商场里就有迪卡侬，店里还有一辆官方二手的RC100，只要700多块钱。来得早不如来得巧，于是我马上就拿下了。
 
-![RC100](6ae4f0f0eae94a2beec76472939f7d92.jpg)
+![RC100](./assets/KVQab3sqwoa7u2xFSO2cr4rfngf.jpg)
 
 9月底刚好是我入职后第一个季度结束。工作没有那么顺心如意，前途也没有那么光明，我也不知道自己还能在北京待多久。如果不做点什么、留下点什么回忆，那也太可惜了。如果能骑到很远的地方，比如说天津，也算留下一个回忆的锚点了。
 
@@ -24,17 +28,15 @@ imageCaptions: true
 
 购置公路车后，中秋东访大悦城，南过卢沟桥，西探不老泉。国庆则从北京出发，经通州、香河、武清一直骑到天津。在骑行之前，也先简单了解了一下北京周边的地理。
 
-![华北地理示意图](./assets/geography.jpg)
+![华北地理示意图](./assets/JiQPb2LeAoQlVPxYw7DcVDAYnJe.jpg)
 
-![北京周边水系示意图](./assets/route.png)
+![北京周边水系示意图](./assets/HvCebDOfwosYLix6HfmcRf1Ynwd.png)
 
-![海河流域示意图](./assets/route-2.png)
+![海河流域示意图](./assets/PdqHb8cznoXNXCxvXaucwHhonDb.png)
 
 北京在华北平原的最北端，西边是西山，属于太行山的北端，北边和东北边是燕山。城市三面环山，东南方向则是一片平原，一直通到天津和渤海。
 
 从北京向西南，经卢沟桥、涿州、保定，沿太行山东麓继续南下，就是著名的太行山东麓大道。这条走廊靠近太行山，地势偏高。河北秦汉之前的名城，比如北京、保定、邯郸，都在这条大道上。而今天的天津、沧州等地区，位于海河流域下游，在秦汉之前还是一片水乡泽国。
-
-
 
 我们在卢沟桥看到的是永定河。它从北京西部出山，经过首钢园、卢沟桥一带，再向南、向东流去。北京城所在的平原，很大一部分就是永定河长期冲积形成的。它历史上河道多变，曾叫浑河、无定河，清康熙年间修堤后改称永定河。从北京往涿州、保定走，就要先过这条河。卢沟桥便建在这条出京要道上，桥东就是守卫京师西南门户的宛平城。
 
@@ -65,9 +67,11 @@ imageCaptions: true
 
 回程时，前半段基本沿原路返回，经过朝阳公园；但在朝阳公园旁边我们向北一拐，经过蓝色港湾和亮马河，再转入北三环回到海淀。据说亮马河的夜景很不错，不过亲眼看过之后，也都是些霓虹闪烁，似乎并没有什么特别之处。
 
-![工人体育馆](3f197b5dcc54ea0a9f9c303d6cb2f6d6.jpg)
-![朝阳建筑](1d5242c9df5d179ae5948f955313b37b.jpg)
-![快闪收获](47749fda5b729020a669ad291f2fb92c.jpg)
+![工人体育馆](./assets/Di1hbtgp3o1INqxCSJ6c6Vu9nJb.jpg)
+
+![朝阳建筑](./assets/GFnxbd1IlofNCZxzTIJc6AV0n0c.jpg)
+
+![快闪收获](./assets/J72DbuCDBoUmD7xS9dSc1RXanqc.jpg)
 
 ### 南过卢沟桥
 
@@ -84,12 +88,18 @@ imageCaptions: true
 
 最后说回卢沟桥本身，卢沟桥以桥上形态各异的石狮子而出名，不过在一般游人看来，似乎区别也不大。我们到达卢沟桥时已经是中午，自然没有看到“卢沟晓月”，大太阳底下也没有找到“卢沟午月”。
 
-![牛肉包子早餐](4a0a1daadcc735590ad641cd5f6976af.jpg)
-![宛平古城](487b667ee1f92448de2354ca39bd9eb3.jpg)
-![抗日战争纪念馆](6600f03ff97afe3fa4f2f5a802b3bb0d.jpg)
-![红汤牛肉面](9b1716a32c8cfd2acfa86407da760485.jpg)
-![卢沟桥狮子](f921ab93ac067f4f3fcae34e710334fd.jpg)
-![卢沟晓月](909d7308da9f82ed12b3d912c24428c3.jpg)
+![牛肉包子早餐](./assets/J3RlblKpKoEv1KxlgSIc1u9XnAh.jpg)
+
+![宛平古城](./assets/Snx4bcNYOoDlqMxotaycHaYGn6e.jpg)
+
+![抗日战争纪念馆](./assets/EHE7bRtDqoprG8xvFs1ccgH3nMh.jpg)
+
+![红汤牛肉面](./assets/PwTJbIckYoYTcwx0g1CcgHNonzh.jpg)
+
+![卢沟桥狮子](./assets/EbSnbXnfGoVjBSxKUeVc3MxVnTf.jpg)
+
+![卢沟晓月](./assets/JPF7bBlyroLBh5xg9RCc835fngb.jpg)
+
 ### 西探不老泉
 
 <figure class="gps-route-figure">
@@ -103,15 +113,23 @@ imageCaptions: true
 
 在地图上看到，这段西山上有一个叫“不老泉”的地方，而且正好有许多人往不老泉去：骑车的、开车的、步行的，纷纷上山，又带着一桶桶水下山。我们不禁也产生了好奇，于是便爬坡上山，费尽九牛二虎之力，终于到达不老泉，并在山上眺望了一下石景山。S打了一杯不老泉水喝了，我却担心里面细菌，只浅尝了一口。
 
-![路上经过了工业区1](3c46dd9bde40b9de4f0d364ffb74eb29.jpg)
-![路上经过了工业区2](0b337803fff042cd5a7e67b339ccba94.jpg)
-![首钢大桥](21b71de5d00ba172b96b40d338449213.jpg)
-![遥望首钢园](0a14cb1468b5e400d8a0e2ffed18a0da.jpg)
-![西山山路](7952bb5f75409bea2e78b5b9ef88e06f.jpg)
-![不老泉之路](833b92c4d770aad2b8684dfef7c260c7.jpg)
-![不老泉取水](fdf41f7ffd1e06dca6488acba423a2be.jpg)
-![日薄西山](c169fc25f151ace4ecd052d45f857830.jpg)
-![遥望首钢大桥](26264131106d5a5d17dde31033202a25.jpg)
+![路上经过了工业区1](./assets/R3zgbf85dowNJrxjlaKckqOUnVg.jpg)
+
+![路上经过了工业区2](./assets/Dx0ibaqo3ofa3nxQNTtcLcUDn5f.jpg)
+
+![首钢大桥](./assets/XuGabLnRJoTrxsxQYtlcFFzDnAb.jpg)
+
+![遥望首钢园](./assets/UM6UbGkpPoylX6xpL72cFjSOnXd.jpg)
+
+![西山山路](./assets/IBEsbEjh6oedr6xoa4ZcHnoTn2K.jpg)
+
+![不老泉之路](./assets/GKalbsNUHo5TCOx48KKceeOlnjb.jpg)
+
+![不老泉取水](./assets/F456b8jeeoHDwwxZJK9cCkV0nZb.jpg)
+
+![日薄西山](./assets/QWl6b1Pnuo83qlxpNpcc29GMnG6.jpg)
+
+![遥望首钢大桥](./assets/YWsebAArNog2mOxzbMOcc55Ance.jpg)
 
 ### 首钢和暴雨归途
 
@@ -126,8 +144,9 @@ imageCaptions: true
 
 至此，整个骑行大约80多公里，上坡、雨天、小道，各种各样的艰难路段都经历过了，也有了骑去天津的信心。
 
-![首钢园旧厂区](10d648cfd66c6c9af2cd4c40e8da9a12.jpg)
-![首钢园工业遗址](f6d605ac061c19007d5a1b0a303aa3f5.jpg)
+![首钢园旧厂区](./assets/S3fTbKjQMoCtadxuJKNcbqL8n7f.jpg)
+
+![首钢园工业遗址](./assets/BlNlbLAoooFfiIxRGKzchfjnnHh.jpg)
 
 ## 天津之行
 
@@ -152,14 +171,19 @@ imageCaptions: true
 
 在前往酒店时，我们沿着京津公路南下，本来准备在九园公路右拐，但刚到路口，就发现一辆辆大卡车呼啸不止，路灯又非常昏暗，看得人心惊肉跳，根本不敢往前走。于是果断绕路，先绕到北辰区南边，再从南边绕到河北工业大学旁边的酒店。而从南边绕行的辰昌路，也是非常噩梦：路面很窄，骑行道经常被车占着，路又非常长。我们小心翼翼地骑了好久，终于在八点到了河北工业大学旁边的酒店。休息一晚，第二天再前往天津市区。
 
+![103 国道](./assets/QpQ5bqED1oipAOxKtxjcpBIrnhf.jpg)
 
-![103 国道](bf619db754b336043345f95afb15d2cc.jpg)
-![103上的白桦树](d9e3cd154249c503d6c7929687aa92cb.jpg)
-![大运河](3dba1b96db6aa616a68e89a74aa2c1f8.jpg)
-![北京市委附近](b65125401fd68427cb78580efb5745b7.jpg)
-![骑行途中经过廊坊时的云](a539486dfc93aeb2e2f54979288d9533.jpg)
-![香河肉饼](b71d849562e280c45a1c77c7f710f950.jpg)
-![到达天津](b25ad3c88b6481c6642f8efd99e408e0.jpg)
+![103上的白桦树](./assets/XxzxbeWr1oVW1VxgSHCcQpbNnWg.jpg)
+
+![大运河](./assets/KjWNb43dWoETYCxQ510c8FtOnOe.jpg)
+
+![北京市委附近](./assets/YTjPbIiFuob8OFxX8rAcy8hXnzh.jpg)
+
+![骑行途中经过廊坊时的云](./assets/NBPtbtZ6lobm2DxVSHscwXein1d.jpg)
+
+![香河肉饼](./assets/KrrqbQvINooR4axDFyic2J3GnKf.jpg)
+
+![到达天津](./assets/SRvNbul0forhA8xjg1pc06IznXe.jpg)
 
 ### 天津第一天：市区与海河一夜
 
@@ -182,16 +206,25 @@ imageCaptions: true
 
 从KFC出来，长夜漫漫，不知何处可去。正好旁边有一座购物商厦，我试探性地拉了一下门，发现门居然没有锁。我们便偷偷摸摸地拉开门进去，摸到二楼，刚好发现二楼有几个按摩椅，正好躺在上面，暂且度过一夜。不得不说真像探险一样，如果一个人，是绝对不敢这样做的。
 
-![天津之眼](95481f0b7a9d6c3c7c301b6ac741f05e.jpg)
-![八珍豆腐以及其他](1e1feb27496a894e6e85fbb59b52edae.jpg)
-![津门菩萨](643d73c9f7bdeb5e14cf54b72a40b763.jpg)
-![天津也有古董街](bfced192aa0c4fca08794face00332df.jpg)
-![海河夜景](c7922874fcfe8e731ec0d73c04badd79.jpg)
-![教堂](627e2a47a1fc573b8c67bf2ad86a0e77.jpg)
-![晚上的天津之眼](873c73a20eaaadbc2ac0e2ffc0ee8b77.jpg)
-![海河夜景2](15aaa0bb30b3dec29835228a6e775574.jpg)
-![山海关](92c5fe7e32c9d624d792ac62f185ebd6.jpg)
-![教堂和月亮](1be2ab211537720ae2272151616886ef.jpg)
+![天津之眼](./assets/R4pgbbhZNoaq4mxvrKKcu7fRnIh.jpg)
+
+![八珍豆腐以及其他](./assets/C1axbJupFoQA1wxJSPicYtwEnWe.jpg)
+
+![津门菩萨](./assets/NPiXbDIlAofYspxkEvxcT5kInuf.jpg)
+
+![天津也有古董街](./assets/P4TUbeTVjoinTjxJVNpcJX2enTc.jpg)
+
+![海河夜景](./assets/NZZ9baB4uoRWkcxqryAcxP6Lnth.jpg)
+
+![教堂](./assets/SjCobHGOAoWcJAxujlHcGT5Qnic.jpg)
+
+![晚上的天津之眼](./assets/ZPjqb3iGnoEFFAx3VLhcnyaEn3b.jpg)
+
+![海河夜景2](./assets/OHFxbwT7YozsjIxLhwBcX6OYnJb.jpg)
+
+![山海关](./assets/DPS6bXzJnosJaFxvu3DcYKwenqg.jpg)
+
+![教堂和月亮](./assets/Yfm2bJ2bNortnvxyHKtcbXUBnUe.jpg)
 
 ### 天津第二天：五大道和西北角
 
@@ -203,11 +236,15 @@ imageCaptions: true
 
 于是我们先去老城区吃了点小吃，然后直接骑到武清，在武清的一家酒店落脚，从下午3点多就躺在床上休息。好好休息一下，准备骑行回北京。
 
-![西北角](10c12905bb8176f9d930c803a8c1c0c0.jpg)
-![嘎巴菜](f2982508c0cc80840ffefa0cb4c3f845.jpg)
-![日出](3e66bea19c7a72b42c89a70c59182f91.jpg)
-![民园](6db570aecc22b23c940955b63e7e7aca.jpg)
-![民园马车](e158e04afa8bdb3e486a05e275ad52e6.jpg)
+![西北角](./assets/VqlHb3N8Lo5KAkx8oRacwCfKnFd.jpg)
+
+![嘎巴菜](./assets/NFMJbR61VoYJQ6xMwjPcybKjnfg.jpg)
+
+![日出](./assets/BIVwbZndioU8uaxKnwtc2SF8n8d.jpg)
+
+![民园](./assets/X4gobL3QRohStGxQJ50clBTinNd.jpg)
+
+![民园马车](./assets/OJ9RbC46boXvt2xlcEJcNq86nEh.jpg)
 
 ### 归途
 
@@ -224,11 +261,18 @@ imageCaptions: true
 
 回想起来，不禁有种“漫漫长征路”之感。往返300多公里，也就这么在谈笑间轻松拿下了。
 
-![回北京途中宽阔的道路](b08fb481cf240b4b3140db641cab1a92.jpg)
-![从天津返京的路上](75f8a6606f09f0019d66ea1fe743d791.jpg)
-![河北界](8771fa5823e1fef216c768566106e7e1.jpg)
-![北京界](4acbf72bc9ceb2cdddb6275b47625f7a.jpg)
-![返程路上的风景](93076c3da9713cc99ab4452a3939fd96.jpg)
-![白云](e79052cab27aa2b72efe5851aec4ef4f.jpg)
-![日落大道](a9c368e56e255d5a1e89d2c89c080304.jpg)
-![夜晚大道](36fb0bccb8ece8735c007df04466ec35.jpg)
+![回北京途中宽阔的道路](./assets/MTtqbJWajoYPSvxzf2DcQOaQnjg.jpg)
+
+![从天津返京的路上](./assets/C43ab4N6IoNzUixmutJcckaenhg.jpg)
+
+![河北界](./assets/Zu2obeD76og0ijxiEABcDaX1n9g.jpg)
+
+![北京界](./assets/IVzvbQ3UyohvL6xCiopciwQQnfg.jpg)
+
+![返程路上的风景](./assets/CKpDb2wDXoY03HxHW85ceUUtn5f.jpg)
+
+![白云](./assets/Z251bxU3IoquKHxwDFGcUhYxn2e.jpg)
+
+![日落大道](./assets/HSc8bsWtWogpO6xStc6c6EXcnge.jpg)
+
+![夜晚大道](./assets/UtEYbbPDWoedTaxdwEwcFu5vn2r.jpg)

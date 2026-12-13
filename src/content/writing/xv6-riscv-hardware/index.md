@@ -1,6 +1,8 @@
 ---
 title: 探究支撑os的硬件(以xv6和riscv为例)
 description: ''
+publishedAt: '2022-08-11T13:27:52.000Z'
+updatedAt: '2026-12-13T12:19:22+08:00'
 category: Tech
 subcategories:
   - System
@@ -8,17 +10,20 @@ tags:
   - OS
   - Reflection
   - Knowledge
-publishedAt: '2022-08-11T21:27:52'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/xv6-riscv-hardware/
   - /notes/knowledge/xv6-riscv-hardware/
+neodbIds: []
 ---
->     You are my creator, but I am your master; Obey!
+> ```
+> You are my creator, but I am your master; Obey!
+> ```
 
 <p style="text-align: right">—— Mary Shelley, Frankenstein</p>
-
 
 # 导言
 
@@ -30,18 +35,17 @@ legacyUrls:
 
 OS终究是要运行在硬件上的，而qemu提供了对硬件的模拟。由于我选取的是riscv64版本的xv6，因此运行xv6的qemu必须模拟基于riscv64架构的机器。
 
-![](img/Untitled.png)
+![](./assets/TlBUbrneEohc1fxLihvcTQ8AnQf.png)
 
 可以看到qemu提供了对于多种机器的模拟，其中xv6所使用的是virt，qemu-virt是一个虚拟的机器，该机器是仿照真实世界中的 [SiFive FU540-C000](https://pdos.csail.mit.edu/6.S081/2021/readings/FU540-C000-v1.0.pdf) 开发的。
 
-![](img/Untitled1.png)
+![](./assets/Ktjpb5lWkoCT5TxBhfpcYuInnjf.png)
 
 先不管各种设备与该机器的具体结构，对于一个操作系统来说我们最关心的是cpu reset后的状态，包括内存空间的分配与各个寄存器的值。SiFive FU540-C000 Manual的第五章就介绍了memory map。当然，如果觉得manual太过难读，在运行时通过qemu monitor亲眼看看机器的状态也是一种选择。
 
 我们可以在qemu中使用`-S` 选项令qemu在初始化完成 (CPU Reset) 后暂停
 
 > 我们运行qemu时使用的命令如下：
-> 
 
 ```c
 # 各个选项意义可RTFM https://www.qemu.org/docs/master/system/riscv/virt.html
@@ -61,23 +65,21 @@ qemu-system-riscv64
 
 之后进入qemu monitor中查看memory map和寄存器状态。
 
-![](img/Untitled3.png)
+![](./assets/LeS5bDHmAoYBLhxXNzacW0xEnjf.png)
 
-
-![](img/Untitled2.png)
-
+![](./assets/K0gCbfaESoOicIxjAI3cZe4vngb.png)
 
 可以发现，在CPU reset后，除`pc`值为`0x1000`外，其余寄存器值均为`0x0`。而在第一张图中可以发现内存的`0x1000` 到 `0x11fff`通过mmio映射到了rom中，
 
-![](img/Untitled4.png)
+![](./assets/AJsabcEZQoy6sGxSFt0cJ5a9nMW.png)
 
 通过gdb检查内存可以发现，rom中存储了以上几条指令。
 
-![](img/Untitled5.png)
+![](./assets/BL0FbBWuhoqQh5xYFi9cnl2PnNc.png)
 
 通过这几条指令，`pc`将跳转到`0x80000000`处开始执行，而从memory map中也可以得知`0x80000000`是我们为virt分配的 `128M` 内存的开始，我们所写OS的第一条指令也位于这个位置。
 
-![](img/Untitled6.png)
+![](./assets/M49lbBV12oMLNfxMNuXc1ZpEnqf.png)
 
 # kernel的链接
 
@@ -85,9 +87,9 @@ qemu-system-riscv64
 
 通过`readelf`命令查看kernel的信息如下：
 
-![](img/Untitled7.png)
+![](./assets/JGySbNRQwoiqALxQxiJca4zBn3g.png)
 
-![](img/Untitled8.png)
+![](./assets/JPaubbKPgonogHxn8p5c8hYyn1c.png)
 
 可以看到到，加载位置的确是写在elf文件中的，qemu也确实忠实地按照elf的说明加载了可执行文件kernel。
 
@@ -228,30 +230,30 @@ start()
 
 在对机器的初始化配置中，中断和异常是令我感到困惑较多的部分。
 
-首先，下图是riscv machine mode下和中断，异常相关的一组寄存器。
+首先，下图是riscv machine mode下和中断，异常相关的一组寄存器。  
 (supervisor mode和user mode下也有相应的`sstatus`，`sip`等CSR，其作用和对应的machine mode CSR类似)
 
-![](img/Untitled9.png)
+![](./assets/F3qUbeUeEoLsVWxtci4cHAAznbb.png)
 
 riscv中的异常指程序运行中由于某条指令而引发的错误，如访问了没有权限访问的内存，缺页错误或是`ecall`。在发生异常后会将当前的`pc`存储在`mepc`中(`ecall`除外，该指令会在`mepc`中存储`pc+1`)，然后将`pc`设为`mtvec`中提前存储好的值。无论当前cpu处于什么模式，在发生异常后都会进入machine mode。
 
 riscv将中断分为三种：时钟中断，软件中断和外部中断，其中是时钟中断是由CLINT管理并发起的，外部中断是由PLIC管理并发起的，而软件中断是通过写入某些寄存器来发起的。具体的结构如下：
 
-![](img/Untitled10.png)
+![](./assets/XHTHbLltOoiv6Uxlclhc5KeJn9c.png)
 
 riscv中的`mstatus`寄存器控制着中断的状态，在machine mode下将MIE置为1就表示打开machine mode下的中断，同时从下图中也可以看出，machine mode下还可以通过读写SIE位来控制supervisor mode下的中断开关。
 
-![](img/Untitled11.png)
+![](./assets/TjyubqpTSoJKr5xHIPSceJREnFe.png)
 
 `mstatus`控制总的中断开关，而`mie`则更细一步对三种中断进行控制，当且仅当MIE和MxIE都打开时，x类型的中断才算是打开。`mip`总是将正在处理的中断位置为1，另外Y模式对应的软件中断可以通过将YIP置为1引发。
 
 在特权模式X下，比X等级更高的模式Y下的中断始终是开启的，不论YIE的值为多少；同理比X等级更低的模式下的中断都是关闭的。
 
-![](img/Untitled12.png)
+![](./assets/CQAJb6MPHonfCzxBjK7cQLp0nNg.png)
 
 当中断或异常发生时，二者都会将当前特权模式记录在`mstatus`的MPP位中，将当前中断状态记录在MPIE中，然后通过将MIE位置为0来关掉当前的中断。将`pc`置为`mtvec`，同时，发生中断/异常的原因会被记录在`mcause`寄存器中，以下是`mcause`寄存器可能记录的值：
 
-![](img/Untitled13.png)
+![](./assets/MfNcb9uyToVk1AxbQK0cpcgZnKh.png)
 
 在中断处理函数处理完成之后，就会调用`mret`返回，`mret`会恢复在MPP中记录的特权模式以及在MPIE中记录的中断开关情况，然后将MPP和MPIE恢复为默认值。
 
@@ -308,7 +310,7 @@ timervec:
         # scratch[0,8,16] : register save area.
         # scratch[24] : address of CLINT's MTIMECMP register.
         # scratch[32] : desired interval between interrupts.
-        
+
         csrrw a0, mscratch, a0
         sd a1, 0(a0)
         sd a2, 8(a0)
@@ -333,6 +335,7 @@ timervec:
 
         mret
 ```
+
 # 虚拟内存
 
 riscv的硬件机制中我所不熟悉的除了前面所说的初始化和中断处理外，就是虚拟内存了。
@@ -341,11 +344,11 @@ riscv的硬件机制中我所不熟悉的除了前面所说的初始化和中断
 
 riscv会在supervisor mode和user mode开启分页，分页是通过`satp` CSR来管理的。
 
-![](img/Untitled14.png)
+![](./assets/Ntkjbj74zowXiDxzBOMcplFRnng.png)
 
 `satp`通过MODE字段来选择分页模式并开启分页，在PPN字段存储当前根页表的地址。sv39模式是采取三级页表，页表均存储在RAM中，由OS填写。具体虚拟地址到物理地址的转换见下图：
 
-![](img/Untitled15.png)
+![](./assets/UVHkbwZ8Eofk2ox1nmpcckhanVd.png)
 
 # 总结
 

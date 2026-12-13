@@ -1,21 +1,25 @@
 ---
 title: 深度学习基础知识总结
 description: ''
+publishedAt: '2025-01-13T11:29:29.000Z'
+updatedAt: '2026-12-13T12:06:31+08:00'
 category: Tech
 subcategories:
   - AI
 tags:
   - DeepLearning
   - Summary
-publishedAt: '2025-01-13T19:29:29+08:00'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/deep-learning-foundations/
   - /notes/knowledge/deep-learning-foundations/
+neodbIds: []
 ---
-+ [cheat sheet](https://stanford.edu/~shervine/teaching/)
-+ [Machine Learning Glossary](https://ml-cheatsheet.readthedocs.io/en/latest/)
+- [cheat sheet](https://stanford.edu/~shervine/teaching/)
+- [Machine Learning Glossary](https://ml-cheatsheet.readthedocs.io/en/latest/)
 
 ## 基本概念
 
@@ -23,21 +27,21 @@ legacyUrls:
 
 机器学习致力于研究如何通过计算的手段，利用经验来改善系统自身的性能。
 
-经验通常以"**数据**"形式存在，因此机器学习研究的主要内容，是关于在计算机上从数据中产生"**模型**"(model) 的算法，即"**学习算法**" (learning algorithm). 
+经验通常以"**数据"形式存在，因此机器学习研究的主要内容，是关于在计算机上从数据中产生"模型"(model) 的算法，即"学习算法**" (learning algorithm).
 
-记录的集合称为一个"**数据集**" (data set) ，其中每条记录是关于一个事件或对象的描述，称为一个"**示例**"(instance) 或"**样本**"(sample). 反映事件或对象在某方面的表现或性质的事项称为"**属性**"(attribute) 或"**特征**"(feature); 属性上的取值称为"**属性值**" (attribute value). 属性张成的空间称为"**属性空间**" (attribute space) 、"**样本空间**" (sample space)或"**输入空间**"。我们也把一个示例称为一个"**特征向量**" (feature vector).属性的数目被称为样本的"**维数**" (dimensionality).
+记录的集合称为一个"**数据集" (data set) ，其中每条记录是关于一个事件或对象的描述，称为一个"示例"(instance) 或"样本"(sample). 反映事件或对象在某方面的表现或性质的事项称为"属性"(attribute) 或"特征"(feature); 属性上的取值称为"属性值" (attribute value). 属性张成的空间称为"属性空间" (attribute space) 、"样本空间" (sample space)或"输入空间"。我们也把一个示例称为一个"特征向量" (feature vector).属性的数目被称为样本的"维数**" (dimensionality).
 
-从数据中学得模型的过程称为"**学习**"(learning)或"**训练**" (training),这个过程通过执行某个学习算法来完成.训练过程中使用的数据称为"**训练数据**" (training data) ，其中每个样本称为一个"**训练样本**" (training sample),训练样本组成的集合称为"**训练集**" (training set). 学得模型对应了关于数据的某种潜在的规律，因此亦称"**假设**"
-(hypothesis); 这种潜在规律自身，则称为"**真相**"或"**真实**"(ground-truth) ，学习过程就是为了找出或逼近真相.
+从数据中学得模型的过程称为"**学习"(learning)或"训练" (training),这个过程通过执行某个学习算法来完成.训练过程中使用的数据称为"训练数据" (training data) ，其中每个样本称为一个"训练样本" (training sample),训练样本组成的集合称为"训练集" (training set). 学得模型对应了关于数据的某种潜在的规律，因此亦称"假设**"  
+(hypothesis); 这种潜在规律自身，则称为"**真相"或"真实**"(ground-truth) ，学习过程就是为了找出或逼近真相.
 
-学得模型后，使用其母行预测的过程称为"**测试**"(testing) ，被预测的样本
+学得模型后，使用其母行预测的过程称为"**测试**"(testing) ，被预测的样本  
 称为"**测试样本**" (testing sample).
 
 > 都有哪些机器学习算法？
 
-[一份算法列表](https://s3.amazonaws.com/assets.datacamp.com/email/other/ML+Cheat+Sheet_2.pdf)
+[一份算法列表](https://s3.amazonaws.com/assets.datacamp.com/email/other/ML Cheat Sheet_2.pdf)
 
-![](img/CheatSheet.png)
+![](./assets/M9xFbLdZ2oqLP0xL44Xc6fhbnlf.png)
 
 除如图所示的监督和非监督学习外，**强化学习**也是一类基本学习算法。
 
@@ -58,12 +62,12 @@ legacyUrls:
 事实上，归纳偏好对应了学习算法本身所做出的关于"什么样的模型更好"的假设.在具体的现实问题中，这个假设是否成立，即算法的归纳偏好是否与问题本身匹配，大多数时候直接决定了算法能否取得好的性能.
 
 > 不同的神经网络架构既体现了不同的假设空间，也体现了不同的归纳偏好
->
+> 
 > **假设空间**：由架构定义，是模型可以表示的所有可能函数。
->
-> > [理论上来说](https://www.wikiwand.com/en/articles/Universal_approximation_theorem)，一层全连接神经网络（具有足够的神经元和非线性激活函数）就能逼近任意连续函数。
->
-> **归纳偏好**：由架构及其优化过程（例如损失函数、正则化策略）定义，是模型在有限数据下更倾向选择的函数。
+
+> [理论上来说](https://www.wikiwand.com/en/articles/Universal_approximation_theorem)，一层全连接神经网络（具有足够的神经元和非线性激活函数）就能逼近任意连续函数。
+
+**归纳偏好**：由架构及其优化过程（例如损失函数、正则化策略）定义，是模型在有限数据下更倾向选择的函数。
 
 而同时，根据[NFL 定理](https://www.wikiwand.com/en/articles/No_free_lunch_theorem)，**没有任何一种学习算法在所有问题上都优于其他算法**。
 
@@ -90,10 +94,10 @@ legacyUrls:
 
 在实践中，我们希望学习器能对新样本做出准确预测，这要求它从训练数据中学到能适用于所有潜在样本的“普遍规律”。但模型的学习能力可能出现两种极端情况：
 
-1. **过拟合（Overfitting）**：
-   学习器对训练样本学得过于“精准”，甚至将训练样本中特有的噪声或不普遍的特性当成一般规律。这会导致模型对新样本的泛化性能下降。
-2. **欠拟合（Underfitting）**：
-   学习器没有充分捕捉训练样本的一般规律，导致模型在训练集和测试集上的表现都不理想。
+1. **过拟合（Overfitting）**：  
+学习器对训练样本学得过于“精准”，甚至将训练样本中特有的噪声或不普遍的特性当成一般规律。这会导致模型对新样本的泛化性能下降。
+2. **欠拟合（Underfitting）**：  
+学习器没有充分捕捉训练样本的一般规律，导致模型在训练集和测试集上的表现都不理想。
 
 **常见原因：**
 
@@ -119,7 +123,7 @@ legacyUrls:
 
 这引出了**模型选择**（Model Selection）问题： 如何选择一个泛化性能最好的模型？
 
-**理想目标**：直接评估候选模型的泛化误差，选择泛化误差最小的模型。
+**理想目标**：直接评估候选模型的泛化误差，选择泛化误差最小的模型。  
 **现实困境**：泛化误差无法直接获得，训练误差又可能因过拟合而无法准确反映模型性能。
 
 ### 评估方法
@@ -144,7 +148,7 @@ legacyUrls:
 
 #### 2. **交叉验证法（Cross-validation）**
 
-交叉验证将数据集 $D$ 分为 $k$ 个大小相等的互斥子集：
+交叉验证将数据集 $D$ 分为 $k$ 个大小相等的互斥子集：  
 $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \neq j)$
 
 每次用 $k−1$ 个子集作为训练集，剩余一个子集作为测试集，重复 $k$ 次后取测试结果的均值作为最终评估结果。常见的 $k$ 值为 10，称为**10 折交叉验证**（10-fold Cross-validation）。
@@ -166,7 +170,7 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 自助法通过**自助采样**（Bootstrap Sampling）生成新的训练集。每次从原始数据集 $D$ 中随机抽取一个样本放入训练集，并将其放回，再次采样，重复 $m$ 次。采样后：
 
 - $D′$ 为训练集，包含 $m$ 个样本，其中部分样本重复出现。
-- $D \setminus D'$ 作为测试集，包含约 36.8% 的未被采样样本（概率计算如下）： $P(\text{样本未被采样}) = (1 - \frac{1}{m})^m \approx e^{-1} \approx 36.8\%$ 
+- $D \setminus D'$ 作为测试集，包含约 36.8% 的未被采样样本（概率计算如下）： $P(\text{样本未被采样}) = (1 - \frac{1}{m})^m \approx e^{-1} \approx 36.8\%$
 
 **特点：**
 
@@ -177,7 +181,7 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 
 - 改变了数据分布，可能引入估计偏差。
 
-------
+---
 
 #### 参数调节与最终模型选择
 
@@ -186,15 +190,18 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 **常见调参方法：**
 
 1. **网格搜索（Grid Search）：**
+
    - 为每个参数设定取值范围和步长，逐一评估所有参数组合，选择性能最佳者。
    - 计算复杂度较高，但可行性依赖于参数数量和候选值范围。
    - 示例：3 个参数，每个参数有 5 个候选值，需训练 $5^3 = 125$ 个模型。
 2. **随机搜索（Random Search）：**
+
    - 随机采样参数组合，降低计算成本。
 3. **验证集（Validation Set）：**
+
    - 在训练数据中留出一部分作为验证集，用于模型评估和参数调节。
    - 实际测试数据则保留用于最终测试。
-   - 常用的比例是训练集占 70%~80%，测试集占 20%~30%。再从训练集划分出验证集，常见比例是：训练集占原始数据的 60%~70%，验证集占 10%~20%。
+   - 常用的比例是训练集占 70%\~80%，测试集占 20%\~30%。再从训练集划分出验证集，常见比例是：训练集占原始数据的 60%\~70%，验证集占 10%\~20%。
    - 验证集允许模型在开发过程中尝试不同的算法或参数设置，为模型选择和调参提供依据，而测试集不参与这个过程，以**防止评估偏差**。
 
 ## [神经网络](https://ml-cheatsheet.readthedocs.io/en/latest/nn_concepts.html)
@@ -203,7 +210,7 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 
 **神经网络**是由具有适应性的简单单元组成的广泛并行互连的网络，它的组织能够模拟生物神经系统对真实世界物体所作出的交互反应。神经网络中最基本的成分是**神经元** (neuron)模型。
 
-![](img/neuron.png)
+![](./assets/RtD5b1WZ7osWeSxYW4ucRBtsnTC.png)
 
 （M-P 神经元）
 
@@ -211,17 +218,17 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 
 感知机 (Perceptron) 由两层 神经元 组成，感知机能容易地实现逻辑与、或、非运算。
 
-![](img/image-20250113181958415.png)
+![](./assets/CEsYb2C3foIcdZxFlfac3iWbnhg.png)
 
-史一般的，常见的神经网络是形如图所示的层级结构，每层神经元与下
-层神经元全互连。神经元之间不存在同层连接，也不存在跨层连接。这样 的
-神经网络结构通常称为" 多层前馈神经网络 " (multi-layer feedforward neural networks) 
+史一般的，常见的神经网络是形如图所示的层级结构，每层神经元与下  
+层神经元全互连。神经元之间不存在同层连接，也不存在跨层连接。这样 的  
+神经网络结构通常称为" 多层前馈神经网络 " (multi-layer feedforward neural networks)
 
-![](img/neural-network-en.png)
+![](./assets/XmDFbAvaRo2FU5xaqTxcO6xRnsd.png)
 
 ### 反向传播算法
 
-最常用的神经网络训练方法，详见： https://ml-cheatsheet.readthedocs.io/en/latest/backpropagation.html
+最常用的神经网络训练方法，详见： [https://ml-cheatsheet.readthedocs.io/en/latest/backpropagation.html](https://ml-cheatsheet.readthedocs.io/en/latest/backpropagation.html)
 
 ## 深度学习训练技巧
 
@@ -230,6 +237,7 @@ $D = D_1 \cup D_2 \cup ... \cup D_k$​，且 $D_i \cap D_j = \emptyset \, (i \n
 1. 数据集
 2. 模型结构（model bias）
 3. 超参数
+
    1. epoch数目，batch大小等
    2. loss function
    3. 优化算法
@@ -246,11 +254,13 @@ Adam算法结合了RMSProp和动量方法，是目前最常用的优化算法之
 
 - **局部最优解**：损失函数在某个局部区域内达到最小值，这可能导致优化算法在该点停滞，从而影响模型的训练。
 - **鞍点**：在高维空间中，鞍点比局部最优解更多。鞍点的梯度为零，但它既不是最小值也不是最大值，优化算法容易被卡在这种点上。
+
   - **解决鞍点**：可以通过计算**Hessian矩阵**来判断一个点是否为鞍点。训练过程中使用**动量**和**自适应学习率**等技术可以帮助避免被卡住。
 
 #### 2. 小批量与噪声
 
 - **小批量的优势**：小批量训练时，由于每个批次的样本较少，噪声较大，这种噪声有助于模型跳出局部最小值，避免陷入“峡谷”中。实验证明，小批量训练有助于提高模型的泛化能力，并且在测试集上的表现通常更好。
+
   - **劣势**：小批量训练需要更多的时间来完成一个epoch，因为每个batch的训练时间较长。
 - **大批量的劣势**：大批量训练时，由于噪声较小，模型更容易停留在局部最小值，从而导致训练效果不佳。
 
@@ -350,15 +360,15 @@ test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
 class SimpleCNN(nn.Module):
     def __init__(self):
         super(SimpleCNN, self).__init__()
-        
+
         # 第一卷积层，输入1个通道，输出32个通道
         self.conv1 = nn.Conv2d(1, 32, kernel_size=3, stride=1, padding=1)
         self.bn1 = nn.BatchNorm2d(32)  # 批归一化
-        
+
         # 第二卷积层，输入32个通道，输出64个通道
         self.conv2 = nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1)
         self.bn2 = nn.BatchNorm2d(64)  # 批归一化
-        
+
         # 第三卷积层，输入64个通道，输出128个通道
         self.conv3 = nn.Conv2d(64, 128, kernel_size=3, stride=1, padding=1)
         self.bn3 = nn.BatchNorm2d(128)  # 批归一化
@@ -374,20 +384,20 @@ class SimpleCNN(nn.Module):
         # 卷积层 + 激活函数 + 批归一化 + 池化
         x = F.relu(self.bn1(self.conv1(x)))
         x = F.max_pool2d(x, 2)
-        
+
         x = F.relu(self.bn2(self.conv2(x)))
         x = F.max_pool2d(x, 2)
-        
+
         x = F.relu(self.bn3(self.conv3(x)))
         x = F.max_pool2d(x, 2)
-        
+
         # 将特征图展平（Flatten）
         x = x.view(-1, 128 * 7 * 7)
-        
+
         # 全连接层
         x = F.relu(self.fc1(x))
         x = self.dropout(x)  # 在全连接层后应用Dropout
-        
+
         x = self.fc2(x)
         return x
 
@@ -473,4 +483,4 @@ for epoch in range(1, epochs + 1):
 
 ```
 
-[^1]: 周志华. 机器学习[M].
+参考：周志华《机器学习》。

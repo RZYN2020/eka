@@ -1,16 +1,20 @@
 ---
 title: LeetCode Hot 100 · 二分、栈、堆与贪心
 description: ''
+publishedAt: '2025-02-08T16:00:00.000Z'
+updatedAt: '2026-12-13T12:15:14+08:00'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2025-02-09T00:00:00+08:00'
-order: 6
 draft: false
+toc: true
+imageCaptions: false
+order: 6
 legacyUrls:
   - /algorithm/leetcode-hot100-50/
   - /notes/algorithm/leetcode-hot100-50/
+neodbIds: []
 ---
 > 2025.2.9
 
@@ -84,7 +88,7 @@ def lower_bound_general(nums, satisfy):
 
 当然也可以**三分**，三分时就是`bin_search`了
 
-python库中也有二分查找module： https://docs.python.org/3/library/bisect.html
+python库中也有二分查找module： [https://docs.python.org/3/library/bisect.html](https://docs.python.org/3/library/bisect.html)
 
 ### [35. 搜索插入位置](https://leetcode.cn/problems/search-insert-position/)
 
@@ -183,7 +187,7 @@ class Solution:
         return [l, r]
 ```
 
-2. 但其实不必如此
+1. 但其实不必如此
 
 ```python
 class Solution:
@@ -204,8 +208,6 @@ class Solution:
         end = self.lower_bound(nums, target + 1) - 1
         return [start, end]
 ```
-
-
 
 ### [33. 搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array/)
 
@@ -238,8 +240,6 @@ class Solution:
         return -1
 ```
 
-
-
 ### [153. 寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/)
 
 ```python
@@ -257,8 +257,6 @@ class Solution:
         else:
             return nums[l]
 ```
-
-
 
 ### [4. 寻找两个正序数组的中位数](https://leetcode.cn/problems/median-of-two-sorted-arrays/)
 
@@ -288,8 +286,6 @@ class Solution:
                 stack.append(c)
         return len(stack) == 0
 ```
-
-
 
 ### [155. 最小栈](https://leetcode.cn/problems/min-stack/)
 
@@ -384,8 +380,6 @@ class MinStack:
         return res
 ```
 
-
-
 ### [739. 每日温度](https://leetcode.cn/problems/daily-temperatures/)
 
 下一次更高温度。单调栈。
@@ -404,11 +398,9 @@ class MinStack:
         return higher
 ```
 
-
-
 ### [84. 柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram/)
 
-![img](./assets/histogram.jpg)
+![img](./assets/PVtibjJI6o0A4txftNTcf7g3ntg.jpg)
 
 暴力很容易想到。但单调栈的用法真是神来一笔。关键在于判断清楚什么时候需要计算一个矩形的面积。
 
@@ -425,8 +417,6 @@ class Solution:
             stack.append(i)
         return res
 ```
-
-
 
 ## 堆
 
@@ -489,10 +479,6 @@ class MinHeap:
         return self.heap[0] if self.heap else None
 
 ```
-
-
-
-
 
 ### [215. 数组中的第K个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array/)
 
@@ -561,8 +547,6 @@ class Solution:
         return quickselect(0, len(nums) - 1)
 ```
 
-
-
 ```python
 def findKthLargest(nums, k):
     def quickSelect(left, right, k_smallest):
@@ -603,8 +587,6 @@ def findKthLargest(nums, k):
     # 第 k 大的元素就是第 n - k 小的元素
     return quickSelect(0, len(nums) - 1, len(nums) - k)
 ```
-
-
 
 同时也有简单的非原地实现：
 
@@ -647,8 +629,6 @@ def findKthLargest(nums, k):
             heapq.heappop(heap)
     return heap[0]
 ```
-
-
 
 ### [347. 前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/)
 
@@ -769,8 +749,6 @@ def topKFrequent(nums, k):
     return result[:k]
 ```
 
-
-
 ### [295. 数据流的中位数](https://leetcode.cn/problems/find-median-from-data-stream/)
 
 维护两个堆即可
@@ -809,9 +787,9 @@ class MedianFinder:
 ### [121. 买卖股票的最佳时机](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/)
 
 > 给定一个数组 `prices` ，它的第 `i` 个元素 `prices[i]` 表示一支给定股票第 `i` 天的价格。
->
+> 
 > 你只能选择 **某一天** 买入这只股票，并选择在 **未来的某一个不同的日子** 卖出该股票。设计一个算法来计算你所能获取的最大利润。
->
+> 
 > 返回你可以从这笔交易中获取的最大利润。如果你不能获取任何利润，返回 `0`
 
 就是求最大的两天差
@@ -829,12 +807,10 @@ class MedianFinder:
 
 ```
 
-
-
 ### [55. 跳跃游戏](https://leetcode.cn/problems/jump-game/)
 
 > 给你一个非负整数数组 `nums` ，你最初位于数组的 **第一个下标** 。数组中的每个元素代表你在该位置可以跳跃的最大长度。
->
+> 
 > 判断你是否能够到达最后一个下标，如果可以，返回 `true` ；否则，返回 `false` 。
 
 不断拓展farest指针...
@@ -849,17 +825,15 @@ class MedianFinder:
         return True
 ```
 
-
-
 ### [45. 跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/)
 
 > 给定一个长度为 `n` 的 **0 索引**整数数组 `nums`。初始位置为 `nums[0]`。
->
+> 
 > 每个元素 `nums[i]` 表示从索引 `i` 向后跳转的最大长度。换句话说，如果你在 `nums[i]` 处，你可以跳转到任意 `nums[i + j]` 处:
->
+> 
 > - `0 <= j <= nums[i]`
 > - `i + j < n`
->
+> 
 > 返回到达 `nums[n - 1]` 的最小跳跃次数。生成的测试用例可以到达 `nums[n - 1]`。
 
 遍历数组时不断更新到达每个位置的最小跳数即可
@@ -883,14 +857,12 @@ class MedianFinder:
             step += 1
 ```
 
-
-
 ### [763. 划分字母区间](https://leetcode.cn/problems/partition-labels/)
 
 > 给你一个字符串 `s` 。我们要把这个字符串划分为尽可能多的片段，同一字母最多出现在一个片段中。
->
+> 
 > 注意，划分结果需要满足：将所有划分结果按顺序连接，得到的字符串仍然是 `s` 。
->
+> 
 > 返回一个表示每个字符串片段的长度的列表。
 
 从第一个字母起不断拓展即可
@@ -915,8 +887,6 @@ class MedianFinder:
         return res
 ```
 
-
-
 ## 技巧
 
 ### [136. 只出现一次的数字](https://leetcode.cn/problems/single-number/)
@@ -930,14 +900,12 @@ class MedianFinder:
         return reduce(lambda x, y: x ^ y, nums)
 ```
 
-
-
 ### [169. 多数元素](https://leetcode.cn/problems/majority-element/)
 
-> 给定一个大小为 `n` 的数组 `nums` ，返回其中的多数元素。多数元素是指在数组中出现次数 **大于** `⌊ n/2 ⌋` 的元素。
->
+> 给定一个大小为 `n` 的数组 `nums` ，返回其中的多数元素。多数元素是指在数组中出现次数 **大于**`⌊ n/2 ⌋` 的元素。
+> 
 > 你可以假设数组是非空的，并且给定的数组总是存在多数元素。
->
+> 
 > **进阶：**尝试设计时间复杂度为 O(n)、空间复杂度为 O(1) 的算法解决此问题。
 
 一个非常神奇的算法——Boyer-Moore 投票算法
@@ -955,19 +923,13 @@ class MedianFinder:
         return candidate
 ```
 
-
-
-
-
 ### [75. 颜色分类](https://leetcode.cn/problems/sort-colors/)
 
-> 给定一个包含红色、白色和蓝色、共 `n` 个元素的数组 `nums` ，**[原地](https://baike.baidu.com/item/原地算法)** 对它们进行排序，使得相同颜色的元素相邻，并按照红色、白色、蓝色顺序排列。
->
+> 给定一个包含红色、白色和蓝色、共 `n` 个元素的数组 `nums` ，[**原地**](https://baike.baidu.com/item/原地算法) 对它们进行排序，使得相同颜色的元素相邻，并按照红色、白色、蓝色顺序排列。
+> 
 > 我们使用整数 `0`、 `1` 和 `2` 分别表示红色、白色和蓝色。
->
+> 
 > - 你能想出一个仅使用常数空间的一趟扫描算法吗？
-
-
 
 两次双指针
 
@@ -1003,27 +965,25 @@ class Solution:
                 p0 += 1
 ```
 
-
-
 ### [31. 下一个排列](https://leetcode.cn/problems/next-permutation/)
 
 > 整数数组的一个 **排列** 就是将其所有成员以序列或线性顺序排列。
->
+> 
 > - 例如，`arr = [1,2,3]` ，以下这些都可以视作 `arr` 的排列：`[1,2,3]`、`[1,3,2]`、`[3,1,2]`、`[2,3,1]` 。
->
+> 
 > 整数数组的 **下一个排列** 是指其整数的下一个字典序更大的排列。更正式地，如果数组的所有排列根据其字典顺序从小到大排列在一个容器中，那么数组的 **下一个排列** 就是在这个有序容器中排在它后面的那个排列。如果不存在下一个更大的排列，那么这个数组必须重排为字典序最小的排列（即，其元素按升序排列）。
->
+> 
 > - 例如，`arr = [1,2,3]` 的下一个排列是 `[1,3,2]` 。
 > - 类似地，`arr = [2,3,1]` 的下一个排列是 `[3,1,2]` 。
 > - 而 `arr = [3,2,1]` 的下一个排列是 `[1,2,3]` ，因为 `[3,2,1]` 不存在一个字典序更大的排列。
->
+> 
 > 给你一个整数数组 `nums` ，找出 `nums` 的下一个排列。
->
-> 必须**[ 原地 ](https://baike.baidu.com/item/原地算法)**修改，只允许使用额外常数空间。
+> 
+> 必须\*\*[ 原地 ](https://baike.baidu.com/item/原地算法)\*\*修改，只允许使用额外常数空间。
 
 画图搞清楚意思：
 
-![image.png](./assets/e56a66ed318d1761cd8c8f9d1521f82a30c71ecc84f551912b90d8fe254c8f3d-image.png)
+![image.png](./assets/Qac4bO1OLoOVJUxcTNAcG5xtnSd.png)
 
 ```python
     def nextPermutation(self, nums: List[int]) -> None:
@@ -1046,16 +1006,14 @@ class Solution:
             right -= 1
 ```
 
-
-
 ### [287. 寻找重复数](https://leetcode.cn/problems/find-the-duplicate-number/)
 
 > 给定一个包含 `n + 1` 个整数的数组 `nums` ，其数字都在 `[1, n]` 范围内（包括 `1` 和 `n`），可知至少存在一个重复的整数。
->
+> 
 > 假设 `nums` 只有 **一个重复的整数** ，返回 **这个重复的数** 。
->
+> 
 > 你设计的解决方案必须 **不修改** 数组 `nums` 且只用常量级 `O(1)` 的额外空间。
->
+> 
 > 进阶`O(n)时间`
 
 出了这题就等着挂吧x

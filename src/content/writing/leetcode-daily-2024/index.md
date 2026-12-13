@@ -1,19 +1,22 @@
 ---
 title: LeetCode 日题 · 2024 年 1—2 月
 description: ''
+publishedAt: '2024-01-13T16:00:00.000Z'
+updatedAt: '2024-02-16T16:00:00.000Z'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2024-01-14T00:00:00+08:00'
-updatedAt: '2024-02-17T00:00:00+08:00'
-order: 2
 draft: false
+toc: true
+imageCaptions: false
+order: 2
 legacyUrls:
   - /algorithm/leetcode-2024-jan/
   - /notes/algorithm/leetcode-2024-jan/
   - /algorithm/leetcode-2024-feb/
   - /notes/algorithm/leetcode-2024-feb/
+neodbIds: []
 ---
 ## 1.14 [822. 翻转卡片游戏](https://leetcode.cn/problems/card-flipping-game/)
 
@@ -204,8 +207,6 @@ impl Solution {
 }
 ```
 
-
-
 ## 1.21 [构造最长非递减子数组](https://leetcode.cn/problems/longest-non-decreasing-subarray-from-two-arrays/)
 
 第一眼没有考虑清楚，没有认识到对每一个位置的决策都会对后续决策产生影响，有了下面错误答案。
@@ -341,14 +342,14 @@ impl Solution {
 
 ---
 
-##  2.17  [3007. 价值和小于等于 K 的最大数字](https://leetcode.cn/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/)
+## 2.17  [3007. 价值和小于等于 K 的最大数字](https://leetcode.cn/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/)
 
 题解：https://leetcode.cn/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/
 
 视频：https://www.bilibili.com/video/BV1zt4y1R7Tc/?vd_source=226da368954a7c68d6b7e4bbdc91b2cd
 
-+ [数位DP](https://oi-wiki.org/dp/number/)
-+ https://www.bilibili.com/video/BV1rS4y1s721/?spm_id_from=333.337.search-card.all.click&vd_source=226da368954a7c68d6b7e4bbdc91b2cd
+- [数位DP](https://oi-wiki.org/dp/number/)
+- [https://www.bilibili.com/video/BV1rS4y1s721/?spm_id_from=333.337.search-card.all.click&vd_source=226da368954a7c68d6b7e4bbdc91b2cd](https://www.bilibili.com/video/BV1rS4y1s721/?spm_id_from=333.337.search-card.all.click&vd_source=226da368954a7c68d6b7e4bbdc91b2cd)
 
 如果用最朴素的想法去解题，我们需要知道下面三种操作
 
@@ -365,7 +366,7 @@ impl Solution {
 
 又已知常见数据量下的时间复杂度：https://www.acwing.com/blog/content/32/
 
-> 一般ACM或者笔试题的时间限制是1秒或2秒。
+> 一般ACM或者笔试题的时间限制是1秒或2秒。  
 > 在这种情况下，C++代码中的操作次数控制在 10^7∼10^8 为最佳。
 
 因此，上面的操作至少取一个对数；
@@ -404,7 +405,7 @@ impl Solution {
 
 数位DP：**递归方程和从高到底按位枚举有关**
 
-详见：https://algo.itcharge.cn/10.Dynamic-Programming/09.Digit-DP/01.Digit-DP/#_2-2-%E6%95%B0%E5%AD%97-1-%E7%9A%84%E4%B8%AA%E6%95%B0
+详见：https://algo.itcharge.cn/10.Dynamic-Programming/09.Digit-DP/01.Digit-DP/#\_2-2-%E6%95%B0%E5%AD%97-1-%E7%9A%84%E4%B8%AA%E6%95%B0
 
 基本框架：
 
@@ -444,8 +445,6 @@ class Solution:
         return dfs(0, 0, True, False)
 
 ```
-
-
 
 ---
 

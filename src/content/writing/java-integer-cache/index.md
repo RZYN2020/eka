@@ -1,6 +1,8 @@
 ---
 title: Autoboxing and IntegerCache in Java
 description: ''
+publishedAt: '2023-03-07T06:49:32.000Z'
+updatedAt: '2026-12-13T12:20:02+08:00'
 category: Tech
 subcategories:
   - Backend
@@ -8,17 +10,18 @@ tags:
   - Java
   - Interview
   - Knowledge
-publishedAt: '2023-03-07T14:49:32'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/java-integer-cache/
   - /notes/knowledge/java-integer-cache/
+neodbIds: []
 ---
 > When you are on the dancefloor, there is nothing to do but dance.
 
 <p style="text-align: right">—— Umberto Eco, *The Mysterious Flame of Queen Loana*</p>
-
 
 有一道经典的Java面试题：
 
@@ -30,7 +33,7 @@ System.out.print(i == j); // true or false?
 
 由于之前没有准备直接上阵，在碰到这道题时一时不解。但显然这是考察autoboxing(自动装箱)机制，而一般整数转化为Integer对象时肯定是new一个新对象，按理说结果应该为false，但是考虑到在具体实现中可能为了效率考虑会预先缓存一部分整数对象，于是便猜测答案为true。下来网上一查，答案果然为true，但解释却是如下：
 
-![](img/image-20230307151202637.png)
+![](./assets/RgijblH2KoJck6xpjpNcMtvSn7e.png)
 
 这就有点奇怪了——我总觉得缓存多少是具体的编译器或者JVM抑或是相关类库实现的问题，而不该定义在语言规范中，而如果是和具体实现相关的，那么言之凿凿256个数字需要缓存就有点奇怪了。上网查查资料之后，发现256这个数字果然还是Integer类的默认实现中决定的。下面我就综合查找的资料，介绍一下这道题背后可能涉及的知识。
 
@@ -40,9 +43,10 @@ System.out.print(i == j); // true or false?
 
 但是在许多其他面向对象语言中(如Python)，一切皆是对象，一切值皆是引用。这样做比Java好理解许多，具体实现上也易于实现了。但是却带来了效率的低下，这主要有两点原因：
 
-+ 对于整数这样的在编程中最基本且常用的值，如果每次两数相加都返回一个新对象，则是对资源的极大浪费。
-  + 你可能会想：为什么不把整数对象做成单例的？也就是一个只有一个1对象，也只有一个2对象，每次 1 + 1 总能得到同一个2 —— 但注意reference type的特征就是mutable，如果这样就做不到mutable了，和用primitive type表示整数也就没有区别了。
-+ 在JVM执行时，遇到引用需要先解引用才能获取整数值，然后再相加，之后封装成整数对象并返回引用，与直接将整数表示为实现语言的primitive type相比效率天差地别。
+- 对于整数这样的在编程中最基本且常用的值，如果每次两数相加都返回一个新对象，则是对资源的极大浪费。
+
+  - 你可能会想：为什么不把整数对象做成单例的？也就是一个只有一个1对象，也只有一个2对象，每次 1 + 1 总能得到同一个2 —— 但注意reference type的特征就是mutable，如果这样就做不到mutable了，和用primitive type表示整数也就没有区别了。
+- 在JVM执行时，遇到引用需要先解引用才能获取整数值，然后再相加，之后封装成整数对象并返回引用，与直接将整数表示为实现语言的primitive type相比效率天差地别。
 
 因此，为了效率考虑，则需要把整数，浮点数等归入primitive type。这样做就又产生了一个问题：在JVM中，一个值即可能是用实现语言的primitive type表示，也可能用指针表示，我们如何对二者进行区分呢？幸好Java是静态类型语言，在编译之后每条指令所操作的值的类型也是确定的。比如当执行iadd指令时栈上存的值就一定为两个整数。但在动态语言中就不一定了，我们必须要先检查类型是否匹配，然后进行操作。此时为了标明一个值究竟是primitive type还是reference type，我们必须把值的高位留出来作为类型tag以示区分。
 
@@ -75,7 +79,7 @@ public class Box<T> {
 // 上面的泛型类在编译成字节码后
 
 public class org/example/Box {
-    
+
   private Ljava/lang/Object; t
 
   public <init>()V
@@ -128,7 +132,7 @@ public class Main {
 
 好，话题又回到Java的Integer类，正是应为Java的泛型是通过类型擦除实现，所以所有的泛型在背后都有一套统一的表示——也就是Object。但是primitive type却在Java OO继承链之外，也就无法使用泛型了——所有就引入了将primitive type封装成wrapper type的机制。将int封装为Integer即是一个例子。
 
-# Autoboxing  and Integer Cache 
+# Autoboxing  and Integer Cache
 
 虽然已经有了wrapper type，但每次手动封装也是非常麻烦的。所以编译就加入了自动检测类型，在合适的时候将primitive type转化为相应的wrapper type，将wrapper type转化为相应的primitive type的机制，也就是“Autoboxing”与“Unboxing”
 
@@ -147,20 +151,12 @@ System.out.print(i == j); // true or false?
 > ```java
 > public static Integer valueOf(int i)
 > ```
->
+> 
 > Returns an `Integer` instance representing the specified `int` value. If a new `Integer` instance is not required, this method should generally be used in preference to the constructor [`Integer(int)`](https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html#Integer-int-), as this method is likely to yield significantly better space and time performance by caching frequently requested values. This method will always cache values in the range -128 to 127, inclusive, and **may cache other values outside of this range**.
->
-> - **Parameters:**
->
->   `i` - an `int` value.
->
-> - **Returns:**
->
->   an `Integer` instance representing `i`.
->
-> - **Since:**
->
->   1.5
+> 
+> - **Parameters:**`i` - an `int` value.
+> - **Returns:**an `Integer` instance representing `i`.
+> - **Since:**1.5
 
 所以说，除开根据Integer类的实现不同会有不同表现，如果只看标准类库的话那么面试题还没问题的，缓存值的Integer Cache大小总是大于256。但注意到 java doc 中说“may cache other values outside of this range”，这也许就说明还有调节的空间？果然，经查阅，`-XX:AutoBoxCacheMax` 选项就可以调节Integer Cache的大小。
 
@@ -206,7 +202,7 @@ System.out.print(i == j); // true or false?
 
             // Use the archived cache if it exists and is large enough
              ...
-                
+
             // range [-128, 127] must be interned (JLS7 5.1.7)
             assert IntegerCache.high >= 127;
         }

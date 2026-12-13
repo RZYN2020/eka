@@ -1,22 +1,26 @@
 ---
 title: 腾讯算法题记录
 description: ''
+publishedAt: '2025-06-30T16:00:00.000Z'
+updatedAt: '2026-12-13T12:15:35+08:00'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2025-07-01T00:00:00+08:00'
-order: 9
 draft: false
+toc: true
+imageCaptions: false
+order: 9
 legacyUrls:
   - /algorithm/leetcode-tencent/
   - /notes/algorithm/leetcode-tencent/
+neodbIds: []
 ---
 ## [546. 移除盒子](https://leetcode.cn/problems/remove-boxes/)
 
-这题在 Codeforces 上有 2400 分 [CF1107E](https://leetcode.cn/link/?target=https%3A%2F%2Fcodeforces.com%2Fproblemset%2Fproblem%2F1107%2FE)，换算成力扣难度分的话至少有 3000。
+这题在 Codeforces 上有 2400 分 [CF1107E](https://leetcode.cn/link/?target=https://codeforces.com/problemset/problem/1107/E)，换算成力扣难度分的话至少有 3000。
 
-https://codeforces.com/problemset/problem/1107/E
+[https://codeforces.com/problemset/problem/1107/E](https://codeforces.com/problemset/problem/1107/E)
 
 本题可以使用三维动态规划来解决，定义状态 `dp[i][j][k]` 表示在区间 `[i, j]` 内，且在 `boxes[i]` 左边有 `k` 个与 `boxes[i]` 颜色相同的盒子时，移除该区间内所有盒子能获得的最大积分...
 
@@ -40,11 +44,11 @@ class Solution:
 
 ## 625 最小因式分解
 
-https://github.com/doocs/leetcode/blob/main/solution/0600-0699/0625.Minimum%20Factorization/README.md
+[https://github.com/doocs/leetcode/blob/main/solution/0600-0699/0625.Minimum%20Factorization/README.md](https://github.com/doocs/leetcode/blob/main/solution/0600-0699/0625.Minimum Factorization/README.md)
 
-https://zhuanlan.zhihu.com/p/523712273
+[https://zhuanlan.zhihu.com/p/523712273](https://zhuanlan.zhihu.com/p/523712273)
 
-https://zhuanlan.zhihu.com/p/602415886
+[https://zhuanlan.zhihu.com/p/602415886](https://zhuanlan.zhihu.com/p/602415886)
 
 ```python
 class Solution:

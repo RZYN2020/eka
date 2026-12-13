@@ -1,14 +1,19 @@
 ---
 title: 凯撒不做狗屁工作
 description: ''
-publishedAt: '2026-04-18T14:05:00+08:00'
+publishedAt: '2026-04-18T06:05:00.000Z'
+updatedAt: '2026-12-13T12:13:49+08:00'
 category: Life
 subcategories:
   - Journal
 tags: []
 draft: false
+toc: true
+imageCaptions: false
+order: 999
 legacyUrls:
   - /journal/posts/caesar-refuses-bullshit-work/
+neodbIds: []
 ---
 这个世界上的工作，很多都是狗屁工作。
 

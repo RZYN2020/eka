@@ -1,6 +1,8 @@
 ---
-title: 'MySQL 知识点总结 '
+title: MySQL 知识点总结
 description: ''
+publishedAt: '2025-03-12T03:12:50.000Z'
+updatedAt: '2026-12-13T12:03:36+08:00'
 category: Tech
 subcategories:
   - Backend
@@ -9,26 +11,26 @@ tags:
   - Database
   - Interview
   - Summary
-publishedAt: '2025-03-12T11:12:50+08:00'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/mysql-notes/
   - /notes/knowledge/mysql-notes/
+neodbIds: []
 ---
 在后端实习面试中，有 数据库，Java，网络，OS 四大考点，其中又以数据库考察最为频繁。数据库问题中，除了少部分范式相关理论，基本为 [MySQL](https://db-engines.com/en/ranking) 问题。因此，在这里摘录相关知识点，做一个总结，既是为秋招做准备，也是总结找实习过程中的所学知识。
-
-
 
 [b 站视频解析](https://www.bilibili.com/video/BV1mg411s7Ej/?spm_id_from=333.337.search-card.all.click&vd_source=226da368954a7c68d6b7e4bbdc91b2cd)
 
 # 架构
 
-![image-20250312144230196](./img/image-20250312144230196.png)
+![image-20250312144230196](./assets/PoCNbXMNComiE3xKA7gcU8Eanrf.png)
 
 MySQL 整体可分为 Server 层 和 存储引擎 层。Server 层处理客户连接，接收 SQL 语句，生成执行计划，并调用存储引擎 API 来获取 / 写入具体数据。每一个客户端连接都由一个线程来负责处理。每个 table 都可以设置不同的存储引擎。[具体流程](https://tangocc.github.io/2018/10/11/mysql-sourcecode/)
 
-![img](./img/post-mysql-client-server.jpg)
+![img](./assets/TXcfbdMOtofDTixHrlhcsvrUn2g.jpg)
 
 存储引擎自定义实现数据的物理，逻辑组织以及索引，事务等特性。（因此面试考察的问题几乎都属于存储引擎层）抽象存储引擎层 api 是通过抽象类 [handler](https://github.com/MariaDB/server/blob/11.4/sql/handler.h#L3200) 来实现。[a minimal sorage engine in c++](https://notes.eatonphil.com/2024-01-09-minimal-in-memory-storage-engine-for-mysql.html)
 
@@ -42,15 +44,15 @@ MySQL 采用插件式存储引擎，我们可以根据使用场景 [选择合适
 
 [B-tree 资源](https://eatonphil.com/btrees.html)
 
-**在 InnoDB 中，表都是根据主键顺序以索引的形式存放的，这种存储方式的表称为索引组织表 **。又 InnoDB 使用了 **B+ 树索引模型 **，所以数据都是存储在 B+ 树中的。每一个索引在 InnoDB 里面对应一棵 B+ 树。
+\*\*在 InnoDB 中，表都是根据主键顺序以索引的形式存放的，这种存储方式的表称为索引组织表 \*\*。又 InnoDB 使用了 \*\*B+ 树索引模型 \*\*，所以数据都是存储在 B+ 树中的。每一个索引在 InnoDB 里面对应一棵 B+ 树。
 
 聚簇索引是主键所在的索引，数据也存在其中。
 
-![img](./img/1KuzO7phNev6gAl3MkA3UCg@2x.png)
+![img](./assets/LEyPbKb8ponNdjxwOCfcrC94nEf.png)
 
 二级索引是初次之外的索引，查询后得到主键，其他信息需要到主索引中 “**回表查询**”。
 
-![img](./img/1RJi_b9hUYo2aqIwXJR4t7g@2x.png)
+![img](./assets/HAoPbEpbZofWFDxiPCbcIe7qnCf.png)
 
 除此之外，也可以对多个键进行**联合索引**。联合索引的建立应该遵循最左前缀原则。
 
@@ -60,7 +62,7 @@ MySQL 采用插件式存储引擎，我们可以根据使用场景 [选择合适
 
 事务的执行流程：
 
-![clipboard.png](./img/b784879632ec95e8edb464aab8ea92a2.png)
+![clipboard.png](./assets/J3Usb0LfvoHWj8xicUEclV6PnAh.png)
 
 事务指满足 ACID 特性的一组操作。
 
@@ -82,13 +84,13 @@ MySQL 采用插件式存储引擎，我们可以根据使用场景 [选择合适
 
 Insert Undo Record 仅仅是为了可能的事务回滚准备的，并不在 MVCC 功能中承担作用。因此只需要记录对应 Record 的 Key，供回滚时查找 Record 位置即可。
 
-![insert_undo_record](./img/insert_undo_record.png)
+![insert_undo_record](./assets/ZroxbfjRYoSNJpxR4LgcNZ0LnHc.png)
 
 其中 Undo Number 是 Undo 的一个递增编号，Table ID 用来表示是哪张表的修改。下面一组 Key Fields 的长度不定，因为对应表的主键可能由多个 field 组成，这里需要记录 Record 完整的主键信息，回滚的时候可以通过这个信息在索引中定位到对应的 Record。除此之外，在 Undo Record 的头尾还各留了两个字节用户记录其前序和后继 Undo Record 的位置。
 
 由于 MVCC 需要保留 Record 的多个历史版本，当某个 Record 的历史版本还在被使用时，这个 Record 是不能被真正的删除的。因此，当需要删除时，其实只是修改对应 Record 的 Delete Mark 标记。对应的，如果这时这个 Record 又重新插入，其实也只是修改一下 Delete Mark 标记，也就是将这两种情况的 delete 和 insert 转变成了 update 操作。再加上常规的 Record 修改，因此这里的 Update Undo Record 会对应三种 Type：TRX_UNDO_UPD_EXIST_REC、TRX_UNDO_DEL_MARK_REC 和 TRX_UNDO_UPD_DEL_REC。他们的存储内容也类似：
 
-![update_undo_record](./img/update_undo_record.png)
+![update_undo_record](./assets/JAjvb5CEEo0I6kx8sj9css7gneg.png)
 
 除了跟 Insert Undo Record 相同的头尾信息，以及主键 Key Fileds 之外，Update Undo Record 增加了：
 
@@ -98,11 +100,11 @@ Insert Undo Record 仅仅是为了可能的事务回滚准备的，并不在 MVC
 
 每个事务其实会修改一组的 Record，对应的也就会产生一组 Undo Record，这些 Undo Record 收尾相连就组成了这个事务的 **Undo Log**。除了一个个的 Undo Record 之外，还在开头增加了一个 Undo Log Header 来记录一些必要的控制信息，因此，一个 Undo Log 的结构如下所示：
 
-![undo_log](./img/undo_log.png)
+![undo_log](./assets/WUhrbr3ZYoYIFVxPTs0cXV9knsc.png)
 
 索引中的同一个 Record 被不同事务修改，会产生不同的历史版本，这些历史版本又通过 **Rollptr** 穿成一个链表，供 MVCC 使用。如下图所示：
 
-![undo_logicial](./img/undo_logical.png)
+![undo_logicial](./assets/VjCdblqPVoOWd7xxKNvcAAztnyd.png)
 
 insert undo log 在事务结束后即可回收，但 update undo log 需要支持 MVCC，不能直接删除。当某个历史版本已经确认不会被任何现有的和未来的事务看到的时候，就应该被清理掉。
 
@@ -116,12 +118,12 @@ insert undo log 在事务结束后即可回收，但 update undo log 需要支�
 
 InnoDB 中实现了四大隔离级别：
 
-|     隔离级别     | 脏读 | 不可重复读 | 幻读 |
-| :--------------: | :--: | :--------: | :--: |
-| READ-UNCOMMITTED |  √   |     √      |  √   |
-|  READ-COMMITTED  |  ×   |     √      |  √   |
-| REPEATABLE-READ  |  ×   |     ×      |  √   |
-|   SERIALIZABLE   |  ×   |     ×      |  ×   |
+| 隔离级别 | 脏读 | 不可重复读 | 幻读 |
+|-|-|-|-|
+| READ-UNCOMMITTED | √ | √ | √ |
+| READ-COMMITTED | × | √ | √ |
+| REPEATABLE-READ | × | × | √ |
+| SERIALIZABLE | × | × | × |
 
 Innodb 通过锁机制和 MVCC 来实现各种隔离级别，其中锁又分为：
 
@@ -137,7 +139,7 @@ Innodb 通过锁机制和 MVCC 来实现各种隔离级别，其中锁又分为�
 
 1. LOCK_REC_NOT_GAP 精准行锁，锁住某一行
 2. LOCK_GAP 锁住某两行间隙，防止插入
-3. LOCK_ORDINARY  next-key 锁 = LOCK_GAP  + LOCK_REC_NOT_GAP 
+3. LOCK_ORDINARY  next-key 锁 = LOCK_GAP  + LOCK_REC_NOT_GAP
 4. LOCK_INSERT_INTENTION 插入意向锁，共享的 gap 锁
 
 如果要加多个锁，会强制使用 **两段锁协议** 以保证可串行化。
@@ -172,7 +174,7 @@ redo log 是一种 WAL（Write-Ahead Logging）。当有一条记录需要更新
 
 有了 redo log，InnoDB 就可以保证即使数据库发生异常重启，之前提交的记录都不会丢失，这个能力称为 **crash-safe**。
 
-那么我们需要什么样的 REDO 呢？首先，REDO 的维护增加了一份写盘数据，同时为了保证数据正确，事务只有在他的 REDO 全部落盘才能返回用户成功，REDO 的写盘时间会直接影响系统吞吐，显而易见，**REDO 的数据量要尽量少 **。其次，系统崩溃总是发生在始料未及的时候，当重启重放 REDO 时，系统并不知道哪些 REDO 对应的 Page 已经落盘，因此 REDO 的重放必须可重入，即 **REDO 操作要保证幂等 **。最后，为了便于通过并发重放的方式加快重启恢复速度，REDO 应该是 ** 基于 Page** 的，即一个 REDO 只涉及一个 Page 的修改。
+那么我们需要什么样的 REDO 呢？首先，REDO 的维护增加了一份写盘数据，同时为了保证数据正确，事务只有在他的 REDO 全部落盘才能返回用户成功，REDO 的写盘时间会直接影响系统吞吐，显而易见，\*\*REDO 的数据量要尽量少 \*\*。其次，系统崩溃总是发生在始料未及的时候，当重启重放 REDO 时，系统并不知道哪些 REDO 对应的 Page 已经落盘，因此 REDO 的重放必须可重入，即 \*\*REDO 操作要保证幂等 **。最后，为了便于通过并发重放的方式加快重启恢复速度，REDO 应该是 \*\* 基于 Page** 的，即一个 REDO 只涉及一个 Page 的修改。
 
 数据量小是 **Logical Logging** 的优点，而幂等以及基于 Page 正是 **Physical Logging** 的优点，因此 InnoDB 采取了一种称为 **Physiological Logging** 的方式，来兼得二者的优势。所谓 Physiological Logging，就是以 Page 为单位，但在 Page 内以逻辑的方式记录。
 
@@ -182,13 +184,13 @@ redo log 是一种 WAL（Write-Ahead Logging）。当有一条记录需要更新
 
 其中，PageID 指定要操作的 Page 页，Record Offset 记录了 Record 在 Page 内的偏移位置，后面的 Field 数组，记录了需要修改的 Field 以及修改后的 Value。
 
-MySQL 的 InnoDB 页大小为 16KB，而操作系统（如 Linux）的页大小为 4KB。InnoDB 将一个 16KB 的页写入磁盘时，需要拆分为 4 个操作系统页（4KB×4）。若在写入过程中发生崩溃（如断电），可能出现仅部分操作系统页成功写入的情况，导致 InnoDB 页数据损坏。这种损坏无法通过 Redo Log 恢复，因为 **Redo Log 记录的是操作而非完整页数据 **。
+MySQL 的 InnoDB 页大小为 16KB，而操作系统（如 Linux）的页大小为 4KB。InnoDB 将一个 16KB 的页写入磁盘时，需要拆分为 4 个操作系统页（4KB×4）。若在写入过程中发生崩溃（如断电），可能出现仅部分操作系统页成功写入的情况，导致 InnoDB 页数据损坏。这种损坏无法通过 Redo Log 恢复，因为 \*\*Redo Log 记录的是操作而非完整页数据 \*\*。
 
-![img](./img/640.png)
+![img](./assets/Rfqmby9uHozSljxCuoOcXMSBnoh.png)
 
 InnoDB 中采用了 **Double Write Buffer** 的方式来通过写两次的方式保证恢复的时候找到一个正确的 Page 状态。它的作用是，在把页写到数据文件之前，InnoDB 先把它们写到一个叫 Double Write Buffer（双写缓冲区）的共享表空间内，在写 Double Write Buffer 完成后，InnoDB 才会把页写到数据文件的适当的位置。如果在写页的过程中发生意外崩溃，InnoDB 在稍后的恢复过程中在 Double Write Buffer 中找到完好的 page 副本用于恢复。
 
-![img](./img/640-1741785310081-3.png)
+![img](./assets/WuvPbbTmNoEB23xFnmucg3hfnPf.png)
 
 Double Write Buffer 能够保证找到一个正确的 Page 状态，我们还需要知道这个状态对应 REDO 上的哪个记录，来避免对 Page 的重复修改。为此，InnoDB 给每个 REDO 记录一个全局唯一递增的标号 **LSN (Log Sequence Number)**。Page 在修改时，会将对应的 REDO 记录的 LSN 记录在 Page 上（FIL_PAGE_LSN 字段），这样恢复重放 REDO 时，就可以来判断跳过已经应用的 REDO，从而实现重放的幂等。
 
@@ -199,10 +201,11 @@ MySQL 中使用 binlog 做 **主从库间的备份**。
 最开始 MySQL 里并没有 InnoDB 引擎。MySQL 自带的引擎是 MyISAM，但是 MyISAM 没有 crash-safe 的能力，binlog 日志只能用于归档。而 InnoDB 是另一个公司以插件形式引入 MySQL 的，既然只依靠 binlog 是没有 crash-safe 能力的，所以 InnoDB 使用另外一套日志系统 —— 也就是 redo log 来实现 crash-safe 能力。
 
 这两种日志有以下三点不同。
+
 1. redo log 是 InnoDB 引擎特有的；binlog 是 MySQL 的 Server 层实现的，所有引擎都可以使用。
 2. redo log 是物理日志，记录的是 “在某个数据页上做了什么修改”；binlog 是逻辑日志，记录的是这个语句的原始逻辑，比如 “给 ID=2 这一行的 c 字段加 1”。
 3. redo log 是循环写的，空间固定会用完；binlog 是可以追加写入的。“追加写” 是指 binlog 文件写到一定大小后会切换到下一个，并不会覆盖以前的日志。
 
-![image-20250312212359944](./img/image-20250312212359944.png)
+![image-20250312212359944](./assets/Q7MJbaFkRocUdPxUe9rcELBIneb.png)
 
 MySQL 采用**两阶段提交**(2PC) 机制，是为了解决 redo log（重做日志） 和 binlog（归档日志） 之间的逻辑一致性问题，确保事务的原子性和持久性。

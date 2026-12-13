@@ -1,17 +1,20 @@
 ---
 title: LeetCode Hot 100 · 哈希、双指针与滑动窗口
 description: ''
+publishedAt: '2024-11-21T16:00:00.000Z'
+updatedAt: '2025-06-30T16:00:00.000Z'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2024-11-22T00:00:00+08:00'
-updatedAt: '2025-07-01T00:00:00+08:00'
-order: 3
 draft: false
+toc: true
+imageCaptions: false
+order: 3
 legacyUrls:
   - /algorithm/leetcode-hot100-12/
   - /notes/algorithm/leetcode-hot100-12/
+neodbIds: []
 ---
 > 2024.11.22
 
@@ -69,7 +72,7 @@ class Solution:
 
 **只考虑**数组的一个子区间，能否求出这个子区间的最长序列呢？
 
-考虑其中数组中任意一个数 `n`，与他相邻的数肯定为 `n+1` `n-1`
+考虑其中数组中任意一个数 `n`，与他相邻的数肯定为 `n+1n-1`
 
 如果在**扩展**区间时有一个大哈希表，key 为区间端点，value 为该**区间长度**（可以不用记录端点下标！）
 
@@ -152,7 +155,7 @@ class Solution:
 
 ### [11. 盛最多水的容器](https://leetcode.cn/problems/container-with-most-water/)
 
-![img](./assets/question_11.jpg)
+![img](./assets/PlqgbEiO6ojHIQxqLRDcV8GDnCg.jpg)
 
 暴力解法：枚举所有可能容量组合 `O(n^2)`
 
@@ -187,9 +190,11 @@ class Solution:
 > 给你一个整数数组 `nums` ，判断是否存在三元组 `[nums[i], nums[j], nums[k]]` 满足 `i != j`、`i != k` 且 `j != k` ，同时还满足 `nums[i] + nums[j] + nums[k] == 0` 。请你返回所有和为 `0` 且不重复的三元组。
 
 1. 考虑如果固定一个数，就成了「两数之和」问题。`O(n^2)`
+
    1. 此时的两重遍历顺序如果再一致化？ -> 但也没办法知道第三个数是什么...
 2. 考虑到三数之和一定为 0，同时还有 **不重复** 的要求
 3. 不重复 -> 排序，然后内层循环用双指针（还是简化遍历）
+
    1. 为什么「两数之和」不用双指针？-> 排序耗时太长
 
 ```python
@@ -227,16 +232,17 @@ class Solution:
 
 ### [42. 接雨水](https://leetcode.cn/problems/trapping-rain-water/)
 
-![img](./assets/rainwatertrap.png)
+![img](./assets/LklTb6cm0oNumTx9hLMcC9iin5g.png)
 
 1. 暴力思路显然超时（每一层分别遍历）
 2. 考虑：
+
    1. 什么时候能接到雨水 -> 凹形
    2. 什么是凹 -> 两侧墙中较矮侧为单侧极值（从此望去，一马平川
 
 所以
 
-![fig1](./assets/1.png)
+![fig1](./assets/I1ZcbGxdIo9aoRxYgVLcUML5nQc.png)
 
 ```python
 class Solution:
@@ -256,8 +262,6 @@ class Solution:
         ans = sum(min(leftMax[i], rightMax[i]) - height[i] for i in range(n))
         return ans
 ```
-
-
 
 ## 滑动窗口
 
@@ -362,11 +366,9 @@ class Solution:
         return res
 ```
 
-
-
 ### [239. 滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/)
 
-![image-20241122205142911](./assets/image-20241122205142911.png)
+![image-20241122205142911](./assets/WTubbItfDoreIaxhj8DcPBBonvf.png)
 
 一开始思路：
 
@@ -375,7 +377,7 @@ class Solution:
 当然有，但前提是你知道 api
 
 > 可以将自定义元素和一个可比较的键（如数字）组合成元组，然后将元组添加到堆中。`heapq` 模块会首先比较元组的第一个元素。
->
+> 
 > 或者 可以在自定义类中实现 `__lt__`（小于）方法，`heapq` 模块会使用这个方法来进行元素之间的比较。
 
 ```python
@@ -400,7 +402,7 @@ class Solution:
 `O(n)` 的优化？你没看错...
 
 > 由于我们需要求出的是滑动窗口的最大值，如果当前的滑动窗口中有两个下标 i 和 j，其中 i 在 j 的左侧（i<j），并且 i 对应的元素不大于 j 对应的元素（nums[i]≤nums[j]），那么会发生什么呢？
->
+> 
 > 当滑动窗口向右移动时，只要 i 还在窗口中，那么 j 一定也还在窗口中，这是 i 在 j 的左侧所保证的。因此，由于 nums[j] 的存在，nums[i] 一定不会是滑动窗口中的最大值了，我们可以将 nums[i] 永久地移除。
 
 (**深入滑动过程内部**

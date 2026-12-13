@@ -1,16 +1,20 @@
 ---
 title: LeetCode Hot 100 · 树、图与回溯
 description: ''
+publishedAt: '2025-02-10T16:00:00.000Z'
+updatedAt: '2026-12-13T12:15:16+08:00'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2025-02-11T00:00:00+08:00'
-order: 7
 draft: false
+toc: true
+imageCaptions: false
+order: 7
 legacyUrls:
   - /algorithm/leetcode-hot100-77/
   - /notes/algorithm/leetcode-hot100-77/
+neodbIds: []
 ---
 > 2025.2.11
 
@@ -23,14 +27,18 @@ legacyUrls:
 其中略微有趣的题目有：
 
 1. [101. 对称二叉树](https://leetcode.cn/problems/symmetric-tree/)
+
    1. 注意对称和相等的区别
 2. [98. 验证二叉搜索树](https://leetcode.cn/problems/validate-binary-search-tree/)
+
    1. 注意每次递归时需要判断字节点值是否处于某个**范围**
    2. 以及**二叉搜索树的中序遍历序列就是有序的**
 3. [199. 二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view/)
+
    1. 层序遍历需要bfs
 4. [236. 二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/)
-   1. [其他的LCA算法](https://oi-wiki.org/graph/lca/#tarjan-%E7%AE%97%E6%B3%95)
+
+   1. [其他的LCA算法](https://oi-wiki.org/graph/lca/#tarjan-算法)
 
 ## 图论
 
@@ -64,8 +72,6 @@ bag为queue -> BFS
 
 bag为优先队列 -> 某些适用于贪心算法的最优问题（如Dijkstra算法求最短路径）
 
-
-
 下面两题遍历+标记即可求解：
 
 [200. 岛屿数量](https://leetcode.cn/problems/number-of-islands/)
@@ -89,7 +95,7 @@ bag为优先队列 -> 某些适用于贪心算法的最优问题（如Dijkstra�
 ### [79. 单词搜索](https://leetcode.cn/problems/word-search/)
 
 > 给定一个 `m x n` 二维字符网格 `board` 和一个字符串单词 `word` 。如果 `word` 存在于网格中，返回 `true` ；否则，返回 `false` 。
->
+> 
 > 单词必须按照字母顺序，通过相邻的单元格内的字母构成，其中“相邻”单元格是那些水平相邻或垂直相邻的单元格。同一个单元格内的字母不允许被重复使用。
 
 典型的回溯做法可参考本题。
@@ -124,8 +130,6 @@ class Solution:
                     return True
         return False
 ```
-
-
 
 ### [17. 电话号码的字母组合](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/)
 

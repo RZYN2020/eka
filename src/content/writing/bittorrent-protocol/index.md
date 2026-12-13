@@ -1,7 +1,8 @@
 ---
 title: BitTorrent协议及其扩展
 description: ''
-publishedAt: '2024-11-16T21:58:53+08:00'
+publishedAt: '2024-11-16T13:58:53.000Z'
+updatedAt: '2026-12-13T12:12:29+08:00'
 category: Tech
 subcategories:
   - System
@@ -9,24 +10,26 @@ tags:
   - BitTorrent
   - Knowledge
 draft: false
+toc: true
+imageCaptions: false
+order: 999
 legacyUrls:
   - /posts/bittorrent-protocol/
+neodbIds: []
 ---
 “I call architecture frozen music...” - Goethe
-
-
 
 BitTorrent 是一个 p2p 下载协议，官网网站见[这里](http://bittorrent.org/)。官方网站内不仅含有标准规范，而且仿照PEP（Python Enhancement Protocol），有着自己的 BEP，用来对协议进行增强。
 
 不过官方标准规范较为难懂，这里有一份协议的非官方版本，更易于理解： [Unofficial Specification](https://wiki.theory.org/BitTorrentSpecification)
 
-这里也有一份简介： https://web.cs.ucla.edu/classes/cs217/05BitTorrent.pdf
+这里也有一份简介： [https://web.cs.ucla.edu/classes/cs217/05BitTorrent.pdf](https://web.cs.ucla.edu/classes/cs217/05BitTorrent.pdf)
 
 # p2p 网络
 
 最严格的 p2p 网络定义为：
 
-> A communications model in which each party has the same capabilities and either party can initiate a communication session 
+> A communications model in which each party has the same capabilities and either party can initiate a communication session
 
 也就是网络中每个节点都起相同功能，且不会出现单点故障。与之相反，server-client  式的架构就被称为 集中式 网络。
 
@@ -36,7 +39,7 @@ ARPNET 就是 p2p 式的；DNS system 可以算 p2p 和 集中式 的一个折�
 
 因此，一个宽松一点的 p2p 定义：
 
-> “A distributed network architecture may be called a Peer-to-Peer (P-to-P, P2P,...) network, if the participants share a part of their own (hardware) resources (processing power, storage capacity, network link capacity, printers,...). These shared resources are necessary to provide the Service and content offered by the network (e.g. file sharing or shared workspaces for collaboration). They are accessible by other peers directly, without passing intermediary entities. The participants of such a network are thus resource (Service and content) providers as well as resource (Service and content) requestors (Servant-concept).” 
+> “A distributed network architecture may be called a Peer-to-Peer (P-to-P, P2P,...) network, if the participants share a part of their own (hardware) resources (processing power, storage capacity, network link capacity, printers,...). These shared resources are necessary to provide the Service and content offered by the network (e.g. file sharing or shared workspaces for collaboration). They are accessible by other peers directly, without passing intermediary entities. The participants of such a network are thus resource (Service and content) providers as well as resource (Service and content) requestors (Servant-concept).”
 
 这样的定义下，虽然不能完全避免单点故障，但的确体现出来 p2p 的本质：
 
@@ -59,18 +62,18 @@ BitTorrent 协议与在它之前的 p2p 协议相比，有一个特点：它会�
 
 但是在 BitTorrent 下，对于一个非常火爆的已经有很多人下载好的文件，我们就可以同时向他们所有人请求文件块，充分利用自己的下载带宽了。这也是为什么 BitTorrent 一经推出就统治了 p2p 下载界。
 
-![image-20241116172850559](./assets/image-20241116172850559.png)
+![image-20241116172850559](./assets/AUpsbCPOioJrlAxrRbRcbV3Vnih.png)
 
 > 比如上面的文件，有 169 人上传，只有 18 人下载，可想而知下载速度是非常快的
 
 BitTorrent 的架构中含有如下实体：
 
-+ 一个元信息文件： torrent file
-+ 一个集中式 tracker
-+ 第一个参与者：seed
-+ 其他参与者：leecher
+- 一个元信息文件： torrent file
+- 一个集中式 tracker
+- 第一个参与者：seed
+- 其他参与者：leecher
 
-![BitTorrent-Architecture](./assets/BitTorrent-Architecture-1731757524496-3.png)
+![BitTorrent-Architecture](./assets/ELugbDHg2o3Ee8xD14YcDThpnpf.png)
 
 tracker 会记录哪些 peer 正在下载文件，并帮助他们互相认识。peer 通过 http 协议和 tracker 进行通信，以获取相关信息。
 
@@ -119,7 +122,7 @@ BitTorrent 中，由于 tracker 服务器的存在，所以不能达到 "真p2p"
 
 DHT 的基本思想为：将所有 node 连接成一个环，环上每个 node 都负责存储某一范围内的 key，且知道相邻 node 的地址。查询时沿着环就可以找到目标key了。当添加或删除新 node 时，都调整数据分布以使得环结构仍然成立。
 
-![Basic Lookup in DHT](./assets/AtNFZ.png)
+![Basic Lookup in DHT](./assets/ROMvbh4xAol9tMxeIP6crhO7nsO.png)
 
 ## Upnp
 

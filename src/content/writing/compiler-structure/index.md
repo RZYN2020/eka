@@ -1,35 +1,35 @@
 ---
 title: 编译器的结构与任务
 description: ''
+publishedAt: '2023-03-06T03:52:38.000Z'
+updatedAt: '2026-12-13T12:13:57+08:00'
 category: Tech
 subcategories:
   - System
 tags:
   - Compiler
   - Knowledge
-publishedAt: '2023-03-06T11:52:38'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/compiler-structure/
   - /notes/knowledge/compiler-structure/
+neodbIds: []
 ---
 > Surely all this is not without meaning.
 
-
 <p style="text-align: right">—— HERMAN MELVILLE, Moby-Dick, 1851 </p>
 
-
-
 > 虽然题目起得很大，但是内容也只涉及了编译器实现的一小部分，主要还是一些自己对编译器high level的认识，加上部分cs143实验的总结。
-
 
 # 什么是编译器
 
 一个编程语言可以看作一个从它的合法程序集合到运行时行为的total function，设为`f`。我们编程则是已知运行时行为b，求解出一个合法程序`a`以使得`f(a)=b`的过程。函数`f`一般都为可计算函数，且`f`对应的计算规则也是比较特殊以使得我们也较易掌握的，具体而言，就是可以采用模块化，分而治之这样的思想来构造出`a`，这种计算规则常常表现为定义在AST上的求值规则(如opretional semantic)。
 
 > 确定合法程序的集合的规则一般被称为 syntax
->
+> 
 > 而total function `f` 一般被称为 semantics
 
 有一部分的编程语言`u`被称为unsafe的，因为`codom(u)`往往含有一些我们——编程人员觉得不好的行为。比如该行为取决于目标代码所运行的机器，或是产生该行为的计算规则十分特殊(比如说数组越界不报错而是返回42)。而相应的，`codom(u)`均是好的行为的编程语言我们称为safe的编程语言。safe语言的例子有java，而c则是一个unsafe的语言。不过在实际编写代码，尤其是系统软件中，就算是safe的语言也往往会进行一些扩展，以允许编写一些与具体机器有关的unsafe操作。
@@ -58,7 +58,7 @@ dom(lexer) = {装饰后的语法树}    codom(lexer) = {目标代码}
 之所以一个compiler要被拆分为几个独立的部分，是因为这些部分的功能都相当内聚，互相之间联系较少。从错误处理的角度来看，lexer是用`正则表达式`排除错误程序，而parser是用`CFG`排除错误程序，semant做的事情则比较复杂，采用了多种技术来排除掉错误程序，并输出合法程序。
 
 > 我们又常常说  由 lexer 和 parser 定义了语法规则，通过lexer和parser检查的是满足语法规则的程序，这个阶段所以被称为语法分析阶段
->
+> 
 > semant定义了静态语义规则，通过semant检查的是满足静态语义规则的程序，这个阶段所以被称为语义分析阶段。
 
 # 语义分析阶段的任务
@@ -68,7 +68,7 @@ dom(lexer) = {装饰后的语法树}    codom(lexer) = {目标代码}
 编程语言写成的程序虽然是字符串，但这个字符串却实际上表示了一种树型结构，我们把这个树型结构叫做对应字符串的语法树。为什么要用树型结构？因为树型结构的表达能力足够强，也是易于理解的。我们所能构建的大部分复杂事物往往都只采用了组合和抽象两种手段。组合即是将基本的事物放在一起，而抽象指将许多事物忽略其细节，只关注其整体作用。如在Scheme中，基本的元素就是整数字面量，而组合的方法则有`+, -, *, /`等运算，而抽象则是函数。
 
 > 一般来说，语法分析阶段只负责保证程序确实表达了一个树型结构即可
->
+> 
 > 剩下的检查都是语义分析的任务了
 
 但并非任意种类元素都能组合，抽象，一种运算可能只能组合某种特定类型的元素，比如说 `1 + 2 `就是对的，但是 `1 + "2"`就是不对的(不对指在程序员看来，这是无意义的。假如程序员真的写出了这样的程序，则他会希望编译期或是运行时报错，而非一声不吭执行下去得到一个奇怪的结果)。我们可以给语法树的每个节点都赋予一个类型，并定义类型推导的规则，这些推导规则的集合就叫做该语言的类型系统。
@@ -153,13 +153,13 @@ A_dispTab:
     .word   Object.copy
     .word   A.method1
     .word   A.method2
-    
+
 B_protObj:
     .word   10
     .word   3
     .word   B_dispTab
     .word   -1
-    
+
 B_dispTab:
     .word   Object.abort
     .word   Object.type_name
@@ -167,14 +167,14 @@ B_dispTab:
     .word   B.method1
     .word   A.method2
     .word   B.method3
-    
+
 ```
 
 当然cool也支持“静态绑定”，你可以直接显示写出要调用的方法是哪个类中的，比如`b@B.method1()`会直接调用3处方法，而`b@A.method1()`则会直接调用1处方法，并不需要动态通过虚函数表间接得到。
 
 虽然说上面cool的对象模型很好地支持了动态绑定，但仔细想想，`classTag`似乎又是多余的——在new一个对象时完全可以静态决定其原型和初始化方法的位置。但是由于cool还是实现了另一种功能，因此`classTag`还是必要的：
 
-![](img/1678074779046-2.png)
+![](./assets/LCqTbuQaVoVigwx99jMcIEJ6ndb.png)
 
 由于cool支持上图所示的`case expression`，也就是当`expr0`为不同类型时执行不同的代码，具体来说，会执行在`typek`中在继承链条上距离`expr0`的实际类型最近的分支的代码。比如 A继承自B，B继承自C，假设a为A类对象
 
@@ -193,5 +193,4 @@ esac
 
 另外，关于如何在编译到机器码的语言中实现GC，这是我之前总也想不到的，但学习了cool之后才发现，原来只需要在每次new完一个对象之后调用GC处理函数就会进入GC过程，而只要分配对象时只需在对象头前预留一定的空间，GC就可以在这些空间做一些标记，从而实现垃圾回收相关算法了。
 
-![](img/1678074779045-1.png)
-
+![](./assets/SlFtbC0hcohhEQxN8w6cAxqEnoe.png)

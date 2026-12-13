@@ -1,16 +1,20 @@
 ---
 title: LeetCode Hot 100 · 数组、矩阵与链表
 description: ''
+publishedAt: '2025-02-13T16:00:00.000Z'
+updatedAt: '2026-12-13T12:14:41+08:00'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2025-02-14T00:00:00+08:00'
-order: 8
 draft: false
+toc: true
+imageCaptions: false
+order: 8
 legacyUrls:
   - /algorithm/leetcode-hot100-100/
   - /notes/algorithm/leetcode-hot100-100/
+neodbIds: []
 ---
 > 2025.2.14
 
@@ -101,7 +105,7 @@ legacyUrls:
 
 一个神奇的反转做法
 
-![lc189.png](./assets/1716207476-TyuIlk-lc189.png)
+![lc189.png](./assets/JDZIbhkE3oft70xuUwgcBBi1nsw.png)
 
 ```python
     def rotate(self, nums: List[int], k: int) -> None:
@@ -142,7 +146,7 @@ legacyUrls:
 ### [41. 缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/)
 
 > 给你一个未排序的整数数组 `nums` ，请你找出其中没有出现的最小的正整数。
->
+> 
 > 请你实现时间复杂度为 `O(n)` 并且只使用常数级别额外空间的解决方案
 
 如果不考虑额外空间，hash一下就好
@@ -159,16 +163,16 @@ legacyUrls:
 
 原地哈希： [剑指 Offer 03. 数组中重复的数字](https://leetcode-cn.com/problems/shu-zu-zhong-zhong-fu-de-shu-zi-lcof/)
 
-![image-20250212114038927](./assets/image-20250212114038927.png)
+![image-20250212114038927](./assets/IvbcbHwO3oxyXdxSFIccLdbbnqg.png)
 
-![0041-14.png](./assets/1e4f3f1c9a6fb37c2aa515069508f5f3ef9d72cc55b586790f9bec9705052d17-0041-14.png)
+![0041-14.png](./assets/EaqWbP36hom0p4x4NzWcELgTnxb.png)
 
 ## 矩阵
 
 ### [73. 矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/)
 
-> 给定一个 `*m* x *n*` 的矩阵，如果一个元素为 **0** ，则将其所在行和列的所有元素都设为 **0** 。请使用 **[原地](http://baike.baidu.com/item/原地算法)** 算法**。**
->
+> 给定一个 `*m* x *n*` 的矩阵，如果一个元素为 **0** ，则将其所在行和列的所有元素都设为 **0** 。请使用 [**原地**](http://baike.baidu.com/item/原地算法) 算法\*\*。\*\*
+> 
 > - 你能想出一个仅使用常量空间的解决方案吗？
 
 首先小的优化
@@ -222,8 +226,6 @@ legacyUrls:
                 matrix[0][j] = 0
 ```
 
-
-
 ### [54. 螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/)
 
 > 给你一个 `m` 行 `n` 列的矩阵 `matrix` ，请按照 **顺时针螺旋顺序** ，返回矩阵中的所有元素。
@@ -272,8 +274,6 @@ class Solution:
         return ans
 ```
 
-
-
 更简单的做法（一层层向内收缩）：
 
 ```python
@@ -313,13 +313,11 @@ class Solution:
 
 ```
 
-
-
 ### [48. 旋转图像](https://leetcode.cn/problems/rotate-image/)
 
 > 给定一个 *n* × *n* 的二维矩阵 `matrix` 表示一个图像。请你将图像顺时针旋转 90 度。
->
-> 你必须在**[ 原地](https://baike.baidu.com/item/原地算法)** 旋转图像，这意味着你需要直接修改输入的二维矩阵。**请不要** 使用另一个矩阵来旋转图像。
+> 
+> 你必须在\*\*[ 原地](https://baike.baidu.com/item/原地算法)\*\* 旋转图像，这意味着你需要直接修改输入的二维矩阵。**请不要** 使用另一个矩阵来旋转图像。
 
 可以先转置，再水平翻转
 
@@ -345,7 +343,7 @@ class Solution:
 ### [240. 搜索二维矩阵 II](https://leetcode.cn/problems/search-a-2d-matrix-ii/)
 
 > 编写一个高效的算法来搜索 `*m* x *n*` 矩阵 `matrix` 中的一个目标值 `target` 。该矩阵具有以下特性：
->
+> 
 > - 每行的元素从左到右升序排列。
 > - 每列的元素从上到下升序排列。
 
@@ -372,7 +370,7 @@ class Solution:
 
 ### [160. 相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/)
 
-![lc160-3-c.png](./assets/1729473968-TLOxoH-lc160-3-c.png)
+![lc160-3-c.png](./assets/LR5ObIgz6o3KvpxRYsjcV9s4n1b.png)
 
 ```python
 class Solution:
@@ -456,6 +454,7 @@ class Solution:
 
 1. 快慢指针，如果能追上，则有环
 2. 如果2倍速度，追上时处于什么状态呢？
+
    1. 略微推导即可得：追上点到起点长度即为环长的倍数
    2. 此时两个指针，分别从起点和追上点出发，相交处极为入环点！
 
@@ -507,7 +506,7 @@ class Solution:
         return dummy.next
 ```
 
-###  [2. 两数相加](https://leetcode.cn/problems/add-two-numbers/)
+### [2. 两数相加](https://leetcode.cn/problems/add-two-numbers/)
 
 ```python
 class Solution:
@@ -528,8 +527,6 @@ class Solution:
             cur.next = ListNode(1)
         return dummy.next
 ```
-
-
 
 ### [19. 删除链表的倒数第 N 个结点](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/)
 
@@ -567,8 +564,6 @@ class Solution:
         left.next = left.next.next  # 左指针的下一个节点就是倒数第 n 个节点
         return dummy.next
 ```
-
-
 
 ### [24. 两两交换链表中的节点](https://leetcode.cn/problems/swap-nodes-in-pairs/)
 
@@ -683,7 +678,7 @@ class Solution:
 
 也有不用hashmap的神奇做法...
 
-![image-20250214162531181](./assets/image-20250214162531181.png)
+![image-20250214162531181](./assets/Hv8bbREQUoIFlvxumExcOnlinnh.png)
 
 ### [148. 排序链表](https://leetcode.cn/problems/sort-list/)
 
@@ -750,8 +745,6 @@ class Solution:
         return self.mergeTwoLists(head, head2)
 ```
 
-
-
 ### [23. 合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists/)
 
 首先是一个最笨的方法
@@ -800,8 +793,6 @@ class Solution:
             cur = cur.next  # 准备合并下一个节点
         return dummy.next  # 哨兵节点的下一个节点就是新链表的头节点
 ```
-
-
 
 ### [146. LRU 缓存](https://leetcode.cn/problems/lru-cache/)
 
@@ -883,8 +874,6 @@ class LRUCache:
         self.end.pre.nxt = node
         self.end.pre = node
 ```
-
-
 
 更好的版本：
 

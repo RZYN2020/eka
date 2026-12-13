@@ -1,7 +1,8 @@
 ---
 title: Optimize the Performance of a LM
 description: ''
-publishedAt: '2025-05-10T17:47:01+08:00'
+publishedAt: '2025-05-10T09:47:01.000Z'
+updatedAt: '2026-12-13T12:17:56+08:00'
 category: Tech
 subcategories:
   - AI
@@ -10,23 +11,25 @@ tags:
   - Code
   - Performance
 draft: false
+toc: true
+imageCaptions: false
+order: 999
 legacyUrls:
   - /posts/optimize-language-model-performance/
+neodbIds: []
 ---
 > Time is money.
 
-
-
 ## Intro
 
-在 [Building a Transformer LM](/writing/building-a-transformer-lm/) 中，我们使用 Pytorch 提供的基础 API 实现了一个语言模型。在这篇博客中，我们要穿透 Pytorch 提供的抽象层，看看语言模型究竟是如何运行在硬件上的，我们又能针对硬件做些什么优化。在最后，我们还会简单的介绍 scaling law，以及推理和部署服务问题。
+在 Building a Transformer LM 中，我们使用 Pytorch 提供的基础 API 实现了一个语言模型。在这篇博客中，我们要穿透 Pytorch 提供的抽象层，看看语言模型究竟是如何运行在硬件上的，我们又能针对硬件做些什么优化。在最后，我们还会简单的介绍 scaling law，以及推理和部署服务问题。
 
 主要参考资料：
 
-1. https://stanford-cs336.github.io/spring2024/
-2. https://dlsyscourse.org/
-3. https://hao-ai-lab.github.io/cse234-w25/
-4. https://www.cs.cmu.edu/~15418/
+1. [https://stanford-cs336.github.io/spring2024/](https://stanford-cs336.github.io/spring2024/)
+2. [https://dlsyscourse.org/](https://dlsyscourse.org/)
+3. [https://hao-ai-lab.github.io/cse234-w25/](https://hao-ai-lab.github.io/cse234-w25/)
+4. [https://www.cs.cmu.edu/\~15418/](https://www.cs.cmu.edu/~15418/)
 
 ## Pytorch internel
 
@@ -100,7 +103,7 @@ class TransformerLM(nn.Module):
         self.ln_f = RMSNorm(d_model)
         self.head = nn.Linear(d_model, vocab_size, bias=False)
         self.context_length = context_length
-    
+
     def forward(self, x):
         x = self.embed(x)
         x = x + self.pos_embed[:x.size(1), :]
@@ -115,23 +118,23 @@ class TransformerLM(nn.Module):
 
 最简单的，我们可以通过数值微分方法得到梯度，但这样计算复杂度太高，因此我们考虑采取符号微分。考虑到神经网络计算可以表示为计算图，其中每一个节点都是一个中间值，我们可以利用链式法则来自动求得 loss 相对于某个参数的微分（实际实现时要牢记微分的定义，以免被复杂的 Tensor 运算搞晕）。
 
-![image-20250510223944309](assets/image-20250510223944309.png)
+![image-20250510223944309](./assets/NutNbFjpPo3dIMxb4CkcOg5Pnrh.png)
 
 根据利用链式法则求导时固定微分的是分子还是分母，我们可以分别实现前向自动微分或者后向自动微分。但显然后向自动微分固定分子，有更多的可复用性。
 
-![image-20250510224703756](assets/image-20250510224703756.png)
+![image-20250510224703756](./assets/K6K9brCbUorUEOxudqrch1eInac.png)
 
 我们可以在定义神经网络时实际构建计算图，同时也实际构建反向传播的计算图。这样，我们就可以先对计算图进行编译优化，再运行/训练神经网络了。
 
-![image-20250510224940492](./assets/image-20250510224940492.png)
+![image-20250510224940492](./assets/KCrPbSHndoVYkjxDW80cz0icngH.png)
 
 Tensorflow 原生地支持先定义计算图，再运行。在 Pytorch 中，我们可以通过给函数添加 @torch.compile 装饰器，将命令式代码也转化为计算图，然后进行编译优化。
 
 总之，通过一次正向传播和一次反向传播得到每个参数的梯度后，我们就可以使用优化器遍历所有参数，通过一定的优化规则更新参数了。
 
-因为神经网络中大量的矩阵运算，我们可以使用 GPU 来加速运算。CPU 中大量计算单元都用于实现流水线，超线程，动态多发射，乱序执行，以及 Speculation 和复杂的缓存机制。而 GPU 没有这么多复杂功能，却有大量简单的执行单元，我们通过 data-parallel model 来使用 GPU 的大量计算单元编程。这个 workload 与简单大量的 Tensor 运算十分相合。 
+因为神经网络中大量的矩阵运算，我们可以使用 GPU 来加速运算。CPU 中大量计算单元都用于实现流水线，超线程，动态多发射，乱序执行，以及 Speculation 和复杂的缓存机制。而 GPU 没有这么多复杂功能，却有大量简单的执行单元，我们通过 data-parallel model 来使用 GPU 的大量计算单元编程。这个 workload 与简单大量的 Tensor 运算十分相合。
 
-![image-20250510230109829](./assets/image-20250510230109829.png)
+![image-20250510230109829](./assets/IKutbmbWYoiqIixdTLLcResanFd.png)
 
 [不同厂家的GPU都着相似但不同的编程模型](https://youtu.be/9-DiGrnz8l8?si=Lcxt3g11DfiuxxiG)，幸好，Pytorch 会帮我们处理这一切。我们只需要在创建 Tensor 传入 device 参数就可以了。
 
@@ -153,8 +156,6 @@ Tensorflow 原生地支持先定义计算图，再运行。在 Pytorch 中，我
     "d_ff": 2048,    
 }
 ```
-
-
 
 ### Simple Benchmark
 
@@ -219,18 +220,19 @@ Batch Size: 16
 Average time per step: 0.156253 seconds
 Steps per second: 6.40
 ```
+
 根据上面的基准测试结果，可以得出：
 
-在 batch size 为 16 的情况下，模型的推理吞吐量为 6.40 steps/s * 16 tokens/step = 102.4 tokens/s。但单步解码（非批处理）的速度仍然限制在 6.4 tokens/s。
+在 batch size 为 16 的情况下，模型的推理吞吐量为 6.40 steps/s \* 16 tokens/step = 102.4 tokens/s。但单步解码（非批处理）的速度仍然限制在 6.4 tokens/s。
 
 对于 2GB 的训练数据：
 
-* 估计总 Token 数：2048 MB * 250,000 tokens/MB = 512,000,000 tokens
-* 有效训练样本数：512,000,000 tokens / 1024 tokens/sample ≈ 500,000 samples 
-* 每个 Epoch 所需步数：500,000 samples / 16 samples/step ≈ 31,250 steps
-* 单个 Epoch 训练时间：31,250 steps * 0.482039 seconds/step ≈ 15,064 秒（约 4.18 小时）
+- 估计总 Token 数：2048 MB \* 250,000 tokens/MB = 512,000,000 tokens
+- 有效训练样本数：512,000,000 tokens / 1024 tokens/sample ≈ 500,000 samples
+- 每个 Epoch 所需步数：500,000 samples / 16 samples/step ≈ 31,250 steps
+- 单个 Epoch 训练时间：31,250 steps \* 0.482039 seconds/step ≈ 15,064 秒（约 4.18 小时）
 
-相比之前在 [Building a Transformer LM](/writing/building-a-transformer-lm/) 中仅通过 GPU 理论吞吐率进行的粗略估算，这次基于实际基准测试的时间预估显然更为准确。不过结果表明，使用 M4 芯片进行训练的效率确实不太理想。
+相比之前在 Building a Transformer LM 中仅通过 GPU 理论吞吐率进行的粗略估算，这次基于实际基准测试的时间预估显然更为准确。不过结果表明，使用 M4 芯片进行训练的效率确实不太理想。
 
 ### Profile Essence
 
@@ -249,7 +251,7 @@ def run_profile(model: nn.Module, input_data: torch.Tensor, device: torch.device
     # Define the step function to be profiled
     def profile_step():
         ...
-        
+
     profile_step()
     synchronize(device)
     print("Starting profiler context...")
@@ -279,17 +281,17 @@ def run_profile(model: nn.Module, input_data: torch.Tensor, device: torch.device
 
 我们以 CPU profile 为例，可以看到大部分时间都在 Transformer Block 中。
 
-![image-20250511175327876](./assets/image-20250511175327876.png)
+![image-20250511175327876](./assets/WW1jbTLd8o1i76xObjXc1nRgnHd.png)
 
 先看 forward pass，很明显，多头注意力计算占据了绝大部分时间，而其中最耗时的则是 softmax 和 Dropout 操作。
 
-![image-20250511201755413](./assets/image-20250511201755413.png)
+![image-20250511201755413](./assets/Jg7ObiQA7oM5Ynx54mucQNixn5g.png)
 
 另外反向传播耗时略大于正向传播，但无明显瓶颈。
 
 从火焰图中我们也可以验证这一点。因为在 pytorch 实现中，反向传播也通过计算图实现，也会调用 forward 方法，因此火焰图中的每个计算都是结合了正反向传播的，
 
-![image-20250511202326457](./assets/image-20250511202326457.png)
+![image-20250511202326457](./assets/PXwub0QODoV9Y3xK2JDcVY5qnVd.png)
 
 Chrome Trace 考虑了时序信息，更适合分析响应时间，暂停时间等问题。而火焰图考虑程序计算整体，更适合提升吞吐量，找到性能瓶颈。在神经网络中，显然吞吐量是更重要的，因为火焰图也就更为清楚了。从下面放大的火焰图中我们可以看出，最耗时的操作为：
 
@@ -299,17 +301,15 @@ Chrome Trace 考虑了时序信息，更适合分析响应时间，暂停时间�
 4. Linear
 5. Mask
 
-![image-20250511202514429](./assets/image-20250511202514429.png)
+![image-20250511202514429](./assets/QHALbiuzHobDyVxkPBxcdCl9nKZ.png)
 
 但是这并没有结束，当我们查看 mps 火焰图时，就会发现在 GPU 上 Softmax 操作反而占据了绝大部分时间。由此可见不同的设备上，瓶颈也是不同的。
 
-![image-20250511203141948](./assets/image-20250511203141948.png)
+![image-20250511203141948](./assets/K1d3bbIfSoT1W9x3FCAcKqDBnPb.png)
 
 另外我们也可以对内存进行 profile（M系列芯片GPU和CPU共用内存），可以发现，与想象中的不同，参数只占据了很少一部分内存，绝大部分内存都用来存放激活值，剩下的少部分则主要为优化器状态（AdamW）。之所以内存时间图成山峰状是因为随着正向转播，激活的值越来越多。而反向传播后不需要的激活值会被及时释放。
 
-![image-20250511203841457](./assets/image-20250511203841457.png)
-
-
+![image-20250511203841457](./assets/CA79bLmIooPvoix8NFEcnrUsn8Q.png)
 
 ## Single GPU Optimize
 
@@ -346,7 +346,7 @@ def softmax(x, dim):
 
 如同写一般程序，我们可以用汇编，可以用 c，也可以用 Python。写 kernel（针对CUDA） 我们也有 SASS，CUDA，Triton 几种选项。
 
-![image-20250511215038876](./assets/image-20250511215038876.png)
+![image-20250511215038876](./assets/OW27b0S5ToUeJHxbBnMcyPCgnYe.png)
 
 但是 Trtion 是时间投入有限时性价比最高的一种。如同 Cython 一样，Triton 语言是利用了 Python 的装饰器机制，潜入了 Python 语言之中，可以很容易地整合进一般 Python 程序。下面是使用 Triton 写的 fused softmax kernel。
 
@@ -402,6 +402,7 @@ def softmax(x: torch.Tensor):
     )
     return output
 ```
+
 除了简单的 Fused Kernel，我们还有更深入的优化手段。考虑到 Attention 中的注意力矩阵占据了绝大部分内存，而且 Softmax 的速度瓶颈也是由于这个庞大的注意力矩阵造成的。当 Cache 无法完全容纳注意力矩阵时，我们可以采用 Tiling 方法将其分块计算，以最大化地复用 Cache。同时，可以采用 Online Softmax 算法来替代传统 Softmax，避免读取整行数据的开销。
 
 除此之外，还有从数据、计算、内存等多个角度出发的优化方法，在此不再赘述。
@@ -427,47 +428,48 @@ def softmax(x: torch.Tensor):
 
 就如同一般并行化方法中的函数并行和数据并行一样，神经网络也可以依靠这种思路并行化。首先就是数据并行，最直观的想法就是将一个 batch 分成多分，分别在各个 CPU 上前向，后向传播并计算梯度，之后再聚合梯度并更新参数。
 
-![image-20250512154107610](./assets/image-20250512154107610.png)
+![image-20250512154107610](./assets/PGWObiILjouN9yxrl09clZ2snQd.png)
 
 在聚合梯度时，我们也有多种选择：
 
 1. Parameter Server：使用一个参数服务器集中管理所有参数
+
    1. 但是参数服务器就会变成瓶颈
 2. [AllReduce](https://www.cs.cmu.edu/~15418/lectures/24-parallel_deep_learning_data_parallel.pdf)：让各个设备之间自行同步梯度，根据交流的拓扑，又可分为 Ring AllReduce, Tree AllReduce, Butterfly AllReduce 等。
 
-![image-20250512154724277](./assets/image-20250512154724277.png)
+![image-20250512154724277](./assets/Saqlbb8wFoSC3Vxx7bAcpGhenNb.png)
 
-![image-20250512154901510](./assets/image-20250512154901510.png)
+![image-20250512154901510](./assets/VTMTb9dBWop5B1xuUd8cqGscnZd.png)
 
 我们一般都采用 Ring AllReduce，因为其在延迟，负载均衡和扩拓展性上都比较好。
 
 此外，因为在 Data Parallelism 中，每个 GPU 都保存了一份完整的模型，所以难以训练超过 GPU 显存的模型。因此，Deepspeed 创造了 ZeRO 框架来优化显存占用，将优化器状态，梯度和参数分散在各个 GPU 上。当然 ZeRO 也不可避免地增加了通信开销。
 
-![image-20250512160114072](./assets/image-20250512160114072.png)
+![image-20250512160114072](./assets/AnW9b5u6wohIlpxr7gzcXHopnjc.png)
 
 ### Model & Pipeline Parallelism
 
 对应函数并行的是 Model & Pipeline Parallelism。这种方法将模型看作一个函数，将其拆分为多个子图并分散到不同的 GPU 上。每个子图可以看作一个子函数，甚至单个矩阵乘法操作也可以分散到多个 GPU 上进行计算。
 
-![image-20250512160559735](./assets/image-20250512160559735.png)
+![image-20250512160559735](./assets/JQM0bAXuxodq2zxKFbQce0JTn3x.png)
 
-![image-20250512160713063](./assets/image-20250512160713063.png)
+![image-20250512160713063](./assets/HAlObDoiSokQ44xbD8FclD6hnVh.png)
 
 函数并行一方面可以和数据并行结合，训练更大的模型。但更为重要的是可以通过拆分函数引入流水线，进一步提高吞吐率。
 
-![image-20250512161103457](./assets/image-20250512161103457.png)
+![image-20250512161103457](./assets/BZUrbQLemodHNVxfo8Xcki27n3b.png)
 
 ## Scaling
 
 Scaling Law 主要用来回答这样的问题：在算力有限的情况下，我们应该如何权衡模型大小和训练数据量，以达到最低的 loss，可以数学表示为下面的公式。其核心思想是以小见大。
 
-![image-20250512165210408](./assets/image-20250512165210408.png)
+![image-20250512165210408](./assets/Pqdob4xnnof3bWx0xhsc8K1Dndh.png)
 
 Scaling Law 的一个灵感来自于传统 ML 中的  Data Scaling Law。 Data Scaling Law 是通过训练数据量估计高斯分布模型的loss，`log(Error) = − log(n) + 2 log(σ)` 。但语言模型却没有这样简明的数学公式可以推导出来。所以我们只能按照物理学的方法，收集实验数据并提出假设。
 
 DeepMind 在其名为 "Chinchilla" 的模型研究提出了我们常说的 Scaling Law：
 
-![image-20250512165309776](./assets/image-20250512165309776.png)
+![image-20250512165309776](./assets/LKYRbRUh6oQNm5x6MWkcbaUVnPh.png)
 
 总而言之就是，模型参数量和训练数据应该同步缩放，以达到最低 loss。
 
@@ -476,24 +478,24 @@ DeepMind 在其名为 "Chinchilla" 的模型研究提出了我们常说的 Scali
 在涉及到模型的推理和部署服务时，我们需要在延迟、吞吐量和准确率之间取得平衡。以下是一些常见的优化方法：
 
 1. 模型压缩
-    - 量化：降低数值精度，减少内存和计算开销
-    - 剪枝：移除不重要的网络连接
-    - 知识蒸馏：将大模型知识迁移到小模型
 
+   - 量化：降低数值精度，减少内存和计算开销
+   - 剪枝：移除不重要的网络连接
+   - 知识蒸馏：将大模型知识迁移到小模型
 2. 注意力机制优化
-    - PagedAttention：借鉴操作系统分页机制，实现 KV Cache 的动态内存管理
-    - 支持非连续显存分配，解决长序列推理时的显存碎片问题
 
+   - PagedAttention：借鉴操作系统分页机制，实现 KV Cache 的动态内存管理
+   - 支持非连续显存分配，解决长序列推理时的显存碎片问题
 3. 推理阶段优化
-    - Chunked Prefill：将长输入分块处理，降低显存压力
-    - 计算解码分离：将计算密集的预填充和内存密集的解码分配到不同硬件
-    - Speculative Decoding：使用小模型预测，大模型验证，减少约 30% 解码步骤
 
+   - Chunked Prefill：将长输入分块处理，降低显存压力
+   - 计算解码分离：将计算密集的预填充和内存密集的解码分配到不同硬件
+   - Speculative Decoding：使用小模型预测，大模型验证，减少约 30% 解码步骤
 4. 批处理策略
-    - Continuous Batching：通过动态调度实现​​细粒度请求管理，如每个解码步骤（生成1个token）重新评估批次组成，新请求可立即加入，完成请求及时退出
-    - Adaptive Batching：根据序列长度动态调整批次大小
-    - Delayed Batching：引入固定延迟窗口以积累更多请求，提升整体吞吐量
 
+   - Continuous Batching：通过动态调度实现​​细粒度请求管理，如每个解码步骤（生成1个token）重新评估批次组成，新请求可立即加入，完成请求及时退出
+   - Adaptive Batching：根据序列长度动态调整批次大小
+   - Delayed Batching：引入固定延迟窗口以积累更多请求，提升整体吞吐量
 
 ## LLM API and SSE
 
@@ -537,7 +539,6 @@ async def stream_response(request: Request):
             token = chunk.choices[0].delta.get("content", "")
             yield f'data: {{"token": "{token}"}}\n\n'
         yield "event: end\ndata: {}\n\n"
-    
+
     return EventResponse(event_generator())
 ```
-

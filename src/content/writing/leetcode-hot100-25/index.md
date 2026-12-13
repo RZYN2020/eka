@@ -1,17 +1,20 @@
 ---
 title: LeetCode Hot 100 · 动态规划
 description: ''
+publishedAt: '2024-11-30T16:00:00.000Z'
+updatedAt: '2025-06-30T16:00:00.000Z'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2024-12-01T00:00:00+08:00'
-updatedAt: '2025-07-01T00:00:00+08:00'
-order: 4
 draft: false
+toc: true
+imageCaptions: false
+order: 4
 legacyUrls:
   - /algorithm/leetcode-hot100-25/
   - /notes/algorithm/leetcode-hot100-25/
+neodbIds: []
 ---
 > 2024.12.1
 
@@ -19,7 +22,7 @@ legacyUrls:
 
 有趣的方法：
 
-+ [`10^7` 计算为 1s](https://www.desgard.com/algo/docs/part1/ch01/1-time-complexity/)
+- [`10^7`](https://www.desgard.com/algo/docs/part1/ch01/1-time-complexity/)[ 计算为 1s](https://www.desgard.com/algo/docs/part1/ch01/1-time-complexity/)
 
 相关资料
 
@@ -29,7 +32,7 @@ legacyUrls:
 4. [oi wiki](https://oi-wiki.org/dp/)
 5. [背包问题](https://leetcode.cn/problems/coin-change/solutions/778891/yi-pian-wen-zhang-chi-tou-bei-bao-wen-ti-sq9n)
 
-dynamic programming
+dynamic programming  
 = divide-and-conquer method + memoization
 
 ```
@@ -54,7 +57,7 @@ dynamic programming
 ### [70. 爬楼梯](https://leetcode.cn/problems/climbing-stairs/)
 
 > 假设你正在爬楼梯。需要 `n` 阶你才能到达楼顶。
->
+> 
 > 每次你可以爬 `1` 或 `2` 个台阶。你有多少种不同的方法可以爬到楼顶呢？
 
 计数问题，递归分解。考虑依赖关系，每次只保存两个状态即可。时间复杂度`O(n)`
@@ -99,7 +102,7 @@ class Solution:
 ### [198. 打家劫舍](https://leetcode.cn/problems/house-robber/)
 
 > 你是一个专业的小偷，计划偷窃沿街的房屋。每间房内都藏有一定的现金，影响你偷窃的唯一制约因素就是相邻的房屋装有相互连通的防盗系统，**如果两间相邻的房屋在同一晚上被小偷闯入，系统会自动报警**。
->
+> 
 > 给定一个代表每个房屋存放金额的非负整数数组，计算你 **不触动警报装置的情况下** ，一夜之内能够偷窃到的最高金额。
 
 递推关系：偷前 N 家所得最大金额 = max(他的金额 + 前 N-2 家金额，前 N-1家金额)
@@ -123,7 +126,7 @@ class Solution:
 2. python中可以并行赋值
 
 > 我的旧解法为：
->
+> 
 > ```python
 > class Solution:
 >     def rob(self, nums: List[int]) -> int:
@@ -136,7 +139,7 @@ class Solution:
 >             mh = max(nmt, nmh)
 >         return mh
 > ```
->
+> 
 > 该解法中，子问题间递推关系不如新解法清晰
 
 ### [279. 完全平方数](https://leetcode.cn/problems/perfect-squares/)
@@ -180,7 +183,7 @@ class Solution:
 ### [139. 单词拆分](https://leetcode.cn/problems/word-break/)
 
 > 给你一个字符串 `s` 和一个字符串列表 `wordDict` 作为字典。如果可以利用字典中出现的一个或多个单词拼接出 `s` 则返回 `true`。
->
+> 
 > **注意：**不要求字典中出现的单词全部都使用，并且字典中的单词可以重复使用。
 
 1. 首先考虑 这也是一个找硬币问题
@@ -261,14 +264,14 @@ class Solution:
 
 但是也有一个贪心做法：使得每次加上的数尽可能小...` O(n log n)`
 
-https://writings.sh/post/longest-increasing-subsequence-revisited
+[https://writings.sh/post/longest-increasing-subsequence-revisited](https://writings.sh/post/longest-increasing-subsequence-revisited)
 
 不过一开始并没有想到贪心策略...
 
 ### [152. 乘积最大子数组](https://leetcode.cn/problems/maximum-product-subarray/)
 
 > 给你一个整数数组 `nums` ，请你找出数组中乘积最大的非空连续 子数组
->
+> 
 > （该子数组中至少包含一个数字），并返回该子数组所对应的乘积。
 
 因为含有负数，所以乘积缺乏单调性，难以划分子问题。一开始似乎只有 `O(n^2)`的暴力做法。
@@ -344,7 +347,7 @@ class Solution:
 
 ### [62. 不同路径](https://leetcode.cn/problems/unique-paths/)
 
-![img](./assets/1697422740-adxmsI-image.png)
+![img](./assets/CaRUb3WfMo9dhsxpkO4cOlGSn9e.png)
 
 经典递推
 
@@ -364,7 +367,7 @@ class Solution:
 
 ### [64. 最小路径和](https://leetcode.cn/problems/minimum-path-sum/)
 
-![img](./assets/minpath.jpg)
+![img](./assets/NCFLbKyfFoEJWWxj1RTcwtABnBh.jpg)
 
 ```python
 class Solution:
@@ -424,7 +427,7 @@ class Solution:
 
 但其实也可以动态规划：
 
-![image-20241211163325048](./assets/image-20241211163325048.png)
+![image-20241211163325048](./assets/SGAfbitE1oXSS0xr48fcs0yfnCd.png)
 
 ### [1143. 最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/)
 

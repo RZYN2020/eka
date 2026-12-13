@@ -1,17 +1,20 @@
 ---
 title: LeetCode 周赛 355
 description: ''
+publishedAt: '2023-08-22T16:00:00.000Z'
+updatedAt: '2023-10-04T16:00:00.000Z'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2023-08-23T00:00:00+08:00'
-updatedAt: '2023-10-05T00:00:00+08:00'
-order: 0
 draft: false
+toc: true
+imageCaptions: false
+order: 0
 legacyUrls:
   - /algorithm/leetcode-contest-355/
   - /notes/algorithm/leetcode-contest-355/
+neodbIds: []
 ---
 2023.8.23
 
@@ -112,28 +115,21 @@ impl Solution {
 直觉：
 
 1. 需要枚举所有可能点对然后判断。
-
 2. 已知路径如何判断是否回文？-> 奇偶性即可判断
-
 3. 已知一对点如何知道路径？-> 从lca出发的两条路径合并(判断回文恰好也不需要考虑方向，所以可以分别走然后合并)
-
 4. 如何表示路径信息？-> 如果用HashMap需要多次copy，考虑到只需要保存奇偶信息且字母表有限，用bitset即可
 
    1. 使用bitset之后发现路径的合并恰好可以用bitset之间的亦或表示
-
 5. 如何枚举所有的点对？点对之间是否有依赖关系可以利用？
 
    1. 递归遍历，针对每个节点进行操作
-
+   
       > 思路类似于[点分治](https://oi-wiki.org/graph/tree-divide/)
-
    2. 的确是有依赖关系（父节点可利用子节点已知的路径信息），但难以利用（因为需要子节点保存所有路径信息，这开销又不小）。此外一个节点作为lca时两个子树互相匹配时间复杂度过大(n^2)
-
 6. 这里卡壳了，然后看题解：
 
    1. 如何利用依赖关系减少计算？考虑 a ^ b ^ a = b 因此路径 a -> b -> c ^ a -> b -> d = c ->b -> d。因为路径间的相互抵消。我们不需要单独存储每个点到它某个祖先节点的路径，任何两个点之间的路径都可以有两个点到根节点的路径异或得到！
    2. 枚举点对时可以利用两数之和的思路。（不要被字母表吓到，只要它有限，就是O(1)！
-
 7. 所以最后就能以`O(n)`的时间复杂度解决这道题
 
 ## [2790. 长度递增组的最大数目](https://leetcode.cn/problems/maximum-number-of-groups-with-increasing-length/)
@@ -162,6 +158,7 @@ impl Solution {
 2. 从多到少尝试逼近题目要求，多的可以消去
 3. 发现思路不太对，又考虑如何把一个递增序列打乱，若有了打乱算法能否逆向还原
 4. 思索无果，看题解：
+
    1. 从少到多尝试逼近题目要求，多的可以补到后面（震惊
 
 ## 反思
@@ -209,23 +206,23 @@ rust的许多函数式特性和集合非常有用。
 
 JonGjengset的youtube频道有关于它们的很好的介绍
 
-+ [collection](https://www.youtube.com/watch?v=EF3Z4jdD1EQ&ab_channel=JonGjengset)
-+ [iter](https://www.youtube.com/watch?v=yozQ9C69pNs&ab_channel=JonGjengset)
+- [collection](https://www.youtube.com/watch?v=EF3Z4jdD1EQ&ab_channel=JonGjengset)
+- [iter](https://www.youtube.com/watch?v=yozQ9C69pNs&ab_channel=JonGjengset)
 
 发现两个有关rust的有趣的项目：
 
-+ [frunk crate](https://beachape.com/frunk/frunk/index.html)：rust函数式编程支持
-+ [cranelift](https://cranelift.dev/)：rust似乎计划未来用这个替代llvm作为后端(这样就完全自举了！)
+- [frunk crate](https://beachape.com/frunk/frunk/index.html)：rust函数式编程支持
+- [cranelift](https://cranelift.dev/)：rust似乎计划未来用这个替代llvm作为后端(这样就完全自举了！)
 
 文章:
 
-+ [Rust的类型系统是图灵完备的！](https://sdleffler.github.io/RustTypeSystemTuringComplete/)
-+ [ebpf不是图灵完备的！](https://blog.trailofbits.com/2023/01/19/ebpf-verifier-harness/#:~:text=The%20key%20to%20eBPF%20safety,design%2C%20not%20Turing%2Dcomplete.)
+- [Rust的类型系统是图灵完备的！](https://sdleffler.github.io/RustTypeSystemTuringComplete/)
+- [ebpf不是图灵完备的！](https://blog.trailofbits.com/2023/01/19/ebpf-verifier-harness/#:~:text=The key to eBPF safety,design, not Turing-complete.)
 
 书籍：
 
-+ [effective rust](https://www.lurklurk.org/effective-rust/cover.html)
+- [effective rust](https://www.lurklurk.org/effective-rust/cover.html)
 
 课程:
 
-+ [15-816 Linear Logic](https://www.cs.cmu.edu/~fp/courses/98-linear/handouts.html)  by [Frank Pfenning](http://www.cs.cmu.edu/~fp/)
+- [15-816 Linear Logic](https://www.cs.cmu.edu/~fp/courses/98-linear/handouts.html)  by [Frank Pfenning](http://www.cs.cmu.edu/~fp/)

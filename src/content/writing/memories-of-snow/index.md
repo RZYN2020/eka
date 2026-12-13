@@ -1,14 +1,19 @@
 ---
 title: 关于雪的回忆……
 description: ''
-publishedAt: '2026-08-22'
+publishedAt: '2026-08-22T00:00:00.000Z'
+updatedAt: '2026-12-13T12:16:41+08:00'
 category: Life
 subcategories:
   - Journal
 tags:
   - Reflection
 draft: false
+toc: true
+imageCaptions: false
+order: 999
 legacyUrls: []
+neodbIds: []
 presentation:
   ambient: snow
 ---

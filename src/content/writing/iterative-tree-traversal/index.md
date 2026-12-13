@@ -1,24 +1,25 @@
 ---
 title: 树的非递归遍历—用栈模拟递归
 description: ''
+publishedAt: '2021-11-09T10:02:23.000Z'
+updatedAt: '2026-12-13T12:14:07+08:00'
 category: Tech
 subcategories:
   - Algorithm
 tags:
   - Knowledge
-publishedAt: '2021-11-09T18:02:23'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/iterative-tree-traversal/
   - /notes/knowledge/iterative-tree-traversal/
+neodbIds: []
 ---
 由于树本身定义的递归性，置于树上的操作往往也是递归性的的。
 
-
-
 在某些语言中，递归是自然的，最基本的语言要素(比如说scheme)，然而在另外一些语言中，递归却不是最基本的要素。
-
 
 图灵丘奇论题证明了图灵机和lambda演算的等价性，既然纯递归的lambda演算和给人毫无递归印象的图灵机的计算能力是相同的，那么一切递归方法自然都能用非递归方法模拟了。考虑到现实计算机中递归函数的调用就是通过栈实现的，因此我们可以在任何一门语言简单地利用栈来模拟递归。因此，对于树的任何递归操作都有与之对应的非递归方法了(尽管这种非递归方法任然是模拟递归的)。
 
@@ -67,8 +68,6 @@ public class Node<Item> {
 }
 
 ```
-
-
 
 对于栈中每一个frame的模拟如下:
 
@@ -215,4 +214,3 @@ public class Node<Item> {
   }
 
 ```
-

@@ -1,19 +1,22 @@
 ---
 title: LeetCode 尊享 100
 description: ''
+publishedAt: '2025-07-28T16:00:00.000Z'
+updatedAt: '2025-07-29T16:00:00.000Z'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2025-07-29T00:00:00+08:00'
-updatedAt: '2025-07-30T00:00:00+08:00'
-order: 11
 draft: false
+toc: true
+imageCaptions: false
+order: 11
 legacyUrls:
   - /algorithm/leetcode-zunxiang-19/
   - /notes/algorithm/leetcode-zunxiang-19/
   - /algorithm/leetcode-zunxiang-36/
   - /notes/algorithm/leetcode-zunxiang-36/
+neodbIds: []
 ---
 ## 数组/字符串
 
@@ -60,8 +63,6 @@ class Solution:
 - `0 <= nums[i] <= 104`
 - 输入的 `nums` 保证至少有一个答案。
 
-
-
 **进阶：**你能在 `O(n)` 时间复杂度下解决这个问题吗？
 
 ```python
@@ -84,8 +85,6 @@ class Solution:
 
 ```
 
-
-
 ### [1056. 易混淆数](https://leetcode.cn/problems/confusing-number/)
 
 给定一个数字 `N`，当它满足以下条件的时候返回 `true`：
@@ -98,11 +97,9 @@ class Solution:
 
 易混淆数 (confusing number) 在旋转180°以后，可以得到和原来**不同**的数，且新数字的每一位都是有效的。
 
-
-
 **示例 1：**
 
-![img](./assets/1268_1.png)
+![img](./assets/M8Wkbwftso7eCxxavYlcX22wnjh.png)
 
 ```
 输入：6
@@ -113,7 +110,7 @@ class Solution:
 
 **示例 2：**
 
-![img](./assets/1268_2.png)
+![img](./assets/Rm5MbgLMUok39AxQePzckOZTnUf.png)
 
 ```
 输入：89
@@ -124,7 +121,7 @@ class Solution:
 
 **示例 3：**
 
-![img](./assets/1268_3.png)
+![img](./assets/RVeabUIEdojcpmxGcS0c1oW3nVQ.png)
 
 ```
 输入：11
@@ -135,7 +132,7 @@ class Solution:
 
 **示例 4：**
 
-![img](./assets/1268_4.png)
+![img](./assets/Hnwkbeqpso05CRxkz7hcL8OxnPo.png)
 
 ```
 输入：25
@@ -178,7 +175,7 @@ class Solution:
 
 ## 滑动窗口
 
-##  哈希
+## 哈希
 
 ---
 
@@ -199,7 +196,7 @@ class Solution:
 
 **示例 1：**
 
-![img](./assets/paintfenceex1.png)
+![img](./assets/OkQlbhnPQoyNjYxpVcAcLsk1njd.png)
 
 ```
 输入：n = 3, k = 2
@@ -255,8 +252,6 @@ class Solution:
 
 todo：更好的动态规划方法
 
-
-
 ### [256. 粉刷房子](https://leetcode.cn/problems/paint-house/)
 
 假如有一排房子，共 `n` 个，每个房子可以被粉刷成红色、蓝色或者绿色这三种颜色中的一种，你需要粉刷所有的房子并且使其相邻的两个房子颜色不能相同。
@@ -305,8 +300,6 @@ class Solution:
         return dp(len(costs) - 1, -1)
 
 ```
-
-
 
 ### [265. 粉刷房子 II](https://leetcode.cn/problems/paint-house-ii/)
 
@@ -370,9 +363,7 @@ class Solution:
 - `Ctrl-C`：复制选中区域到缓冲区。
 - `Ctrl-V`：将缓冲区内容输出到上次输入的结束位置，并显示在屏幕上。
 
-现在，*你可以 **最多** 按键 `n` 次（使用上述四种按键），返回屏幕上最多可以显示 `'A'` 的个数* 。
-
-
+现在，*你可以* ***最多*** *按键 `n` 次（使用上述四种按键），返回屏幕上最多可以显示 `'A'` 的个数* 。
 
 **示例 1:**
 
@@ -393,8 +384,6 @@ A, A, A
 我们最多可以在屏幕上显示九个'A'通过如下顺序按键：
 A, A, A, Ctrl A, Ctrl C, Ctrl V, Ctrl V
 ```
-
-
 
 **提示:**
 

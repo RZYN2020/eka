@@ -1,15 +1,20 @@
 ---
 title: 白露
 description: ''
-publishedAt: '2026-09-06'
+publishedAt: '2026-09-06T00:00:00.000Z'
+updatedAt: '2026-12-13T12:05:58+08:00'
 category: Life
 subcategories:
   - Journal
 tags: []
 draft: false
+toc: true
+imageCaptions: false
+order: 999
 legacyUrls:
   - /journal/posts/白露/
   - /journal/posts/bailu/
+neodbIds: []
 ---
 明天又是白露，难怪天气一下子凉快了起来。
 
@@ -43,13 +48,17 @@ legacyUrls:
 	<div class="article-music__panel">
 		<a class="article-music__mobile-link" href="https://music.163.com/song?id=1312767490" target="_blank" rel="noopener noreferrer">白露 · 封茗囧菌 <span>在网易云播放 ↗</span></a>
 		<iframe
-			src="https://music.163.com/outchain/player?type=2&id=1312767490&auto=0&height=90"
-			title="白露 - 封茗囧菌"
-			frameborder="no"
-			border="0"
-			marginwidth="0"
-			marginheight="0"
-			allow="autoplay"
-		></iframe>
+
+```
+		src="https://music.163.com/outchain/player?type=2&id=1312767490&auto=0&height=90"
+		title="白露 - 封茗囧菌"
+		frameborder="no"
+		border="0"
+		marginwidth="0"
+		marginheight="0"
+		allow="autoplay"
+	></iframe>
+```
+
 	</div>
 </details>

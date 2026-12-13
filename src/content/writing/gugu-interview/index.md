@@ -1,17 +1,20 @@
 ---
 title: 算法面试准备
 description: ''
+publishedAt: '2025-06-30T16:00:00.000Z'
+updatedAt: '2025-07-28T16:00:00.000Z'
 category: Tech
 subcategories:
   - Algorithm
 tags: []
-publishedAt: '2025-07-01T00:00:00+08:00'
-updatedAt: '2025-07-29T00:00:00+08:00'
-order: 10
 draft: false
+toc: true
+imageCaptions: false
+order: 10
 legacyUrls:
   - /algorithm/gugu-interview/
   - /notes/algorithm/gugu-interview/
+neodbIds: []
 ---
 > 2025.7.1
 
@@ -21,22 +24,27 @@ legacyUrls:
 
 上网一看，大部分公司招聘的 Software Engineer 还是后端知识为主。况且任何公司业务的核心也都是后端，所以秋招还是润去后台开发了。
 
-于是开了leetcode会员，看到了这本[小册子](https://leetcode.cn/leetbook/read/google-interview/xkx0d6/)——不错，有意思！刷题同时还能了解国外企业的招聘流程！那就开始吧~
+于是开了leetcode会员，看到了这本[小册子](https://leetcode.cn/leetbook/read/google-interview/xkx0d6/)——不错，有意思！刷题同时还能了解国外企业的招聘流程！那就开始吧\~
 
 其他有意思的小册子：
 
 1. 后端
-   1. https://leetcode.cn/leetbook/detail/7-day-interview-hou-duan/
-   2. https://leetcode.cn/leetbook/detail/da-han-hou-duan-gang-ti-mu-he-ji-shang/
-   3. https://leetcode.cn/leetbook/detail/2024-hou-duan-mian-shi-gong-lue/
+
+   1. [https://leetcode.cn/leetbook/detail/7-day-interview-hou-duan/](https://leetcode.cn/leetbook/detail/7-day-interview-hou-duan/)
+   2. [https://leetcode.cn/leetbook/detail/da-han-hou-duan-gang-ti-mu-he-ji-shang/](https://leetcode.cn/leetbook/detail/da-han-hou-duan-gang-ti-mu-he-ji-shang/)
+   3. [https://leetcode.cn/leetbook/detail/2024-hou-duan-mian-shi-gong-lue/](https://leetcode.cn/leetbook/detail/2024-hou-duan-mian-shi-gong-lue/)
 2. 算法
-   1. https://leetcode.cn/leetbook/detail/arithmetic-interview-cheat-sheet/
+
+   1. [https://leetcode.cn/leetbook/detail/arithmetic-interview-cheat-sheet/](https://leetcode.cn/leetbook/detail/arithmetic-interview-cheat-sheet/)
 3. 数据库
-   1. https://leetcode.cn/leetbook/detail/database-handbook/
+
+   1. [https://leetcode.cn/leetbook/detail/database-handbook/](https://leetcode.cn/leetbook/detail/database-handbook/)
 4. 并发
-   1. https://leetcode.cn/leetbook/detail/concurrency/
+
+   1. [https://leetcode.cn/leetbook/detail/concurrency/](https://leetcode.cn/leetbook/detail/concurrency/)
 5. 极客时间
-   1. https://uaxe.github.io/geektime-docs/%E5%90%8E%E7%AB%AF-%E6%9E%B6%E6%9E%84/
+
+   1. [https://uaxe.github.io/geektime-docs/%E5%90%8E%E7%AB%AF-%E6%9E%B6%E6%9E%84/](https://uaxe.github.io/geektime-docs/后端-架构/)
 
 ## 编码问题
 
@@ -44,17 +52,11 @@ legacyUrls:
 
 面试过程的第一步，你可能会收到一个在线评估链接。 评估有效期为 7 天，包含两个编码问题，需要在一小时内完成。 以下是一些供你练习的在线评估问题。
 
-
-
 ### [686. 重复叠加字符串匹配](https://leetcode.cn/problems/repeated-string-match/)
-
-
 
 给定两个字符串 `a` 和 `b`，寻找重复叠加字符串 `a` 的最小次数，使得字符串 `b` 成为叠加后的字符串 `a` 的子串，如果不存在则返回 `-1`。
 
 **注意：**字符串 `"abc"` 重复叠加 0 次是 `""`，重复叠加 1 次是 `"abc"`，重复叠加 2 次是 `"abcabc"`。
-
-
 
 **示例 1：**
 
@@ -85,18 +87,16 @@ legacyUrls:
 输出：-1
 ```
 
-
-
 好久没做题，看蒙了。思路感觉是不断从b中减去a，但具体细节就有点难以想到了。
 
 > 看错题目了，原来重叠就是不断append
 
 一看题解，KMP算法，失敬失敬！
 
-https://leetcode.cn/problems/repeated-string-match/solutions/1170729/gong-shui-san-xie-yi-ti-san-jie-qia-chan-3hbr/
+[https://leetcode.cn/problems/repeated-string-match/solutions/1170729/gong-shui-san-xie-yi-ti-san-jie-qia-chan-3hbr/](https://leetcode.cn/problems/repeated-string-match/solutions/1170729/gong-shui-san-xie-yi-ti-san-jie-qia-chan-3hbr/)
 
-https://zq99299.github.io/dsalg-tutorial/dsalg-java-hsp/14/04.html#kmp-%E6%80%9D%E8%B7%AF%E5%88%86%E6%9E%90
+[https://zq99299.github.io/dsalg-tutorial/dsalg-java-hsp/14/04.html#kmp-%E6%80%9D%E8%B7%AF%E5%88%86%E6%9E%90](https://zq99299.github.io/dsalg-tutorial/dsalg-java-hsp/14/04.html#kmp-思路分析)
 
-https://oi-wiki.org/string/kmp/
+[https://oi-wiki.org/string/kmp/](https://oi-wiki.org/string/kmp/)
 
 kmp算法循环匹配即可。

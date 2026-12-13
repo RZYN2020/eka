@@ -1,7 +1,8 @@
 ---
 title: 打破壁垒：代理技术在家庭网络中的应用
 description: ''
-publishedAt: 2024-11-06T15:22:36.000Z
+publishedAt: '2024-11-06T15:22:36.000Z'
+updatedAt: '2026-12-13T12:18:12+08:00'
 category: Tech
 subcategories:
   - System
@@ -10,21 +11,24 @@ tags:
   - Network
   - Proxy
 draft: false
+toc: true
+imageCaptions: false
+order: 999
 legacyUrls:
   - /posts/proxy-technology/
+neodbIds: []
 ---
-查看本文配套的 slide [点这里](/slides/proxy/index.html)
+查看本文配套的 slide 点这里
 
 ---
-
 
 大家好，今天我分享的主题是「打破壁垒：代理技术在家庭网络中的应用」。主要是向大家介绍，假如在家庭网络中，有黑客挟持了网关，并对正常访问互联网产生了干扰，我们如何通过代理技术来突破封锁，打破壁垒，正常地访问互联网。
 
-# 运行良好的家庭网络 
+# 运行良好的家庭网络
 
 首先我们来复习一下在一个运行良好的家庭网络中，用户是如何访问互联网，以及网关在其中起到了什么作用的。
 
-![home network diagram](./assets/Basic-home-network-2.jpg)
+![home network diagram](./assets/K9Pobnx6moRbmyxzW5Dc0kVvnFH.jpg)
 
 上图是一个最简化的家庭网络的基本架构。ISP，也就是互联网服务提供商向你提供一个内置光猫的路由器。光猫把光缆中的光信号转化为路由器能够解析的电信号。路由器是在网络层进行路由转发的设备，往往也是一个通用计算机。路由器也往往充当了无线局域网络Wi-Fi的AP，接入点。
 
@@ -50,7 +54,7 @@ legacyUrls:
 
 经过百度查询之后，我们发现了[socks5代理](https://datatracker.ietf.org/doc/html/rfc1928)这一应用层协议。在这个协议中，用户程序需要和目标通过TCP/UDP协议通信时，可以先通过socks5协议与实现了该协议的代理服务器通信，然后代理服务器再和目标通信，将返回报文转发给用户程序。HTTP/HTTPS协议起到的作用与socks5协议类似。大多数使用网络的用户程序都实现了该协议，比如 `curl`，大部分浏览器 他们会在发送网络请求时先查看环境变量中是否定义了 `http_proxy socks_proxy` 等，如果定义了，则通过代理服务器与目标通信，否则直接通信。但也有一些用户程序，比如 `wget`，并不会主动检查并使用用户定义的代理。
 
-![img](./assets/socks5.png)
+![img](./assets/EG8fblsN5oab9ixEdl9crXjTnUg.png)
 
 所以，我们只要使用代理服务器，就可以绕开阿至的封锁了！
 
@@ -74,7 +78,7 @@ legacyUrls:
 
 这样，尽管用户程序以为自己还在使用普通的socks5代理，可是我们已经悄悄对socks5协议进行了升级，实际上经过路由器的报文都是加密过的了，阿至再也无法知道我们在看些什么了！
 
-![ss](./assets/ss.png)
+![ss](./assets/SDJ9b9MLfoHj5sxrjnQc0CeNnph.png)
 
 # 透明的代理
 
@@ -86,34 +90,29 @@ legacyUrls:
 
 VPN的原理就是这样...
 
-![img](./assets/vpn.png)
+![img](./assets/SxUob3cNcoDigFxd4GFcXLzMnwb.png)
 
 # 漫无止境的战斗
 
 不过，网络封锁与突破，将永远是一场漫无止境的战斗。
 
-+ 事实上阿至还可以
-  + 做 DNS 污染，
-  + 识别加密数据规律
-  + 主动嗅探...
-+ 但同时，兵来将挡，水来土掩，我们也永远有新的突破网络封锁的方式
-+ "猫鼠游戏"永远不会完结
+- 事实上阿至还可以
+
+  - 做 DNS 污染，
+  - 识别加密数据规律
+  - 主动嗅探...
+- 但同时，兵来将挡，水来土掩，我们也永远有新的突破网络封锁的方式
+- "猫鼠游戏"永远不会完结
 
 # 总结
 
-
-
 | 黑客的手段 | 我们的举措 |
-| ---------- | ---------- |
-| ip审查     | 代理       |
-| 内容审查   | 加密代理   |
-| 流量规律   | 换加密方式 |
-| 主动嗅探   | 更好的伪装 |
+|-|-|
+| ip审查 | 代理 |
+| 内容审查 | 加密代理 |
+| 流量规律 | 换加密方式 |
+| 主动嗅探 | 更好的伪装 |
 
+​
 
-
- 	
-
-​    
-
-​    
+​

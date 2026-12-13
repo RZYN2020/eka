@@ -1,23 +1,23 @@
 ---
 title: Multiplication
 description: ''
+publishedAt: '2022-03-20T12:41:38.000Z'
+updatedAt: '2026-12-13T12:17:01+08:00'
 category: Tech
 subcategories:
   - Algorithm
 tags:
   - Book
-publishedAt: '2022-03-20T20:41:38'
-order: 500
 draft: false
+toc: true
+imageCaptions: false
+order: 500
 legacyUrls:
   - /posts/multiplication/
   - /notes/knowledge/multiplication/
+neodbIds: []
 ---
 > 凡治众如治寡，分数是也；斗众如斗寡，形名是也。
-
-
-
-
 
 本篇博客内容大多都来自[Jeff](https://jeffe.cs.illinois.edu/)的算法书籍，因书籍内容充实和有趣，读之后又怕忘记，因此摘抄复述自己感觉有趣内容，并适时加以扩展。
 
@@ -29,13 +29,11 @@ legacyUrls:
 
 首先，如果数的表示方法为十进制整数，而个位数相乘或者相加都为原子指令的话，竖式计算法当然就是一种最好不过的算法了。
 
-![](img/image-20220320170908155.png)
-
+![](./assets/FzzfbDwhQoEX8NxmNGFclQ8ynBf.png)
 
 其次，如果把数字定位为线段的长度，原子指令定为基本的尺规作图步骤的话，一种乘法的算法就是如下这样。
 
-![](img/image-20220320171156010.png)
-
+![](./assets/CqoPbg8UsoEGERxyABicHy7Rnfy.png)
 
 当然，我们也需要有一些评价这些算法的指标以便在解决同一问题的不同算法间取舍。最重要的指标当然是算法正确性了，另外，算法执行的快慢也是一个很重要的指标，它可以用一个算法从开始到结束所执行的原子指令条数来衡量。由于计算指令条数的精确数目较为繁琐且意义不大，时间复杂度也就随之而出了。
 
@@ -49,13 +47,11 @@ legacyUrls:
 
 很显然，$(10^ma + b)(10^mc + d) = 10^{2m}ac + 10^m(bc + ad) + bd$，按照这个分解，就有了如下的分治算法：
 
-![](img/image-20220320173825660.png)
-
+![](./assets/PRtvbHQltoM4XpxzAtdc0FRmnVe.png)
 
 这个算法的正确性显而易见，但是要计算这样的递归算法的时间复杂度就较为困难了。不过，其用时的递推式却很容易写出来，即$T(n)=4T(n/2)+O(n)$，而要根据这个递推式求出$T(n)$的渐进式，递归树法能给我们很多Insight。
 
-![](img/image-20220320175007044.png)
-
+![](./assets/JBxtbHYcWodd2uxYnvIccBI5nXd.png)
 
 将全部项求和，很容易得出时间复杂度任然为$O(n^2)$。
 
@@ -63,8 +59,7 @@ legacyUrls:
 
 再考虑递归树中的耗时大概分为两大部分，一部分是每次递归时的耗时，一部分是所有叶节点对应的最小子情况的耗时。假设递推式为$T(n)=aT(n/b)+f(n)$，不妨设当$n$为1时到达子节点，树高为H，叶节点数为L，则有$n/b^H=1 \implies H=log_bn,L=b^H=a^{log_bn}=n^{log_ba}$,因此，叶节点对应的项的代价为为$\Theta(n^{log_ba})$,而内部节点对应的代价为$\Sigma_{j=0}^{log_bn-1}a^jf(n/b^j)$，因此，整个递归过程的用时就由这两项决定。由这两项的相对大小就可以得到整个过程的渐进复杂度。在对这两项进行分析之后，就得到了[主定理](https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms))，之后就可以以此为出发点分析算法的时间复杂度了。
 
-![](img/image-20220320194310076.png)
-
+![](./assets/SX0lbmfFZoYFZjxZEORcIgCdnIf.png)
 
 SplitMultiply算法符合情况一，也就是由于SplitMultiply算法的递归过程中每层节点扩展得太快，导致叶节点完全占据了主导地位，因此复杂度完全由叶节点决定；而两个分治的排序算法都符合情况二，即每层节点代价的总和差不多相同，因此最终时间复杂度为$\Theta(nlogn)$。
 
@@ -76,8 +71,6 @@ Karatsuba的想法主要来源于他发现，上面的分解式中$bc+ad$是一�
 
 具体算法如下：
 
-![](img/image-20220320201054938.png)
+![](./assets/GCt6be5LAoKLgcxxt8qcIlpen7c.png)
 
-
-Karatsuba在发现这个算法时还是一个23岁的学生。1950年代，苏联数学家Kolmogorov举办了一个研讨会，提出“任何n*n的乘法算法都不可能在$n^2$的时间复杂度以下”，可是在一周之后，Karatsuba就发现了这个算法。
-
+Karatsuba在发现这个算法时还是一个23岁的学生。1950年代，苏联数学家Kolmogorov举办了一个研讨会，提出“任何n\*n的乘法算法都不可能在$n^2$的时间复杂度以下”，可是在一周之后，Karatsuba就发现了这个算法。
