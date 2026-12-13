@@ -15,7 +15,9 @@ const mimeTypes = {
 
 function resolveRequestPath(root, url = '/') {
 	const pathname = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-	const relative = normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '').replace(/^[/\\]+/, '');
+	const relative = normalize(pathname)
+		.replace(/^(\.\.(\/|\\|$))+/, '')
+		.replace(/^[/\\]+/, '');
 	const requested = join(root, relative);
 	return extname(requested) ? requested : join(requested, 'index.html');
 }
@@ -41,6 +43,6 @@ export async function startStaticServer(root) {
 
 	return {
 		origin: `http://127.0.0.1:${address.port}`,
-		close: () => new Promise(resolve => server.close(resolve)),
+		close: () => new Promise((resolve) => server.close(resolve)),
 	};
 }

@@ -27,15 +27,7 @@ export function assertTravelDate(place) {
 	if (date.end && !isTravelDate(date.end)) {
 		throw new Error(`${place.city} 的 date.end 无效: ${date.end}`);
 	}
-	if (
-		date.end
-		&& comparePoints(
-			date.end,
-			date.endSequence ?? date.sequence,
-			date.start,
-			date.sequence,
-		) < 0
-	) {
+	if (date.end && comparePoints(date.end, date.endSequence ?? date.sequence, date.start, date.sequence) < 0) {
 		throw new Error(`${place.city} 的结束时间早于开始时间`);
 	}
 	for (const field of ['sequence', 'endSequence']) {
@@ -47,26 +39,24 @@ export function assertTravelDate(place) {
 }
 
 function comparePoints(leftValue, leftSequence, rightValue, rightSequence) {
-	return normalizedDate(leftValue).localeCompare(normalizedDate(rightValue))
-		|| (leftSequence || 0) - (rightSequence || 0);
+	return (
+		normalizedDate(leftValue).localeCompare(normalizedDate(rightValue)) ||
+		(leftSequence || 0) - (rightSequence || 0)
+	);
 }
 
 export function compareTravelDates(left, right) {
 	const leftDate = assertTravelDate(left);
 	const rightDate = assertTravelDate(right);
-	return comparePoints(
-		leftDate.start,
-		leftDate.sequence,
-		rightDate.start,
-		rightDate.sequence,
-	);
+	return comparePoints(leftDate.start, leftDate.sequence, rightDate.start, rightDate.sequence);
 }
 
 export function sortByTravelDate(places) {
 	return places
 		.map((place, sourceIndex) => ({ place, sourceIndex }))
-		.sort((left, right) =>
-			compareTravelDates(left.place, right.place) || left.sourceIndex - right.sourceIndex)
+		.sort(
+			(left, right) => compareTravelDates(left.place, right.place) || left.sourceIndex - right.sourceIndex,
+		)
 		.map(({ place }) => place);
 }
 
@@ -88,8 +78,8 @@ function assertClosedDate(node) {
 		throw new Error(`${node.city} 的短暂访问必须满足 start = end`);
 	}
 	if (
-		(node.kind === 'stay' || (node.kind === 'phase' && date.end != null))
-		&& comparePoints(date.end, date.endSequence, date.start, date.sequence) <= 0
+		(node.kind === 'stay' || (node.kind === 'phase' && date.end != null)) &&
+		comparePoints(date.end, date.endSequence, date.start, date.sequence) <= 0
 	) {
 		throw new Error(`${node.city} 的持续驻留必须满足 start < end`);
 	}
@@ -99,27 +89,13 @@ function assertClosedDate(node) {
 function assertChildInside(parent, child) {
 	const parentDate = parent.date;
 	const childDate = child.date;
-	const startsInside = comparePoints(
-		childDate.start,
-		childDate.sequence,
-		parentDate.start,
-		parentDate.sequence,
-	) >= 0;
-	const endsInside = parentDate.end == null || (
-		child.kind === 'visit'
-			? comparePoints(
-				childDate.start,
-				childDate.sequence,
-				parentDate.end,
-				parentDate.endSequence,
-			) < 0
-			: comparePoints(
-				childDate.end,
-				childDate.endSequence,
-				parentDate.end,
-				parentDate.endSequence,
-			) <= 0
-	);
+	const startsInside =
+		comparePoints(childDate.start, childDate.sequence, parentDate.start, parentDate.sequence) >= 0;
+	const endsInside =
+		parentDate.end == null ||
+		(child.kind === 'visit'
+			? comparePoints(childDate.start, childDate.sequence, parentDate.end, parentDate.endSequence) < 0
+			: comparePoints(childDate.end, childDate.endSequence, parentDate.end, parentDate.endSequence) <= 0);
 	if (!startsInside || !endsInside) {
 		throw new Error(`${child.city} 的时间不在父级 ${parent.city} 内`);
 	}
@@ -151,20 +127,15 @@ function assertNode(node, parent) {
 		throw new Error(`${node.city} 的短暂访问不能包含子地点`);
 	}
 
-	const stays = sortByTravelDate(children.filter(child => child.kind === 'stay'));
+	const stays = sortByTravelDate(children.filter((child) => child.kind === 'stay'));
 	for (let index = 1; index < stays.length; index += 1) {
 		const previous = stays[index - 1].date;
 		const current = stays[index].date;
-		if (comparePoints(
-			previous.end,
-			previous.endSequence,
-			current.start,
-			current.sequence,
-		) > 0) {
+		if (comparePoints(previous.end, previous.endSequence, current.start, current.sequence) > 0) {
 			throw new Error(`${stays[index - 1].city} 与 ${stays[index].city} 的持续驻留重叠`);
 		}
 	}
-	children.forEach(child => assertNode(child, node));
+	children.forEach((child) => assertNode(child, node));
 }
 
 export function assertTravelTree(phases) {
@@ -186,12 +157,10 @@ export function assertTravelTree(phases) {
 		}
 		if (index > 0) {
 			const previous = ordered[index - 1];
-			if (comparePoints(
-				previous.date.end,
-				previous.date.endSequence,
-				phase.date.start,
-				phase.date.sequence,
-			) !== 0) {
+			if (
+				comparePoints(previous.date.end, previous.date.endSequence, phase.date.start, phase.date.sequence) !==
+				0
+			) {
 				throw new Error(`主基地阶段不连续: ${previous.city} → ${phase.city}`);
 			}
 		}

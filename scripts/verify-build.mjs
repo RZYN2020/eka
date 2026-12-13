@@ -48,7 +48,13 @@ for (const file of htmlFiles) {
 	const html = await fs.readFile(file, 'utf8');
 	for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
 		const value = match[1];
-		if (!value || value.includes('${') || value.startsWith('#') || /^(?:mailto:|tel:|data:|javascript:)/.test(value)) continue;
+		if (
+			!value ||
+			value.includes('${') ||
+			value.startsWith('#') ||
+			/^(?:mailto:|tel:|data:|javascript:)/.test(value)
+		)
+			continue;
 		const pagePath = `/${path.relative(dist, file).replace(/index\.html$/, '')}`;
 		const url = new URL(value, new URL(pagePath, 'https://yongzhen.space'));
 		if (url.origin !== 'https://yongzhen.space') continue;
@@ -62,17 +68,17 @@ for (const file of htmlFiles) {
 			missingAlt.push(path.relative(dist, file));
 		}
 		if (
-			file.includes(`${path.sep}writing${path.sep}`)
-			&& /\bdata-astro-image=/.test(match[1])
-			&& (!/\bsrcset=/.test(match[1]) || !/\bsizes=/.test(match[1]))
+			file.includes(`${path.sep}writing${path.sep}`) &&
+			/\bdata-astro-image=/.test(match[1]) &&
+			(!/\bsrcset=/.test(match[1]) || !/\bsizes=/.test(match[1]))
 		) {
 			unresponsiveWritingImages.push(path.relative(dist, file));
 		}
 	}
 	if (
-		file.includes(`${path.sep}writing${path.sep}`)
-		&& !/<meta name="robots" content="noindex">/.test(html)
-		&& !/<meta name="description" content="[^"]+">/.test(html)
+		file.includes(`${path.sep}writing${path.sep}`) &&
+		!/<meta name="robots" content="noindex">/.test(html) &&
+		!/<meta name="description" content="[^"]+">/.test(html)
 	) {
 		missingWritingDescriptions.push(path.relative(dist, file));
 	}
@@ -82,22 +88,29 @@ for (const file of htmlFiles) {
 }
 
 if (
-	broken.length
-	|| missingAlt.length
-	|| leakedShortcodes.length
-	|| missingWritingDescriptions.length
-	|| unresponsiveWritingImages.length
+	broken.length ||
+	missingAlt.length ||
+	leakedShortcodes.length ||
+	missingWritingDescriptions.length ||
+	unresponsiveWritingImages.length
 ) {
 	if (broken.length) console.error(`Broken internal references:\n${[...new Set(broken)].join('\n')}`);
 	if (missingAlt.length) console.error(`Images missing alt text:\n${[...new Set(missingAlt)].join('\n')}`);
-	if (leakedShortcodes.length) console.error(`Unprocessed Hugo shortcodes:\n${[...new Set(leakedShortcodes)].join('\n')}`);
+	if (leakedShortcodes.length)
+		console.error(`Unprocessed Hugo shortcodes:\n${[...new Set(leakedShortcodes)].join('\n')}`);
 	if (missingWritingDescriptions.length) {
-		console.error(`Writing pages missing meta descriptions:\n${[...new Set(missingWritingDescriptions)].join('\n')}`);
+		console.error(
+			`Writing pages missing meta descriptions:\n${[...new Set(missingWritingDescriptions)].join('\n')}`,
+		);
 	}
 	if (unresponsiveWritingImages.length) {
-		console.error(`Writing images missing responsive attributes:\n${[...new Set(unresponsiveWritingImages)].join('\n')}`);
+		console.error(
+			`Writing images missing responsive attributes:\n${[...new Set(unresponsiveWritingImages)].join('\n')}`,
+		);
 	}
 	process.exit(1);
 }
 
-console.log(`Verified ${htmlFiles.length} HTML pages: internal references resolve and images include alt text.`);
+console.log(
+	`Verified ${htmlFiles.length} HTML pages: internal references resolve and images include alt text.`,
+);

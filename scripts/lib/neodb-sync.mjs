@@ -24,20 +24,25 @@ export function createSyncPayload(existing, next, syncedAt = new Date().toISOStr
 }
 
 function shouldRetry(error) {
-	return error?.name === 'AbortError'
-		|| error?.name === 'TimeoutError'
-		|| error?.status === 429
-		|| error?.status >= 500;
+	return (
+		error?.name === 'AbortError' ||
+		error?.name === 'TimeoutError' ||
+		error?.status === 429 ||
+		error?.status >= 500
+	);
 }
 
-export async function fetchJsonWithRetry(url, {
-	fetchImpl = fetch,
-	retries = 2,
-	timeoutMs = 10_000,
-	sleep = (duration) => new Promise((resolve) => setTimeout(resolve, duration)),
-	validate = () => true,
-	headers,
-} = {}) {
+export async function fetchJsonWithRetry(
+	url,
+	{
+		fetchImpl = fetch,
+		retries = 2,
+		timeoutMs = 10_000,
+		sleep = (duration) => new Promise((resolve) => setTimeout(resolve, duration)),
+		validate = () => true,
+		headers,
+	} = {},
+) {
 	let lastError;
 
 	for (let attempt = 0; attempt <= retries; attempt += 1) {
@@ -58,7 +63,7 @@ export async function fetchJsonWithRetry(url, {
 		} catch (error) {
 			lastError = error;
 			if (attempt === retries || !shouldRetry(error)) break;
-			await sleep(250 * (2 ** attempt));
+			await sleep(250 * 2 ** attempt);
 		}
 	}
 

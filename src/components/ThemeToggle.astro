@@ -1,8 +1,5 @@
 ---
-import {
-	themeNames,
-	themePreferences,
-} from '../config/theme';
+import { themeNames, themePreferences } from '../config/theme';
 ---
 
 <details class="theme-picker">
@@ -10,15 +7,22 @@ import {
 		<span>Auto</span>
 	</summary>
 	<div class="theme-menu" role="group" aria-label="网站主题">
-		{themePreferences.map((preference) => (
-			<button
-				type="button"
-				data-theme-value={preference}
-				style={preference === 'auto' ? '--theme-swatch: linear-gradient(135deg, #fbfbfa 50%, #1e1e1e 50%)' : undefined}
-			>
-				<i aria-hidden="true"></i>{themeNames[preference]}
-			</button>
-		))}
+		{
+			themePreferences.map((preference) => (
+				<button
+					type="button"
+					data-theme-value={preference}
+					style={
+						preference === 'auto'
+							? '--theme-swatch: linear-gradient(135deg, #fbfbfa 50%, #1e1e1e 50%)'
+							: undefined
+					}
+				>
+					<i aria-hidden="true" />
+					{themeNames[preference]}
+				</button>
+			))
+		}
 	</div>
 </details>
 

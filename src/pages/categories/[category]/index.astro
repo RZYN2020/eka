@@ -29,12 +29,18 @@ const { category, entries } = Astro.props;
 
 	<nav class="category-filter" aria-label={`${category.name} 子分类`}>
 		<a href={`/categories/${categorySlug(category.name)}/`} aria-current="page">All</a>
-		{category.subcategories.map((subcategory) => {
-			const count = entries.filter((entry) => entry.data.subcategories.includes(subcategory)).length;
-			return count > 0 && (
-				<a href={`/categories/${categorySlug(category.name)}/${categorySlug(subcategory)}/`}>{subcategory}</a>
-			);
-		})}
+		{
+			category.subcategories.map((subcategory) => {
+				const count = entries.filter((entry) => entry.data.subcategories.includes(subcategory)).length;
+				return (
+					count > 0 && (
+						<a href={`/categories/${categorySlug(category.name)}/${categorySlug(subcategory)}/`}>
+							{subcategory}
+						</a>
+					)
+				);
+			})
+		}
 	</nav>
 
 	<WritingList entries={entries} showCategory={false} />

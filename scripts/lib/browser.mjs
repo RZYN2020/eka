@@ -9,10 +9,7 @@ process.env.PUPPETEER_CACHE_DIR ??= join(homedir(), '.pnpm-store', 'puppeteer');
 const { default: puppeteer } = await import('puppeteer');
 
 async function getExecutablePath() {
-	if (
-		process.env.PUPPETEER_EXECUTABLE_PATH
-		&& existsSync(process.env.PUPPETEER_EXECUTABLE_PATH)
-	) {
+	if (process.env.PUPPETEER_EXECUTABLE_PATH && existsSync(process.env.PUPPETEER_EXECUTABLE_PATH)) {
 		return process.env.PUPPETEER_EXECUTABLE_PATH;
 	}
 

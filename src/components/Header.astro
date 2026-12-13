@@ -5,30 +5,36 @@ import ThemeToggle from './ThemeToggle.astro';
 const pathname = Astro.url.pathname;
 const primaryNav = site.nav.filter((item) => item.href === '/' || item.href === '/writing/');
 const browseNav = site.nav.filter((item) => item.href !== '/' && item.href !== '/writing/');
-const isCurrent = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 const isBrowseCurrent = browseNav.some((item) => isCurrent(item.href));
 ---
 
 <header class="site-header">
 	<nav class="main-nav" aria-label="主导航">
-		{primaryNav.map((item) => (
-			<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-				{item.label}
-			</a>
-		))}
-		{browseNav.map((item) => (
-			<a class="nav-secondary" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-				{item.label}
-			</a>
-		))}
+		{
+			primaryNav.map((item) => (
+				<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+					{item.label}
+				</a>
+			))
+		}
+		{
+			browseNav.map((item) => (
+				<a class="nav-secondary" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+					{item.label}
+				</a>
+			))
+		}
 		<details class="mobile-nav-picker">
 			<summary class:list={['mobile-nav-toggle', { 'is-current': isBrowseCurrent }]}>Browse</summary>
 			<div class="mobile-nav-menu" role="group" aria-label="更多页面">
-				{browseNav.map((item) => (
-					<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-						{item.label}
-					</a>
-				))}
+				{
+					browseNav.map((item) => (
+						<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+							{item.label}
+						</a>
+					))
+				}
 			</div>
 		</details>
 	</nav>

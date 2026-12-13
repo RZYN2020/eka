@@ -41,11 +41,11 @@
 	font-size: 13px;
 }
 
-.main-nav a[aria-current="page"] {
+.main-nav a[aria-current='page'] {
 	color: var(--accent);
 }
 
-.social-nav a[aria-current="page"] {
+.social-nav a[aria-current='page'] {
 	color: var(--accent);
 }
 
@@ -105,7 +105,7 @@
 }
 
 .mobile-nav-menu a:hover,
-.mobile-nav-menu a[aria-current="page"] {
+.mobile-nav-menu a[aria-current='page'] {
 	background: var(--paper-raised);
 	color: var(--ink);
 	text-decoration: none;
@@ -126,12 +126,12 @@
 }
 
 .theme-menu button:hover,
-.theme-menu button[aria-pressed="true"] {
+.theme-menu button[aria-pressed='true'] {
 	background: var(--paper-raised);
 	color: var(--ink);
 }
 
-.theme-menu button[aria-pressed="true"] {
+.theme-menu button[aria-pressed='true'] {
 	background: var(--accent-wash);
 }
 
@@ -143,8 +143,12 @@
 	background: var(--theme-swatch);
 }
 
-.theme-menu button[data-theme-value="light"] { --theme-swatch: #fbfbfa; }
-.theme-menu button[data-theme-value="dark"] { --theme-swatch: #1e1e1e; }
+.theme-menu button[data-theme-value='light'] {
+	--theme-swatch: #fbfbfa;
+}
+.theme-menu button[data-theme-value='dark'] {
+	--theme-swatch: #1e1e1e;
+}
 
 main {
 	min-height: calc(100vh - 176px);
@@ -179,7 +183,7 @@ main {
 	height: 2px;
 	border-radius: 999px;
 	background: var(--accent);
-	content: "";
+	content: '';
 }
 
 .home-intro h1,
@@ -195,7 +199,7 @@ main {
 	max-width: 32rem;
 	margin: var(--space-3) 0 0;
 	color: var(--muted);
-	font-family: ui-serif, "Songti SC", STSong, "Noto Serif CJK SC", serif;
+	font-family: ui-serif, 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
 	font-size: 18px;
 	letter-spacing: 0.07em;
 	line-height: 1.8;
@@ -240,7 +244,7 @@ main {
 	width: 0.85rem;
 	height: 2px;
 	background: var(--accent);
-	content: "";
+	content: '';
 }
 
 .home-topics {
@@ -256,7 +260,9 @@ main {
 	padding: var(--space-3) 0;
 	border-bottom: 1px solid var(--line);
 	font-size: 14px;
-	transition: background 160ms ease, color 160ms ease;
+	transition:
+		background 160ms ease,
+		color 160ms ease;
 }
 
 .home-topics a:hover {
@@ -422,8 +428,8 @@ main {
 	.site-header {
 		display: grid;
 		grid-template-areas:
-			"navigation"
-			"actions";
+			'navigation'
+			'actions';
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
 		padding-block: 6px;

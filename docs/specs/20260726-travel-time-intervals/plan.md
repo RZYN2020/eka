@@ -10,23 +10,24 @@
 
 ## File Structure
 
-| File | Action | Responsibility |
-| --- | --- | --- |
-| `src/lib/travel-time.js` | Modify | 校验部分 ISO 时间、点状访问、半开区间、父子包含、阶段连续性和稳定排序 |
-| `src/lib/travel-journey.js` | Modify | 从递归地点节点和基地栈派生扁平 `JourneyStop` |
-| `src/data/travel.js` | Modify | 将现有 `bases/trips/subtrips` 迁移为 `phase/stay/visit + children` 单一数据模型 |
-| `src/scripts/travel-map.js` | Modify | 递归遍历地点、渲染地图/侧栏/统计，并适配新的路线节点类型 |
-| `scripts/verify-travel-time.mjs` | Create | 独立验证时间区间、父子包含、阶段连续性与稳定排序 |
-| `scripts/verify-travel-journey.mjs` | Modify | 覆盖区间校验、递归回程、阶段承接和真实数据事实 |
-| `scripts/verify-map-runtime.mjs` | Modify | 覆盖真实事件刻度、2020 承接和现有地图控制行为 |
-| `package.json` | Modify | 把独立时间区间验证加入统一 `pnpm verify` |
-| `docs/specs/20260726-travel-time-intervals/key_info.md` | Modify | 回填执行计划路径 |
+| File                                                    | Action | Responsibility                                                                  |
+| ------------------------------------------------------- | ------ | ------------------------------------------------------------------------------- |
+| `src/lib/travel-time.js`                                | Modify | 校验部分 ISO 时间、点状访问、半开区间、父子包含、阶段连续性和稳定排序           |
+| `src/lib/travel-journey.js`                             | Modify | 从递归地点节点和基地栈派生扁平 `JourneyStop`                                    |
+| `src/data/travel.js`                                    | Modify | 将现有 `bases/trips/subtrips` 迁移为 `phase/stay/visit + children` 单一数据模型 |
+| `src/scripts/travel-map.js`                             | Modify | 递归遍历地点、渲染地图/侧栏/统计，并适配新的路线节点类型                        |
+| `scripts/verify-travel-time.mjs`                        | Create | 独立验证时间区间、父子包含、阶段连续性与稳定排序                                |
+| `scripts/verify-travel-journey.mjs`                     | Modify | 覆盖区间校验、递归回程、阶段承接和真实数据事实                                  |
+| `scripts/verify-map-runtime.mjs`                        | Modify | 覆盖真实事件刻度、2020 承接和现有地图控制行为                                   |
+| `package.json`                                          | Modify | 把独立时间区间验证加入统一 `pnpm verify`                                        |
+| `docs/specs/20260726-travel-time-intervals/key_info.md` | Modify | 回填执行计划路径                                                                |
 
 ## Task 1: 建立递归时间区间验证
 
 **FR coverage:** FR-2、FR-3、FR-4、FR-5、FR-12
 
 **Files:**
+
 - Modify: `src/lib/travel-time.js:1-36`
 - Create: `scripts/verify-travel-time.mjs`
 
@@ -36,10 +37,7 @@
 
 ```js
 import assert from 'node:assert/strict';
-import {
-	assertTravelTree,
-	sortByTravelDate,
-} from '../src/lib/travel-time.js';
+import { assertTravelTree, sortByTravelDate } from '../src/lib/travel-time.js';
 
 const validTree = [
 	{
@@ -76,33 +74,39 @@ const validTree = [
 
 assert.doesNotThrow(() => assertTravelTree(validTree));
 assert.throws(
-	() => assertTravelTree([{
-		kind: 'phase',
-		city: '南京',
-		date: { start: '2020-09', end: '2021-09' },
-		children: [{
-			kind: 'visit',
-			city: '北京',
-			date: { start: '2021-09', end: '2021-09' },
-		}],
-	}]),
+	() =>
+		assertTravelTree([
+			{
+				kind: 'phase',
+				city: '南京',
+				date: { start: '2020-09', end: '2021-09' },
+				children: [
+					{
+						kind: 'visit',
+						city: '北京',
+						date: { start: '2021-09', end: '2021-09' },
+					},
+				],
+			},
+		]),
 	/北京.*父级.*南京/,
 );
 assert.throws(
-	() => assertTravelTree([
-		{
-			kind: 'phase',
-			city: '兰州',
-			date: { start: '2017-09', end: '2020-07' },
-			children: [],
-		},
-		{
-			kind: 'phase',
-			city: '南京',
-			date: { start: '2020-09', end: null },
-			children: [],
-		},
-	]),
+	() =>
+		assertTravelTree([
+			{
+				kind: 'phase',
+				city: '兰州',
+				date: { start: '2017-09', end: '2020-07' },
+				children: [],
+			},
+			{
+				kind: 'phase',
+				city: '南京',
+				date: { start: '2020-09', end: null },
+				children: [],
+			},
+		]),
 	/主基地阶段不连续/,
 );
 assert.deepEqual(
@@ -155,9 +159,8 @@ function assertChildInside(parent, child) {
 	const parentDate = parent.date;
 	const childDate = child.date;
 	const startsInside = childDate.start >= parentDate.start;
-	const endsInside = child.kind === 'visit'
-		? childDate.start < parentDate.end
-		: childDate.end <= parentDate.end;
+	const endsInside =
+		child.kind === 'visit' ? childDate.start < parentDate.end : childDate.end <= parentDate.end;
 	if (!startsInside || !endsInside) {
 		throw new Error(`${child.city} 的时间不在父级 ${parent.city} 内`);
 	}
@@ -171,13 +174,13 @@ function assertNode(node, parent) {
 	if (node.kind === 'visit' && children.length) {
 		throw new Error(`${node.city} 的短暂访问不能包含子地点`);
 	}
-	const stays = sortByTravelDate(children.filter(child => child.kind === 'stay'));
+	const stays = sortByTravelDate(children.filter((child) => child.kind === 'stay'));
 	for (let index = 1; index < stays.length; index += 1) {
 		if (stays[index - 1].date.end > stays[index].date.start) {
 			throw new Error(`${stays[index - 1].city} 与 ${stays[index].city} 的持续驻留重叠`);
 		}
 	}
-	children.forEach(child => assertNode(child, node));
+	children.forEach((child) => assertNode(child, node));
 }
 
 export function assertTravelTree(phases) {
@@ -227,6 +230,7 @@ git commit -m "Add travel interval validation"
 **FR coverage:** FR-6、FR-7、FR-8、FR-9、FR-10、FR-11、FR-13
 
 **Files:**
+
 - Modify: `src/lib/travel-journey.js:1-59`
 - Test: `scripts/verify-travel-journey.mjs:1-150`
 
@@ -301,12 +305,14 @@ const pointAtEnd = buildJourneyStops([
 		city: '甲地',
 		province: '甲省',
 		date: { start: '2020-01', end: '2021-01' },
-		children: [{
-			kind: 'visit',
-			city: '乙地',
-			province: '乙省',
-			date: { start: '2020-12', end: '2020-12' },
-		}],
+		children: [
+			{
+				kind: 'visit',
+				city: '乙地',
+				province: '乙省',
+				date: { start: '2020-12', end: '2020-12' },
+			},
+		],
 	},
 	{
 		kind: 'phase',
@@ -356,9 +362,7 @@ function returnStop(base, source) {
 		start: source.date.end,
 		end: source.date.end,
 		label: source.date.end.replaceAll('-', '.'),
-		sequence: source.kind === 'visit'
-			? source.date.sequence
-			: source.date.endSequence,
+		sequence: source.kind === 'visit' ? source.date.sequence : source.date.endSequence,
 	};
 	return {
 		city: base.city,
@@ -372,10 +376,7 @@ function returnStop(base, source) {
 }
 
 function appendContainer(stops, container) {
-	stops.push(eventStop(
-		container,
-		container.kind === 'phase' ? '主基地' : '次级基地',
-	));
+	stops.push(eventStop(container, container.kind === 'phase' ? '主基地' : '次级基地'));
 	const children = sortByTravelDate(container.children || []);
 	children.forEach((child, index) => {
 		if (child.kind === 'visit') {
@@ -384,8 +385,7 @@ function appendContainer(stops, container) {
 			return;
 		}
 		appendContainer(stops, child);
-		const isTerminalStay = index === children.length - 1
-			&& child.date.end === container.date.end;
+		const isTerminalStay = index === children.length - 1 && child.date.end === container.date.end;
 		if (!isTerminalStay) stops.push(returnStop(container, child));
 	});
 }
@@ -393,7 +393,7 @@ function appendContainer(stops, container) {
 export function buildJourneyStops(phases) {
 	assertTravelTree(phases);
 	const stops = [];
-	sortByTravelDate(phases).forEach(phase => appendContainer(stops, phase));
+	sortByTravelDate(phases).forEach((phase) => appendContainer(stops, phase));
 	return stops;
 }
 ```
@@ -420,6 +420,7 @@ git commit -m "Derive journeys from nested stays"
 **FR coverage:** FR-1、FR-2、FR-3、FR-4、FR-5、FR-15
 
 **Files:**
+
 - Modify: `src/data/travel.js:1-86`
 - Test: `scripts/verify-travel-journey.mjs:100-180`
 
@@ -429,31 +430,31 @@ git commit -m "Derive journeys from nested stays"
 
 ```js
 function flatten(nodes) {
-	return nodes.flatMap(node => [node, ...flatten(node.children || [])]);
+	return nodes.flatMap((node) => [node, ...flatten(node.children || [])]);
 }
 
 const actualNodes = flatten(actualBases);
-assert(actualNodes.every(node => ['phase', 'stay', 'visit'].includes(node.kind)));
-assert(actualNodes.every(node => Object.hasOwn(node.date, 'end')));
-assert(actualNodes.every(node => !Object.hasOwn(node, 'oneWay')));
-assert(actualNodes.every(node => !Object.hasOwn(node, 'baseLike')));
-assert(actualNodes.every(node => !Object.hasOwn(node, 'trips')));
-assert(actualNodes.every(node => !Object.hasOwn(node, 'subtrips')));
+assert(actualNodes.every((node) => ['phase', 'stay', 'visit'].includes(node.kind)));
+assert(actualNodes.every((node) => Object.hasOwn(node.date, 'end')));
+assert(actualNodes.every((node) => !Object.hasOwn(node, 'oneWay')));
+assert(actualNodes.every((node) => !Object.hasOwn(node, 'baseLike')));
+assert(actualNodes.every((node) => !Object.hasOwn(node, 'trips')));
+assert(actualNodes.every((node) => !Object.hasOwn(node, 'subtrips')));
 
 const actualStops = buildJourneyStops(actualBases);
-const chengdu = actualStops.findIndex(stop => stop.city === '成都');
+const chengdu = actualStops.findIndex((stop) => stop.city === '成都');
 assert.deepEqual(
 	actualStops.slice(chengdu - 1, chengdu + 2).map(({ city }) => city),
 	['兰州', '成都', '兰州'],
 );
 
-const nanjing = actualStops.findIndex(stop => stop.kind === 'phase' && stop.city === '南京');
+const nanjing = actualStops.findIndex((stop) => stop.kind === 'phase' && stop.city === '南京');
 assert.deepEqual(
 	actualStops.slice(nanjing - 1, nanjing + 1).map(({ city }) => city),
 	['庆阳', '南京'],
 );
 
-const hangzhou = actualStops.findIndex(stop => stop.kind === 'stay' && stop.city === '杭州');
+const hangzhou = actualStops.findIndex((stop) => stop.kind === 'stay' && stop.city === '杭州');
 assert.deepEqual(
 	actualStops.slice(hangzhou, hangzhou + 12).map(({ city }) => city),
 	['杭州', '嘉兴', '杭州', '南京', '杭州', '南京', '青岛', '淄博', '泰安', '北京', '南京', '庆阳'],
@@ -474,13 +475,13 @@ Expected: FAIL，至少报告生产数据仍包含 `trips`、`baseLike` 或 `one
 
 按以下确定映射重写 `src/data/travel.js`：
 
-| Existing data | New data |
-| --- | --- |
-| 顶层 `bases[]` | 保留导出名 `bases`，每项增加 `kind: 'phase'`，`trips` 改为 `children` |
-| `baseLike: true` | `kind: 'stay'`，`subtrips` 改为 `children` |
-| 普通 trip/subtrip | `kind: 'visit'`，增加 `date.end = date.start` |
-| `oneWay: true` | 删除，由持续 `stay` 与父阶段共同结束表达 |
-| 当前北京主基地 | `date: { start: '2026-06-27', end: null, label: '2026.6.27 — 至今' }` |
+| Existing data     | New data                                                              |
+| ----------------- | --------------------------------------------------------------------- |
+| 顶层 `bases[]`    | 保留导出名 `bases`，每项增加 `kind: 'phase'`，`trips` 改为 `children` |
+| `baseLike: true`  | `kind: 'stay'`，`subtrips` 改为 `children`                            |
+| 普通 trip/subtrip | `kind: 'visit'`，增加 `date.end = date.start`                         |
+| `oneWay: true`    | 删除，由持续 `stay` 与父阶段共同结束表达                              |
+| 当前北京主基地    | `date: { start: '2026-06-27', end: null, label: '2026.6.27 — 至今' }` |
 
 主基地阶段边界必须迁移为：
 
@@ -490,7 +491,7 @@ Expected: FAIL，至少报告生产数据仍包含 `trips`、`baseLike` 或 `one
 	{ city: '兰州', date: { start: '2017-09', end: '2020-09', label: '2017.9 — 2020.9' } },
 	{ city: '南京', date: { start: '2020-09', end: '2026-06-27', label: '2020.9 — 2026.6' } },
 	{ city: '北京', date: { start: '2026-06-27', end: null, label: '2026.6.27 — 至今' } },
-]
+];
 ```
 
 持续驻留必须明确为：
@@ -502,7 +503,7 @@ Expected: FAIL，至少报告生产数据仍包含 `trips`、`baseLike` 或 `one
 	{ city: '深圳', parent: '南京', start: '2025-06', end: '2025-09' },
 	{ city: '北京', parent: '南京', start: '2025-12', end: '2026-05', endSequence: 4 },
 	{ city: '庆阳', parent: '南京', start: '2026-05', end: '2026-06' },
-]
+];
 ```
 
 所有原有 `city`、`province`、`color`、`slug`、`summary`、`note`、`label` 和
@@ -531,6 +532,7 @@ git commit -m "Migrate travel data to intervals"
 **FR coverage:** FR-14、FR-16、SC-1 至 SC-6
 
 **Files:**
+
 - Modify: `src/scripts/travel-map.js:1-1125`
 - Test: `scripts/verify-map-runtime.mjs:1-133`
 - Modify: `package.json:9-18`
@@ -590,11 +592,11 @@ function childrenOf(place) {
 }
 
 function flattenPlaces(places) {
-	return places.flatMap(place => [place, ...flattenPlaces(childrenOf(place))]);
+	return places.flatMap((place) => [place, ...flattenPlaces(childrenOf(place))]);
 }
 
 function walkPlaces(places, visitor, ancestors = []) {
-	places.forEach(place => {
+	places.forEach((place) => {
 		visitor(place, ancestors);
 		walkPlaces(childrenOf(place), visitor, [...ancestors, place]);
 	});
@@ -605,7 +607,7 @@ function walkPlaces(places, visitor, ancestors = []) {
 
 ```js
 assertTravelTree(bases);
-walkPlaces(bases, place => Object.assign(place, getCoords(place.city)));
+walkPlaces(bases, (place) => Object.assign(place, getCoords(place.city)));
 ```
 
 侧栏保留现有两级视觉，但字段映射改为：
@@ -621,24 +623,16 @@ const nestedVisits = sortByTravelDate(place.children || []);
 
 ```js
 function journeyDestinations() {
-	return journey.stops
-		.map((stop, index) => ({ stop, index }))
-		.filter(({ stop }) => !stop.derived);
+	return journey.stops.map((stop, index) => ({ stop, index })).filter(({ stop }) => !stop.derived);
 }
 
-const markerClass = stop.kind === 'phase'
-	? 'is-base'
-	: stop.kind === 'stay' ? 'is-subbase' : 'is-trip';
+const markerClass = stop.kind === 'phase' ? 'is-base' : stop.kind === 'stay' ? 'is-subbase' : 'is-trip';
 ```
 
 地图聚焦层级改为：
 
 ```js
-map.setView(
-	[stop.lat, stop.lng],
-	stop.kind === 'phase' ? 6 : 7,
-	{ animate: false },
-);
+map.setView([stop.lat, stop.lng], stop.kind === 'phase' ? 6 : 7, { animate: false });
 ```
 
 完成后删除本地 `validateTravelData`，统一使用 `assertTravelTree`；所有选择、侧栏、统计和
@@ -695,6 +689,7 @@ git commit -m "Adapt map to travel intervals"
 **FR coverage:** FR-17、FR-18、FR-19
 
 **Files:**
+
 - Modify: `src/lib/travel-time.js`
 - Modify: `src/lib/travel-journey.js`
 - Modify: `src/data/travel.js`
@@ -751,6 +746,7 @@ Expected: 路线、数据、类型检查和生产构建全部通过。
 **FR coverage:** FR-20、FR-21、FR-22、FR-23
 
 **Files:**
+
 - Modify: `src/pages/map/index.astro`
 - Modify: `scripts/migrate-custom-pages.mjs`
 - Modify: `src/data/travel.js`
@@ -807,6 +803,7 @@ git diff --check
 **FR coverage:** FR-7、FR-18、FR-19、FR-22、FR-24
 
 **Files:**
+
 - Modify: `src/data/travel.js`
 - Modify: `scripts/verify-travel-journey.mjs`
 
@@ -850,14 +847,14 @@ git diff --check
 
 ## Spec Coverage Matrix
 
-| Spec | Task |
-| --- | --- |
-| FR-2、FR-3、FR-4、FR-5、FR-12 | Task 1 |
-| FR-6、FR-7、FR-8、FR-9、FR-10、FR-11、FR-13 | Task 2 |
-| FR-1、FR-15 | Task 3 |
-| FR-14、FR-16 | Task 4 |
-| FR-17、FR-18、FR-19 | Task 5 |
-| FR-20、FR-21、FR-22、FR-23 | Task 6 |
-| FR-7、FR-18、FR-19、FR-22、FR-24 | Task 7 |
-| SC-1、SC-2、SC-3、SC-4、SC-5、SC-6 | Tasks 1–4，Task 4 全量出口验证 |
-| SC-7、SC-8、SC-9 | Tasks 5–7 |
+| Spec                                        | Task                           |
+| ------------------------------------------- | ------------------------------ |
+| FR-2、FR-3、FR-4、FR-5、FR-12               | Task 1                         |
+| FR-6、FR-7、FR-8、FR-9、FR-10、FR-11、FR-13 | Task 2                         |
+| FR-1、FR-15                                 | Task 3                         |
+| FR-14、FR-16                                | Task 4                         |
+| FR-17、FR-18、FR-19                         | Task 5                         |
+| FR-20、FR-21、FR-22、FR-23                  | Task 6                         |
+| FR-7、FR-18、FR-19、FR-22、FR-24            | Task 7                         |
+| SC-1、SC-2、SC-3、SC-4、SC-5、SC-6          | Tasks 1–4，Task 4 全量出口验证 |
+| SC-7、SC-8、SC-9                            | Tasks 5–7                      |

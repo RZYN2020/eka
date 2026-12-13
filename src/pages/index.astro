@@ -38,16 +38,18 @@ const latestWriting = homeCategory
 			<span>{entries.length} entries</span>
 		</div>
 		<nav class="home-topics" aria-label="按主题浏览">
-			{categories.map((category) => {
-				const count = entries.filter((entry) => entry.data.category === category.name).length;
-				if (count === 0) return null;
-				return (
-					<a href={`/categories/${categorySlug(category.name)}/`}>
-						<span>{category.name}</span>
-						<small>{String(count).padStart(2, '0')}</small>
-					</a>
-				);
-			})}
+			{
+				categories.map((category) => {
+					const count = entries.filter((entry) => entry.data.category === category.name).length;
+					if (count === 0) return null;
+					return (
+						<a href={`/categories/${categorySlug(category.name)}/`}>
+							<span>{category.name}</span>
+							<small>{String(count).padStart(2, '0')}</small>
+						</a>
+					);
+				})
+			}
 		</nav>
 	</section>
 </BaseLayout>

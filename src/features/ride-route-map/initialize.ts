@@ -1,14 +1,20 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-type RouteFeature = GeoJSON.Feature<GeoJSON.LineString | GeoJSON.MultiLineString, {
-	title: string;
-	date: string;
-	maxZoom: number;
-	routeId?: string;
-}>;
+type RouteFeature = GeoJSON.Feature<
+	GeoJSON.LineString | GeoJSON.MultiLineString,
+	{
+		title: string;
+		date: string;
+		maxZoom: number;
+		routeId?: string;
+	}
+>;
 
-type RouteCollection = GeoJSON.FeatureCollection<GeoJSON.LineString | GeoJSON.MultiLineString, RouteFeature['properties']>;
+type RouteCollection = GeoJSON.FeatureCollection<
+	GeoJSON.LineString | GeoJSON.MultiLineString,
+	RouteFeature['properties']
+>;
 type Coordinate = [number, number];
 
 let routeCollection: Promise<RouteCollection> | undefined;
@@ -51,17 +57,15 @@ function offsetOverlappingCoordinates(
 					(start[0] ?? 0) * metersPerLongitude,
 					(start[1] ?? 0) * metersPerLatitude,
 				];
-				const endPoint: Coordinate = [
-					(end[0] ?? 0) * metersPerLongitude,
-					(end[1] ?? 0) * metersPerLatitude,
-				];
+				const endPoint: Coordinate = [(end[0] ?? 0) * metersPerLongitude, (end[1] ?? 0) * metersPerLatitude];
 				const dx = endPoint[0] - startPoint[0];
 				const dy = endPoint[1] - startPoint[1];
 				const lengthSquared = dx * dx + dy * dy;
 				if (lengthSquared === 0) continue;
-				const projection = Math.max(0, Math.min(1,
-					((point[0] - startPoint[0]) * dx + (point[1] - startPoint[1]) * dy) / lengthSquared,
-				));
+				const projection = Math.max(
+					0,
+					Math.min(1, ((point[0] - startPoint[0]) * dx + (point[1] - startPoint[1]) * dy) / lengthSquared),
+				);
 				const distanceX = point[0] - (startPoint[0] + projection * dx);
 				const distanceY = point[1] - (startPoint[1] + projection * dy);
 				const distance = Math.hypot(distanceX, distanceY);
@@ -85,7 +89,7 @@ function offsetOverlappingCoordinates(
 			const fade = Math.min(1, (index - runStart + 1) / 3, (runEnd - index + 1) / 3);
 			const latitude = source[1] ?? 0;
 			const metersPerLongitude = metersPerLatitude * Math.cos((latitude * Math.PI) / 180);
-			const metersPerPixel = 156_543.03392 * Math.cos((latitude * Math.PI) / 180) / 2 ** map.getZoom();
+			const metersPerPixel = (156_543.03392 * Math.cos((latitude * Math.PI) / 180)) / 2 ** map.getZoom();
 			const offset = Math.min(20, 3.5 * metersPerPixel) * fade;
 			shifted[0] = (source[0] ?? 0) + (match.nearest.normal[0] * offset) / metersPerLongitude;
 			shifted[1] = latitude + (match.nearest.normal[1] * offset) / metersPerLatitude;
@@ -109,19 +113,18 @@ function distanceMeters(start: GeoJSON.Position, end: GeoJSON.Position) {
 	const latitude2 = (end[1] ?? 0) * radians;
 	const latitudeDelta = latitude2 - latitude1;
 	const longitudeDelta = ((end[0] ?? 0) - (start[0] ?? 0)) * radians;
-	const haversine = Math.sin(latitudeDelta / 2) ** 2
-		+ Math.cos(latitude1) * Math.cos(latitude2) * Math.sin(longitudeDelta / 2) ** 2;
+	const haversine =
+		Math.sin(latitudeDelta / 2) ** 2 +
+		Math.cos(latitude1) * Math.cos(latitude2) * Math.sin(longitudeDelta / 2) ** 2;
 	return 12_742_000 * Math.asin(Math.sqrt(haversine));
 }
 
-function addDirectionArrows(
-	map: L.Map,
-	lines: GeoJSON.Position[][],
-	direction: 'outbound' | 'return',
-) {
+function addDirectionArrows(map: L.Map, lines: GeoJSON.Position[][], direction: 'outbound' | 'return') {
 	const drawableLines = lines.filter((line) => line.length > 1);
 	const totalDistance = drawableLines.reduce((total, line) => {
-		return total + line.slice(1).reduce((length, point, index) => length + distanceMeters(line[index]!, point), 0);
+		return (
+			total + line.slice(1).reduce((length, point, index) => length + distanceMeters(line[index]!, point), 0)
+		);
 	}, 0);
 	if (totalDistance < 100) return;
 
@@ -154,7 +157,8 @@ function addDirectionArrows(
 		}
 
 		if (!location || heading === undefined) continue;
-		const colorClass = direction === 'outbound' ? 'route-direction-arrow--outbound' : 'route-direction-arrow--return';
+		const colorClass =
+			direction === 'outbound' ? 'route-direction-arrow--outbound' : 'route-direction-arrow--return';
 		const icon = L.divIcon({
 			className: `route-direction-arrow ${colorClass}`,
 			html: `<svg aria-hidden="true" viewBox="0 0 24 24" style="transform:rotate(${heading}deg)"><path d="M3 2 22 12 3 22 7.5 12z" /></svg>`,
@@ -206,34 +210,39 @@ async function initializeMap(element: HTMLElement) {
 			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
 		}).addTo(map);
 
-		const routeLines = route.geometry.type === 'LineString'
-			? [route.geometry.coordinates]
-			: route.geometry.coordinates;
+		const routeLines =
+			route.geometry.type === 'LineString' ? [route.geometry.coordinates] : route.geometry.coordinates;
 		const selfOverlap = element.dataset.offsetSelfOverlaps === 'true';
-		const track = L.featureGroup(routeLines.map((line, index) => L.polyline(
-				line.map(([longitude, latitude]) => [latitude, longitude] as L.LatLngTuple),
-				routeStyle(directions === 'outbound-return' && index > 0
-					? 'return'
-					: directions === 'outbound-return' ? 'outbound' : singleDirection),
-			))).addTo(map);
-		const estimatedRoutes = estimatedRouteUrl
-			? await loadEstimatedRoutes(estimatedRouteUrl)
-			: undefined;
+		const track = L.featureGroup(
+			routeLines.map((line, index) =>
+				L.polyline(
+					line.map(([longitude, latitude]) => [latitude, longitude] as L.LatLngTuple),
+					routeStyle(
+						directions === 'outbound-return' && index > 0
+							? 'return'
+							: directions === 'outbound-return'
+								? 'outbound'
+								: singleDirection,
+					),
+				),
+			),
+		).addTo(map);
+		const estimatedRoutes = estimatedRouteUrl ? await loadEstimatedRoutes(estimatedRouteUrl) : undefined;
 		const estimatedFeatures = estimatedRoutes?.features.filter(
 			(feature) => feature.properties.routeId === routeId,
 		);
 		const estimatedLines = estimatedFeatures?.flatMap((feature) =>
-			feature.geometry.type === 'LineString'
-				? [feature.geometry.coordinates]
-				: feature.geometry.coordinates,
+			feature.geometry.type === 'LineString' ? [feature.geometry.coordinates] : feature.geometry.coordinates,
 		);
 		const estimatedTrack = estimatedFeatures?.length
-			? L.featureGroup(estimatedLines!.map((line) =>
-				L.polyline(
-					line.map(([longitude, latitude]) => [latitude, longitude] as L.LatLngTuple),
-					routeStyle(directions === 'outbound-return' ? 'return' : singleDirection),
-				),
-			)).addTo(map)
+			? L.featureGroup(
+					estimatedLines!.map((line) =>
+						L.polyline(
+							line.map(([longitude, latitude]) => [latitude, longitude] as L.LatLngTuple),
+							routeStyle(directions === 'outbound-return' ? 'return' : singleDirection),
+						),
+					),
+				).addTo(map)
 			: undefined;
 		const bounds = track.getBounds();
 		if (estimatedTrack) {
@@ -243,7 +252,8 @@ async function initializeMap(element: HTMLElement) {
 			const legend = new L.Control({ position: 'topright' });
 			legend.onAdd = () => {
 				const container = L.DomUtil.create('div', 'ride-route-legend');
-				container.innerHTML = '<span><i class="ride-route-legend__outbound"></i>去程</span><span><i class="ride-route-legend__return"></i>归程</span>';
+				container.innerHTML =
+					'<span><i class="ride-route-legend__outbound"></i>去程</span><span><i class="ride-route-legend__return"></i>归程</span>';
 				return container;
 			};
 			legend.addTo(map);
@@ -257,18 +267,20 @@ async function initializeMap(element: HTMLElement) {
 			displayRouteLines = routeLines.map((line, index) =>
 				directions === 'outbound-return' && index > 0
 					? offsetOverlappingCoordinates(line, [routeLines[0]!], map)
-					: selfOverlap ? offsetOverlappingCoordinates(line, [line], map, 6) : line,
+					: selfOverlap
+						? offsetOverlappingCoordinates(line, [line], map, 6)
+						: line,
 			);
 			displayEstimatedLines = estimatedLines?.map((line) =>
-				directions === 'outbound-return'
-					? offsetOverlappingCoordinates(line, [routeLines[0]!], map)
-					: line,
+				directions === 'outbound-return' ? offsetOverlappingCoordinates(line, [routeLines[0]!], map) : line,
 			);
 			for (const [index, line] of displayRouteLines.entries()) {
 				routeLayers[index]?.setLatLngs(line.map(([longitude, latitude]) => [latitude ?? 0, longitude ?? 0]));
 			}
 			for (const [index, line] of (displayEstimatedLines ?? []).entries()) {
-				estimatedLayers?.[index]?.setLatLngs(line.map(([longitude, latitude]) => [latitude ?? 0, longitude ?? 0]));
+				estimatedLayers?.[index]?.setLatLngs(
+					line.map(([longitude, latitude]) => [latitude ?? 0, longitude ?? 0]),
+				);
 			}
 		};
 		refreshOverlapOffsets();
@@ -296,13 +308,16 @@ export function initializeRideRouteMaps() {
 		return;
 	}
 
-	const observer = new IntersectionObserver((entries) => {
-		for (const entry of entries) {
-			if (!entry.isIntersecting) continue;
-			observer.unobserve(entry.target);
-			void initializeMap(entry.target as HTMLElement);
-		}
-	}, { rootMargin: '180px 0px' });
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				observer.unobserve(entry.target);
+				void initializeMap(entry.target as HTMLElement);
+			}
+		},
+		{ rootMargin: '180px 0px' },
+	);
 
 	for (const element of elements) observer.observe(element);
 }

@@ -1,10 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { resolveNeoDBUrl } from '../src/lib/neodb.js';
-import {
-	createSyncPayload,
-	fetchJsonWithRetry,
-} from './lib/neodb-sync.mjs';
+import { createSyncPayload, fetchJsonWithRetry } from './lib/neodb-sync.mjs';
 
 const API_ORIGIN = process.env.NEODB_API_ORIGIN || 'https://neodb.social';
 const ACCESS_TOKEN = process.env.NEODB_ACCESS_TOKEN;
@@ -21,10 +18,12 @@ if (!ACCESS_TOKEN) {
 }
 
 function isPagePayload(value) {
-	return typeof value === 'object'
-		&& value !== null
-		&& Array.isArray(value.data)
-		&& (value.pages === undefined || Number.isFinite(Number(value.pages)));
+	return (
+		typeof value === 'object' &&
+		value !== null &&
+		Array.isArray(value.data) &&
+		(value.pages === undefined || Number.isFinite(Number(value.pages)))
+	);
 }
 
 async function fetchPage(shelfType, page) {
@@ -36,9 +35,8 @@ async function fetchPage(shelfType, page) {
 			validate: isPagePayload,
 		});
 	} catch (error) {
-		const detail = error.status === 401
-			? 'The NeoDB token is missing, expired, or unauthorized.'
-			: error.message;
+		const detail =
+			error.status === 401 ? 'The NeoDB token is missing, expired, or unauthorized.' : error.message;
 		throw new Error(`Unable to sync the ${shelfType} shelf. ${detail}`, { cause: error });
 	}
 }
@@ -106,12 +104,14 @@ async function syncReviews() {
 	const publicReviews = allReviews.filter((review) => review.visibility === PUBLIC_VISIBILITY);
 
 	return {
-		items: publicReviews.map((review) => ({
-			url: resolveNeoDBUrl(review.url, API_ORIGIN),
-			title: review.title || '长评',
-			createdTime: review.created_time,
-			itemUuid: review.item?.uuid,
-		})).filter((review) => review.itemUuid),
+		items: publicReviews
+			.map((review) => ({
+				url: resolveNeoDBUrl(review.url, API_ORIGIN),
+				title: review.title || '长评',
+				createdTime: review.created_time,
+				itemUuid: review.item?.uuid,
+			}))
+			.filter((review) => review.itemUuid),
 		skipped: allReviews.length - publicReviews.length,
 	};
 }
@@ -121,11 +121,15 @@ const shelves = {};
 for (const shelfType of SHELF_TYPES) {
 	const result = await syncShelf(shelfType);
 	shelves[shelfType] = result.items;
-	console.log(`${shelfType}: ${result.items.length} public item(s), ${result.skipped} private item(s) skipped`);
+	console.log(
+		`${shelfType}: ${result.items.length} public item(s), ${result.skipped} private item(s) skipped`,
+	);
 }
 
 const reviewResult = await syncReviews();
-console.log(`reviews: ${reviewResult.items.length} public review(s), ${reviewResult.skipped} private review(s) skipped`);
+console.log(
+	`reviews: ${reviewResult.items.length} public review(s), ${reviewResult.skipped} private review(s) skipped`,
+);
 
 const nextData = {
 	source: API_ORIGIN,

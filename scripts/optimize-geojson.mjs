@@ -33,9 +33,10 @@ function pointSegmentDistanceSquared(point, start, end) {
 	const dx = end[0] - start[0];
 	const dy = end[1] - start[1];
 	if (dx === 0 && dy === 0) return (point[0] - start[0]) ** 2 + (point[1] - start[1]) ** 2;
-	const ratio = Math.max(0, Math.min(1,
-		((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / (dx ** 2 + dy ** 2),
-	));
+	const ratio = Math.max(
+		0,
+		Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / (dx ** 2 + dy ** 2)),
+	);
 	const x = start[0] + ratio * dx;
 	const y = start[1] + ratio * dy;
 	return (point[0] - x) ** 2 + (point[1] - y) ** 2;
@@ -43,9 +44,10 @@ function pointSegmentDistanceSquared(point, start, end) {
 
 function simplifyLine(points, tolerance, closed = false) {
 	if (points.length <= (closed ? 4 : 2)) return points;
-	const source = closed && points[0][0] === points.at(-1)[0] && points[0][1] === points.at(-1)[1]
-		? points.slice(0, -1)
-		: points;
+	const source =
+		closed && points[0][0] === points.at(-1)[0] && points[0][1] === points.at(-1)[1]
+			? points.slice(0, -1)
+			: points;
 	const keep = new Uint8Array(source.length);
 	keep[0] = 1;
 	keep[source.length - 1] = 1;
@@ -84,7 +86,8 @@ function simplifyGeometry(geometry, tolerance) {
 	}
 	if (geometry.type === 'MultiPolygon') {
 		geometry.coordinates = geometry.coordinates.map((polygon) =>
-			polygon.map((ring) => simplifyLine(ring, tolerance, true)));
+			polygon.map((ring) => simplifyLine(ring, tolerance, true)),
+		);
 	}
 }
 
@@ -92,9 +95,11 @@ for (const target of targets) {
 	const absolutePath = path.join(root, target.file);
 	const source = JSON.parse(await fs.readFile(absolutePath, 'utf8'));
 	for (const feature of source.features ?? []) {
-		feature.properties = Object.fromEntries(target.properties
-			.filter((key) => feature.properties?.[key] !== undefined)
-			.map((key) => [key, feature.properties[key]]));
+		feature.properties = Object.fromEntries(
+			target.properties
+				.filter((key) => feature.properties?.[key] !== undefined)
+				.map((key) => [key, feature.properties[key]]),
+		);
 		if (feature.geometry?.coordinates) {
 			feature.geometry.coordinates = roundCoordinates(feature.geometry.coordinates, target.precision);
 			simplifyGeometry(feature.geometry, target.tolerance);

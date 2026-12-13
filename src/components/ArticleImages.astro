@@ -12,11 +12,15 @@
 
 				const child = node as Element;
 				if (child.tagName === 'IMG' || child.tagName === 'BR') return true;
-				return child.tagName === 'A'
-					&& imageCount(child) === 1
-					&& [...child.childNodes].every((item) =>
-						item.nodeType === Node.TEXT_NODE ? !item.textContent?.trim() : (item as Element).tagName === 'IMG'
-					);
+				return (
+					child.tagName === 'A' &&
+					imageCount(child) === 1 &&
+					[...child.childNodes].every((item) =>
+						item.nodeType === Node.TEXT_NODE
+							? !item.textContent?.trim()
+							: (item as Element).tagName === 'IMG',
+					)
+				);
 			});
 		};
 
@@ -129,32 +133,36 @@
 			gallery.addEventListener('lostpointercapture', () => {
 				gallery.classList.remove('is-dragging');
 			});
-			gallery.addEventListener('click', (event) => {
-				if (dragged) {
-					event.preventDefault();
-					event.stopPropagation();
-					dragged = false;
-					pressedImage = null;
-					return;
-				}
+			gallery.addEventListener(
+				'click',
+				(event) => {
+					if (dragged) {
+						event.preventDefault();
+						event.stopPropagation();
+						dragged = false;
+						pressedImage = null;
+						return;
+					}
 
-				// Pointer capture can retarget a click to the gallery. Preserve the
-				// originally pressed image so a normal click still opens zoom.
-				if (pressedImage && !(event.target instanceof HTMLImageElement)) {
-					event.preventDefault();
-					openZoom(pressedImage);
-				}
-				pressedImage = null;
-			}, true);
+					// Pointer capture can retarget a click to the gallery. Preserve the
+					// originally pressed image so a normal click still opens zoom.
+					if (pressedImage && !(event.target instanceof HTMLImageElement)) {
+						event.preventDefault();
+						openZoom(pressedImage);
+					}
+					pressedImage = null;
+				},
+				true,
+			);
 		}
 
 		let active:
 			| {
-				source: HTMLImageElement;
-				stage: HTMLElement;
-				clone: HTMLImageElement;
-				closing: boolean;
-			}
+					source: HTMLImageElement;
+					stage: HTMLElement;
+					clone: HTMLImageElement;
+					closing: boolean;
+			  }
 			| undefined;
 
 		const closeZoom = () => {
@@ -198,11 +206,7 @@
 			const origin = source.getBoundingClientRect();
 			const viewportWidth = window.innerWidth * 0.92;
 			const viewportHeight = window.innerHeight * 0.9;
-			const scale = Math.min(
-				1,
-				viewportWidth / source.naturalWidth,
-				viewportHeight / source.naturalHeight,
-			);
+			const scale = Math.min(1, viewportWidth / source.naturalWidth, viewportHeight / source.naturalHeight);
 			const width = source.naturalWidth * scale;
 			const height = source.naturalHeight * scale;
 			const left = (window.innerWidth - width) / 2;
@@ -234,7 +238,12 @@
 			requestAnimationFrame(() => stage.classList.add('is-open'));
 			clone.animate(
 				[
-					{ top: `${origin.top}px`, left: `${origin.left}px`, width: `${origin.width}px`, height: `${origin.height}px` },
+					{
+						top: `${origin.top}px`,
+						left: `${origin.left}px`,
+						width: `${origin.width}px`,
+						height: `${origin.height}px`,
+					},
 					{ top: `${top}px`, left: `${left}px`, width: `${width}px`, height: `${height}px` },
 				],
 				{ duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' },

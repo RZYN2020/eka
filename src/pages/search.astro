@@ -21,7 +21,13 @@ const documents = writing.map((entry) => ({
 
 	<label class="search-box">
 		<span>Search</span>
-		<input id="search-input" type="search" placeholder="输入关键词…" autocomplete="off" aria-describedby="search-count" />
+		<input
+			id="search-input"
+			type="search"
+			placeholder="输入关键词…"
+			autocomplete="off"
+			aria-describedby="search-count"
+		/>
 	</label>
 	<p class="search-count" id="search-count">共 {documents.length} 条内容</p>
 	<div class="content-list search-results" id="search-results"></div>
@@ -46,16 +52,17 @@ const documents = writing.map((entry) => ({
 
 	const rawData: unknown = JSON.parse(document.querySelector('#search-data')?.textContent ?? '[]');
 	const data: SearchDocument[] = Array.isArray(rawData)
-		? rawData.filter((item): item is SearchDocument => (
-			typeof item === 'object'
-			&& item !== null
-			&& typeof item.title === 'string'
-			&& typeof item.meta === 'string'
-			&& typeof item.description === 'string'
-			&& typeof item.category === 'string'
-			&& typeof item.date === 'string'
-			&& typeof item.url === 'string'
-		))
+		? rawData.filter(
+				(item): item is SearchDocument =>
+					typeof item === 'object' &&
+					item !== null &&
+					typeof item.title === 'string' &&
+					typeof item.meta === 'string' &&
+					typeof item.description === 'string' &&
+					typeof item.category === 'string' &&
+					typeof item.date === 'string' &&
+					typeof item.url === 'string',
+			)
 		: [];
 	const input = document.querySelector<HTMLInputElement>('#search-input');
 	const results = document.querySelector<HTMLElement>('#search-results');
@@ -88,9 +95,14 @@ const documents = writing.map((entry) => ({
 	function render(query = '') {
 		const term = query.trim().toLocaleLowerCase();
 		const matches = term
-			? data.filter((item) => `${item.title} ${item.meta} ${item.description}`.toLocaleLowerCase().includes(term))
+			? data.filter((item) =>
+					`${item.title} ${item.meta} ${item.description}`.toLocaleLowerCase().includes(term),
+				)
 			: data.slice(0, 12);
-		if (count) count.textContent = term ? `找到 ${matches.length} 条内容` : `最近展示 ${matches.length} / ${data.length} 条内容`;
+		if (count)
+			count.textContent = term
+				? `找到 ${matches.length} 条内容`
+				: `最近展示 ${matches.length} / ${data.length} 条内容`;
 		if (!results) return;
 		if (matches.length === 0) {
 			const empty = document.createElement('p');

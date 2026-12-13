@@ -1,6 +1,6 @@
-@import "./tokens.css";
-@import "./layout.css";
-@import "./content.css";
+@import './tokens.css';
+@import './layout.css';
+@import './content.css';
 
 * {
 	box-sizing: border-box;
@@ -87,10 +87,17 @@ a:hover {
 	background: var(--paper);
 	box-shadow: 0 0.75rem 2rem color-mix(in srgb, #000 16%, transparent);
 	color: var(--ink);
-	font: 500 0.85rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font:
+		500 0.85rem/1.2 ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		Consolas,
+		monospace;
 	opacity: 1;
 	transform: translateY(0);
-	transition: opacity 160ms ease, transform 160ms ease;
+	transition:
+		opacity 160ms ease,
+		transform 160ms ease;
 }
 
 .developer-toast > span {

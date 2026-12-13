@@ -36,12 +36,12 @@ try {
 	assert(homeState.themeToggleVisible, '移动端主题入口必须保持可见');
 	await page.click('.mobile-nav-toggle');
 	assert.equal(
-		await page.$eval('.mobile-nav-picker', menu => menu.open),
+		await page.$eval('.mobile-nav-picker', (menu) => menu.open),
 		true,
 		'移动端 Browse 菜单必须能够展开',
 	);
 	assert.equal(
-		await page.$$eval('.mobile-nav-menu a', links => links.length),
+		await page.$$eval('.mobile-nav-menu a', (links) => links.length),
 		3,
 		'移动端 Browse 菜单必须包含分类、标签和关于入口',
 	);
@@ -51,11 +51,15 @@ try {
 	await page.click('.mobile-nav-toggle');
 	const narrowHeaderState = await page.evaluate(() => {
 		const rect = (selector) => document.querySelector(selector)?.getBoundingClientRect();
-		const overlaps = (first, second) => Boolean(first && second
-			&& first.left < second.right
-			&& first.right > second.left
-			&& first.top < second.bottom
-			&& first.bottom > second.top);
+		const overlaps = (first, second) =>
+			Boolean(
+				first &&
+				second &&
+				first.left < second.right &&
+				first.right > second.left &&
+				first.top < second.bottom &&
+				first.bottom > second.top,
+			);
 		const about = [...document.querySelectorAll('.mobile-nav-menu a')]
 			.find((link) => link.textContent?.trim() === 'About')
 			?.getBoundingClientRect();

@@ -1,8 +1,10 @@
-.astro
+.astro/
 dist
 node_modules
+plugins
 public
 resume
+tmp
 src/content
 src/data/neodb/shelf.json
 src/components/Comments.astro

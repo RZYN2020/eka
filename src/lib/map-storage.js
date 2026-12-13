@@ -7,12 +7,7 @@ function isFiniteNumber(value) {
 export function readMapView(storage = globalThis.sessionStorage) {
 	try {
 		const value = JSON.parse(storage.getItem(STORAGE_KEY) || 'null');
-		if (
-			!value
-			|| !isFiniteNumber(value.lat)
-			|| !isFiniteNumber(value.lng)
-			|| !isFiniteNumber(value.zoom)
-		) {
+		if (!value || !isFiniteNumber(value.lat) || !isFiniteNumber(value.lng) || !isFiniteNumber(value.zoom)) {
 			return null;
 		}
 		return { lat: value.lat, lng: value.lng, zoom: value.zoom };

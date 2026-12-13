@@ -29,14 +29,15 @@ export function writingDescription(entry: WritingEntry, maxLength = 160) {
 
 	const characters = Array.from(plainText);
 	return characters.length > maxLength
-		? `${characters.slice(0, maxLength - 1).join('').trimEnd()}…`
+		? `${characters
+				.slice(0, maxLength - 1)
+				.join('')
+				.trimEnd()}…`
 		: plainText;
 }
 
 export function writingSlug(id: string) {
-	return id
-		.replace(/\/index$/, '')
-		.replace(/^algorithm\//, '');
+	return id.replace(/\/index$/, '').replace(/^algorithm\//, '');
 }
 
 export const tagSlug = taxonomySlug;

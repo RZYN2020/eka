@@ -15,37 +15,24 @@ assert.equal(
 	'已经是绝对地址时不应改变',
 );
 
-const shelf = JSON.parse(await readFile(
-	new URL('../src/data/neodb/shelf.json', import.meta.url),
-	'utf8',
-));
+const shelf = JSON.parse(await readFile(new URL('../src/data/neodb/shelf.json', import.meta.url), 'utf8'));
 const marks = Object.values(shelf.shelves).flat();
 assert(
-	marks.every(mark => new URL(resolveNeoDBUrl(mark.item.url, shelf.source)).origin === source),
+	marks.every((mark) => new URL(resolveNeoDBUrl(mark.item.url, shelf.source)).origin === source),
 	'书影音条目最终都必须指向 NeoDB',
 );
 
-const mediaHtml = await readFile(
-	new URL('../dist/media/index.html', import.meta.url),
-	'utf8',
-);
+const mediaHtml = await readFile(new URL('../dist/media/index.html', import.meta.url), 'utf8');
 assert(
 	mediaHtml.includes('https://neodb.social/book/0aRMIDLyWn2RbDgk6IXTyu'),
 	'生产 Media 页面必须包含指向 NeoDB 的《社会学》链接',
 );
-assert(
-	mediaHtml.includes('阅读笔记 · 吉登斯「社会学」笔记'),
-	'生产 Media 页面必须显示已关联的站内阅读笔记',
-);
+assert(mediaHtml.includes('阅读笔记 · 吉登斯「社会学」笔记'), '生产 Media 页面必须显示已关联的站内阅读笔记');
 const progressFilter = mediaHtml.indexOf(
 	'data-filter-group="status" data-filter="progress" aria-pressed="true"',
 );
-const completeFilter = mediaHtml.indexOf(
-	'data-filter-group="status" data-filter="complete"',
-);
-const allFilter = mediaHtml.indexOf(
-	'data-filter-group="status" data-filter="all"',
-);
+const completeFilter = mediaHtml.indexOf('data-filter-group="status" data-filter="complete"');
+const allFilter = mediaHtml.indexOf('data-filter-group="status" data-filter="all"');
 assert(
 	progressFilter >= 0 && progressFilter < completeFilter && completeFilter < allFilter,
 	'Media 状态筛选必须默认进行中，并把全部放在最后',

@@ -27,9 +27,7 @@ const marks = new Map(
 		.flat()
 		.map((mark) => [mark.item.uuid, mark]),
 );
-const items = ids
-	.map((id) => marks.get(id))
-	.filter((mark): mark is ShelfMark => Boolean(mark));
+const items = ids.map((id) => marks.get(id)).filter((mark): mark is ShelfMark => Boolean(mark));
 const missing = ids.filter((id) => !marks.has(id));
 if (missing.length) {
 	console.warn(`[neodb] neodbIds 指向了不在公开书架里的条目，已跳过：${missing.join(', ')}`);

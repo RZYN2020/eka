@@ -65,7 +65,7 @@
 }
 
 .media-filter:hover,
-.media-filter[aria-pressed="true"] {
+.media-filter[aria-pressed='true'] {
 	background: var(--paper-raised);
 	color: var(--ink);
 }

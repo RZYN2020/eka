@@ -16,16 +16,26 @@ const visibleEntries = typeof limit === 'number' ? entries.slice(0, limit) : ent
 ---
 
 <div class="writing-list">
-	{visibleEntries.map((entry) => (
-		<article class="writing-row">
-			{entry.data.publishedAt
-				? <time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt, 'sv-SE')}</time>
-				: <span aria-hidden="true"></span>}
-			<div>
-				<h2><a href={`/writing/${writingSlug(entry.id)}/`}>{entry.data.title}</a></h2>
-				{showCategory && <CategoryPath category={entry.data.category} subcategories={entry.data.subcategories} />}
-				{showTags && <TagList tags={entry.data.tags} />}
-			</div>
-		</article>
-	))}
+	{
+		visibleEntries.map((entry) => (
+			<article class="writing-row">
+				{entry.data.publishedAt ? (
+					<time datetime={entry.data.publishedAt.toISOString()}>
+						{formatDate(entry.data.publishedAt, 'sv-SE')}
+					</time>
+				) : (
+					<span aria-hidden="true" />
+				)}
+				<div>
+					<h2>
+						<a href={`/writing/${writingSlug(entry.id)}/`}>{entry.data.title}</a>
+					</h2>
+					{showCategory && (
+						<CategoryPath category={entry.data.category} subcategories={entry.data.subcategories} />
+					)}
+					{showTags && <TagList tags={entry.data.tags} />}
+				</div>
+			</article>
+		))
+	}
 </div>

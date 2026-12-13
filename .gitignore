@@ -1,3 +1,6 @@
+# local working directory
+plugins/
+
 # build output
 dist/
 tmp/
