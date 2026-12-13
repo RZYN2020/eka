@@ -19,6 +19,22 @@ directory keeps working as an ordinary hand-maintained Astro blog.
 `git diff` is the change detector: unchanged articles are never rewritten, so a
 run with no Feishu edits produces no commit.
 
+### What can be authored in Feishu
+
+| Surface                                         | Authoring               | Notes                                                                            |
+| ----------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| Articles                                        | Feishu 「文章」 subtree | body, images, whiteboards, callouts, Mermaid, per-article metadata               |
+| Categories / subcategories                      | Feishu page tree        | first-level pages of 「文章」; generated into `src/config/taxonomy.generated.js` |
+| `README.md`                                     | Feishu page 「Eka」     | via `config.json` → `pages`; the page title becomes the H1                       |
+| Other repository Markdown                       | Feishu                  | add a `pages` entry (`title`, `nodeToken`, `target`)                             |
+| Site title / description, nav, layouts, effects | Repository code         | coupled to components, not mirrored                                              |
+| Media shelf                                     | NeoDB                   | `pnpm sync:neodb`                                                                |
+| Map, resume, slides                             | Repository / build      | GeoJSON, Typst, static assets                                                    |
+
+If wording currently lives inside an Astro component but should be editable in
+Feishu, extract it into a synced Markdown file first and let the component render
+that file; never keep the same copy in both places.
+
 ### Modes
 
 | `FEISHU_SYNC_MODE` | Behaviour                                       | Used for                           |
