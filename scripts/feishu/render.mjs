@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import matter from 'gray-matter';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import {
@@ -174,7 +175,7 @@ export async function materializeArticle({ article, directory, downloadMedia, do
  * Turn one wiki page into a repository document (README and friends). The page
  * title becomes the H1, the body keeps whatever Markdown the export produced.
  */
-export function renderDocPage({ markdown, title }) {
+export function renderDocPage({ markdown, title, includeTitle = true }) {
 	const pageTitle = String(title ?? '').trim();
 	let body = String(markdown ?? '');
 	const titleTag = body.match(/^<title>[\s\S]*?<\/title>[ \t]*\r?\n?/);
@@ -190,5 +191,26 @@ export function renderDocPage({ markdown, title }) {
 		.map((line) => line.replace(/[ \t]+$/, ''))
 		.join('\n')
 		.trim();
+	if (!includeTitle) return body ? `${body}\n` : '';
 	return body ? `# ${pageTitle}\n\n${body}\n` : `# ${pageTitle}\n`;
+}
+
+const SITE_KEYS = ['title', 'fullTitle', 'description'];
+
+/** Turn the 「站点信息」 page (one yaml code block) into site.generated.json. */
+export function renderSiteConfig(markdown) {
+	const match = String(markdown ?? '').match(/^```ya?ml[ \t]*\r?\n([\s\S]*?)\r?\n```/im);
+	if (!match) throw new Error('站点信息页面需要一个 yaml 代码块');
+	const data = matter(`---\n${match[1]}\n---\n`).data ?? {};
+	const unknown = Object.keys(data).filter((key) => !SITE_KEYS.includes(key));
+	if (unknown.length) throw new Error(`站点信息页面包含未知字段：${unknown.join(', ')}`);
+	const config = {};
+	for (const key of SITE_KEYS) {
+		const value = data[key];
+		if (typeof value !== 'string' || !value.trim()) {
+			throw new Error(`站点信息缺少字段或不是字符串：${key}`);
+		}
+		config[key] = value.trim();
+	}
+	return `${JSON.stringify(config, null, '\t')}\n`;
 }

@@ -5,7 +5,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { createFeishuClient } from './feishu/api.mjs';
 import { localSlug } from './feishu/lib.mjs';
-import { materializeArticle, parseArticle, renderDocPage } from './feishu/render.mjs';
+import { materializeArticle, parseArticle, renderDocPage, renderSiteConfig } from './feishu/render.mjs';
 import { loadLocalEnv, resolveSource } from './feishu/source.mjs';
 
 const CONTENT_DIR = path.resolve('src/content/writing');
@@ -316,17 +316,23 @@ function preview(items, limit = 5) {
  * The page title becomes the H1; the rest is the exported Markdown, formatted
  * with the repository's Prettier config so repeated syncs stay stable.
  */
-async function applyDocPages({ client, syncConfig, stats, failures }) {
-	const pages = Array.isArray(syncConfig.pages) ? syncConfig.pages : [];
-	if (pages.length === 0) return;
+async function applySyncedPages({ client, syncConfig, stats, failures }) {
+	const jobs = [];
+	if (syncConfig.site) jobs.push({ ...syncConfig.site, kind: 'site', label: '站点信息' });
+	for (const page of Array.isArray(syncConfig.pages) ? syncConfig.pages : []) {
+		jobs.push({ ...page, kind: 'page' });
+	}
+	if (jobs.length === 0) return;
+
 	const prettier = await import('prettier');
 	const repoRoot = path.resolve('.');
 
-	for (const page of pages) {
-		const target = String(page.target ?? '');
-		const label = target || String(page.title ?? page.nodeToken ?? '(未命名)');
-		if (!target.endsWith('.md')) {
-			failures.push(`文档页 ${label}：target 必须是 .md 文件`);
+	for (const job of jobs) {
+		const target = String(job.target ?? '');
+		const label = job.label ?? (target || String(job.title ?? job.nodeToken ?? '(未命名)'));
+		const expectedExtension = job.kind === 'site' ? '.json' : '.md';
+		if (!target.endsWith(expectedExtension)) {
+			failures.push(`文档页 ${label}：target 必须是 ${expectedExtension} 文件`);
 			continue;
 		}
 		const absolute = path.resolve(target);
@@ -337,8 +343,8 @@ async function applyDocPages({ client, syncConfig, stats, failures }) {
 
 		let node;
 		try {
-			if (!page.nodeToken) throw new Error('缺少 nodeToken');
-			node = await client.getNode(page.nodeToken);
+			if (!job.nodeToken) throw new Error('缺少 nodeToken');
+			node = await client.getNode(job.nodeToken);
 			if (node.obj_type !== 'docx') throw new Error(`节点类型不是 docx（${node.obj_type}）`);
 		} catch (error) {
 			failures.push(`文档页 ${label}：${error instanceof Error ? error.message : String(error)}`);
@@ -346,9 +352,24 @@ async function applyDocPages({ client, syncConfig, stats, failures }) {
 		}
 
 		const markdown = await client.fetchMarkdown(node.obj_token);
-		const rendered = renderDocPage({ markdown, title: page.title ?? node.title });
-		const prettierConfig = (await prettier.resolveConfig(absolute)) ?? {};
-		const content = await prettier.format(rendered, { ...prettierConfig, filepath: absolute });
+		let content;
+		try {
+			if (job.kind === 'site') {
+				content = renderSiteConfig(markdown);
+			} else {
+				const rendered = renderDocPage({
+					markdown,
+					title: job.title ?? node.title,
+					includeTitle: job.heading !== false,
+				});
+				const prettierConfig = (await prettier.resolveConfig(absolute)) ?? {};
+				content = await prettier.format(rendered, { ...prettierConfig, filepath: absolute });
+			}
+		} catch (error) {
+			failures.push(`文档页 ${label}：${error instanceof Error ? error.message : String(error)}`);
+			continue;
+		}
+
 		const current = existsSync(absolute) ? await fs.readFile(absolute, 'utf8') : null;
 		if (current === content) {
 			stats.pages.unchanged.push(label);
@@ -542,7 +563,7 @@ async function main() {
 	}
 
 	await removeEmptyDirectories(CONTENT_DIR);
-	await applyDocPages({ client, syncConfig, stats, failures });
+	await applySyncedPages({ client, syncConfig, stats, failures });
 
 	if (taxonomyChanged) console.log('  分类文件：src/config/taxonomy.generated.js 已更新');
 	printSummary(stats);

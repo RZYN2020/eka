@@ -21,15 +21,17 @@ run with no Feishu edits produces no commit.
 
 ### What can be authored in Feishu
 
-| Surface                                         | Authoring               | Notes                                                                            |
-| ----------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------- |
-| Articles                                        | Feishu 「文章」 subtree | body, images, whiteboards, callouts, Mermaid, per-article metadata               |
-| Categories / subcategories                      | Feishu page tree        | first-level pages of 「文章」; generated into `src/config/taxonomy.generated.js` |
-| `README.md`                                     | Feishu page 「Eka」     | via `config.json` → `pages`; the page title becomes the H1                       |
-| Other repository Markdown                       | Feishu                  | add a `pages` entry (`title`, `nodeToken`, `target`)                             |
-| Site title / description, nav, layouts, effects | Repository code         | coupled to components, not mirrored                                              |
-| Media shelf                                     | NeoDB                   | `pnpm sync:neodb`                                                                |
-| Map, resume, slides                             | Repository / build      | GeoJSON, Typst, static assets                                                    |
+| Surface                                         | Authoring                     | Notes                                                                                                           |
+| ----------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Articles                                        | Feishu 「文章」 subtree       | body, images, whiteboards, callouts, Mermaid, per-article metadata                                              |
+| Categories / subcategories                      | Feishu page tree              | first-level pages of 「文章」; generated into `src/config/taxonomy.generated.js`                                |
+| `README.md`                                     | Feishu page 「Eka」           | via `config.json` → `pages`; the page title becomes the H1                                                      |
+| Site title / description (the poem)             | Feishu page 「站点信息」      | `config.json` → `site`; one yaml block (`title`, `fullTitle`, `description`) → `src/config/site.generated.json` |
+| About prose                                     | Feishu page 「About（关于）」 | `pages` entry with `heading: false` → `src/content/pages/about.md`; the About layout stays code                 |
+| Other repository Markdown                       | Feishu                        | add a `pages` entry (`title`, `nodeToken`, `target`)                                                            |
+| Site title / description, nav, layouts, effects | Repository code               | coupled to components, not mirrored                                                                             |
+| Media shelf                                     | NeoDB                         | `pnpm sync:neodb`                                                                                               |
+| Map, resume, slides                             | Repository / build            | GeoJSON, Typst, static assets                                                                                   |
 
 If wording currently lives inside an Astro component but should be editable in
 Feishu, extract it into a synced Markdown file first and let the component render
@@ -220,15 +222,26 @@ specific wiki pages to repository files:
 
 ```json
 {
-	"pages": [{ "title": "Eka", "nodeToken": "UWj1w93WEiBxxZkUCxPcET03nPt", "target": "README.md" }]
+	"ignoreTitles": [],
+	"site": { "nodeToken": "…", "target": "src/config/site.generated.json" },
+	"pages": [
+		{ "title": "Eka", "nodeToken": "…", "target": "README.md" },
+		{ "title": "About（关于）", "nodeToken": "…", "target": "src/content/pages/about.md", "heading": false }
+	]
 }
 ```
 
-For each entry the sync reads the page, uses its title as the H1, strips Feishu's
-hard-wrap trailing spaces and `\~` escapes, formats the result with the
-repository's Prettier config, and writes it to `target` only when it changed. The
-page must be a docx node outside 「文章」 (the README page lives at the wiki root),
-and `target` must stay inside the repository. Nothing is deleted if a page is
+For each page entry the sync reads the page, uses its title as the H1 (set
+`"heading": false` to write the body only, as the About page does), strips
+Feishu's hard-wrap trailing spaces and `\~` escapes, formats the result with the
+repository's Prettier config, and writes it to `target` only when it changed.
+
+`site` is a special page whose body must be a single yaml code block with
+`title`, `fullTitle` and `description`; it renders `src/config/site.generated.json`,
+which `src/config/site.ts` imports. The poem under the home page title lives there.
+
+Pages must be docx nodes outside 「文章」 (they live at the wiki root) and
+`target` must stay inside the repository. Nothing is deleted if a page is
 missing; the run fails instead.
 
 `README.md` is therefore edited in the wiki page 「Eka」, not in the repository.

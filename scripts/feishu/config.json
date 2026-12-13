@@ -5,6 +5,16 @@
 			"title": "Eka",
 			"nodeToken": "UWj1w93WEiBxxZkUCxPcET03nPt",
 			"target": "README.md"
+		},
+		{
+			"title": "About（关于）",
+			"nodeToken": "NAzYwxv0pilDG9kTQFncehTFnpg",
+			"target": "src/content/pages/about.md",
+			"heading": false
 		}
-	]
+	],
+	"site": {
+		"nodeToken": "PVYPwoFajiJ94akcUNEcYudjnVe",
+		"target": "src/config/site.generated.json"
+	}
 }

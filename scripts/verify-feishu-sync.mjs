@@ -18,7 +18,7 @@ import {
 	unwrapHtmlBlocks,
 	whiteboardTokens,
 } from './feishu/lib.mjs';
-import { parseArticle, renderDocPage } from './feishu/render.mjs';
+import { parseArticle, renderDocPage, renderSiteConfig } from './feishu/render.mjs';
 import { resolveSource } from './feishu/source.mjs';
 
 const root = path.resolve('.');
@@ -222,6 +222,18 @@ const docPage = renderDocPage({
 expect(docPage === '# Eka\n\n第一行\n第二行\n', '文档页标题/尾随空格处理错误。');
 const mismatchedTitle = renderDocPage({ markdown: '# 其他标题\n\n正文\n', title: 'Eka' });
 expect(mismatchedTitle.startsWith('# Eka\n\n# 其他标题'), '文档页标题不匹配时不应吞掉正文标题。');
+const bodyOnly = renderDocPage({ markdown: '# 关于\n\n正文\n', title: '关于', includeTitle: false });
+expect(bodyOnly === '正文\n', 'heading:false 时文档页应只输出正文。');
+
+const siteConfig = renderSiteConfig('```yaml\ntitle: Eka\nfullTitle: Eka\ndescription: 江雨霏霏\n```\n');
+expect(JSON.parse(siteConfig).description === '江雨霏霏', '站点信息没有正确解析 description。');
+let siteConfigRejected = false;
+try {
+	renderSiteConfig('```yaml\ndescription: 只有描述\n```\n');
+} catch {
+	siteConfigRejected = true;
+}
+expect(siteConfigRejected, '站点信息缺少字段时应报错。');
 
 const rendered = matter(matter.stringify('正文。\n', article.data));
 expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter 丢失字段。');

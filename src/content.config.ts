@@ -45,4 +45,9 @@ const writing = defineCollection({
 		}),
 });
 
-export const collections = { writing };
+const pages = defineCollection({
+	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
+	schema: z.object({}),
+});
+
+export const collections = { writing, pages };
