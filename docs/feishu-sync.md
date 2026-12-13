@@ -117,8 +117,13 @@ article.
 
 A whiteboard has no Markdown representation, so the sync snapshots it: the
 `<whiteboard token="…">` export is replaced with `![画板](./assets/whiteboard-<token>.png)`
-(a static image, not interactive). This needs the app scope
+(a static image, not interactive). The board API only returns a JPEG of the whole
+canvas, so the sync trims the empty margins, pads the result and stores a PNG;
+the snapshot is cached by whiteboard token. This needs the app scope
 `board:whiteboard:node:read`.
+
+Whiteboards fed from Mermaid export as a ```mermaid code block instead of a board
+token, so they stay code blocks on the blog (there is no Mermaid renderer).
 
 Other Feishu-only presentation is not part of the contract: callout styling,
 font colours and sizes are lost, and those pages should use an html code block or

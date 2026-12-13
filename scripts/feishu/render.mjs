@@ -81,6 +81,26 @@ export function parseArticle({ markdown, node, ancestors, syncConfig = {} }) {
 	return { skip: false, slug, title, data, body };
 }
 
+async function trimWhiteboard(buffer) {
+	try {
+		const { default: sharp } = await import('sharp');
+		const trimmed = await sharp(buffer)
+			.trim({ threshold: 12 })
+			.extend({
+				top: 8,
+				bottom: 8,
+				left: 8,
+				right: 8,
+				background: { r: 255, g: 255, b: 255, alpha: 1 },
+			})
+			.png()
+			.toBuffer();
+		return trimmed.length > 0 ? trimmed : null;
+	} catch {
+		return null;
+	}
+}
+
 async function findExistingAsset(assetsDir, token) {
 	try {
 		const entries = await fs.readdir(assetsDir);
@@ -112,7 +132,9 @@ export async function materializeArticle({ article, directory, downloadMedia, do
 
 	let body = rewriteFeishuImages(article.body, mapping);
 
-	// Whiteboards have no Markdown form, so they are snapshotted to images.
+	// Whiteboards have no Markdown form, so they are snapshotted to images. The
+	// snapshot is the whole board canvas, so trim the empty margins and keep the
+	// result lossless for diagram text.
 	if (downloadWhiteboard) {
 		const whiteboards = new Map();
 		for (const token of whiteboardTokens(body)) {
@@ -122,9 +144,10 @@ export async function materializeArticle({ article, directory, downloadMedia, do
 				continue;
 			}
 			const { buffer, contentType } = await downloadWhiteboard(token);
-			const fileName = `whiteboard-${token}.${imageExtension(contentType, buffer)}`;
+			const processed = await trimWhiteboard(buffer);
+			const fileName = `whiteboard-${token}.${processed ? 'png' : imageExtension(contentType, buffer)}`;
 			await fs.mkdir(assetsDir, { recursive: true });
-			await fs.writeFile(path.join(assetsDir, fileName), buffer);
+			await fs.writeFile(path.join(assetsDir, fileName), processed ?? buffer);
 			whiteboards.set(token, `./${ASSETS_DIR}/${fileName}`);
 		}
 		body = rewriteWhiteboards(body, whiteboards);
