@@ -3,7 +3,6 @@ import path from 'node:path';
 import { existsSync } from 'node:fs';
 import {
 	asArray,
-	findPathEntry,
 	formatShanghaiDate,
 	imageExtension,
 	imageTokens,
@@ -26,7 +25,7 @@ const ASSETS_DIR = 'assets';
  * Turn one exported Feishu document into an article draft: strip the `<title>`
  * line, consume the yaml metadata block, and resolve category/slug/timestamps.
  */
-export function parseArticle({ markdown, node, ancestors, pathsConfig }) {
+export function parseArticle({ markdown, node, ancestors, syncConfig = {} }) {
 	const nodeTitle = String(node.title ?? '').trim();
 	// Feishu renders the page title either as a <title> line or, depending on how
 	// the page was created, as a leading H1. Normalise both away before reading
@@ -41,7 +40,7 @@ export function parseArticle({ markdown, node, ancestors, pathsConfig }) {
 		typeof metadata.title === 'string' && metadata.title.trim() ? metadata.title.trim() : nodeTitle;
 	const slug = resolveSlug(metadata, node.obj_token);
 
-	const ignoreTitles = Array.isArray(pathsConfig.ignoreTitles) ? pathsConfig.ignoreTitles : [];
+	const ignoreTitles = Array.isArray(syncConfig.ignoreTitles) ? syncConfig.ignoreTitles : [];
 	const skipReasons = [];
 	if (!title) skipReasons.push('标题为空');
 	if (isBlankBody(body)) skipReasons.push('正文为空');
@@ -49,14 +48,13 @@ export function parseArticle({ markdown, node, ancestors, pathsConfig }) {
 	if (title && ignoreTitles.includes(title)) skipReasons.push(`标题在忽略列表：${title}`);
 	if (skipReasons.length) return { skip: true, slug, title, reasons: skipReasons };
 
-	const pathEntry = findPathEntry(pathsConfig, ancestors);
 	const category =
 		typeof metadata.category === 'string' && metadata.category.trim()
 			? metadata.category.trim()
-			: pathEntry?.category;
+			: (ancestors[0] ?? '');
 	if (!category) {
 		throw new Error(
-			`无法确定文档「${title}」的分类。请把它放进 Tech/Human/Life 分类页面下，` +
+			`无法确定文档「${title}」的分类。请把它放进「文章/<分类>/」页面下（分类页即一级页面），` +
 				'或在顶部 yaml 代码块里写 category: Tech（可选 subcategories: [Backend]）。',
 		);
 	}
@@ -68,15 +66,12 @@ export function parseArticle({ markdown, node, ancestors, pathsConfig }) {
 		updatedAt: toIso(metadata.updatedAt, 'updatedAt') ?? formatShanghaiDate(node.obj_edit_time),
 		category,
 		subcategories:
-			metadata.subcategories !== undefined
-				? asArray(metadata.subcategories)
-				: asArray(pathEntry?.subcategories),
+			metadata.subcategories !== undefined ? asArray(metadata.subcategories) : ancestors.slice(1, 2),
 		tags: asArray(metadata.tags),
 		draft: toBoolean(metadata.draft, false),
 		toc: toBoolean(metadata.toc, true),
 		imageCaptions: toBoolean(metadata.imageCaptions, false),
 		order: toNumber(metadata.order, 999),
-		legacyUrls: asArray(metadata.legacyUrls),
 		neodbIds: asArray(metadata.neodbIds),
 		...(metadata.presentation && typeof metadata.presentation === 'object'
 			? { presentation: metadata.presentation }

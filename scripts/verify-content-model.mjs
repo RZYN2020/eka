@@ -35,7 +35,6 @@ const imageFiles = files.filter(
 );
 const failures = [];
 const slugs = new Map();
-const legacyUrls = new Map();
 const sources = new Map();
 const allowedAmbientEffects = new Set(['snow']);
 const allowedBackdrops = new Set(['lushan']);
@@ -75,21 +74,6 @@ for (const file of markdownFiles) {
 	const updatedAt = parsed.data.updatedAt && new Date(parsed.data.updatedAt);
 	if (publishedAt && updatedAt && updatedAt < publishedAt) {
 		failures.push(`${relative}: updatedAt is earlier than publishedAt`);
-	}
-
-	for (const legacyUrl of parsed.data.legacyUrls ?? []) {
-		if (typeof legacyUrl !== 'string' || !legacyUrl.startsWith('/')) {
-			failures.push(`${relative}: invalid legacy URL "${legacyUrl}"`);
-			continue;
-		}
-		const normalized = `${legacyUrl.replace(/\/+$/, '')}/`;
-		if (normalized.includes('/posts/posts/')) {
-			failures.push(`${relative}: malformed legacy URL "${legacyUrl}"`);
-		}
-		if (legacyUrls.has(normalized) && legacyUrls.get(normalized) !== relative) {
-			failures.push(`Duplicate legacy URL "${normalized}": ${legacyUrls.get(normalized)} and ${relative}`);
-		}
-		legacyUrls.set(normalized, relative);
 	}
 }
 

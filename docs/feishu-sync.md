@@ -45,9 +45,30 @@ Blog
             └── 骑行日记
 ```
 
-Category comes from the parent pages (`Tech` → `category: Tech`,
-`Tech/Backend` → `subcategories: [Backend]`). Pages directly under 「文章」 have
-no category, so they must declare one in the metadata block.
+### Taxonomy is the page tree
+
+The first-level pages under 「文章」 **are** the categories, and a second-level page
+with children is a subcategory:
+
+```text
+文章
+├── Tech                 ← category
+│   ├── Backend          ← subcategory (has articles)
+│   └── 我的文章          ← article (category Tech)
+└── Life
+    └── Journal
+        └── 骑行日记       ← article (category Life, subcategory Journal)
+```
+
+`scripts/sync-feishu.mjs` regenerates `src/config/taxonomy.generated.js` from that
+tree on every run, so adding a page in Feishu adds a category without editing the
+repository. Notes:
+
+- a category or subcategory shows up once it contains at least one article;
+- renaming a page renames the category (and its `/categories/<slug>/` URL);
+- articles directly under 「文章」 have no category and the run fails until they are
+  moved into a category page;
+- nesting deeper than 「文章/分类/子分类/文章」 is rejected.
 
 ### Metadata block
 
@@ -63,15 +84,15 @@ draft: false
 ```
 ````
 
-| Key                                                                       | Meaning                                             | Default                          |
-| ------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------- |
-| `slug`                                                                    | Article URL and directory name (`/writing/<slug>/`) | `feishu-<document token>`        |
-| `tags`                                                                    | Flat tags                                           | none                             |
-| `draft`                                                                   | Keep in the repo but hide from the site             | `false`                          |
-| `description`                                                             | Listing summary                                     | first 160 characters of the body |
-| `category` / `subcategories`                                              | Override the folder-derived category                | folder                           |
-| `publishedAt` / `updatedAt`                                               | Override document timestamps                        | document create/edit time        |
-| `order`, `legacyUrls`, `neodbIds`, `imageCaptions`, `toc`, `presentation` | Same meaning as in `docs/content-model.md`          | site defaults                    |
+| Key                                                         | Meaning                                             | Default                          |
+| ----------------------------------------------------------- | --------------------------------------------------- | -------------------------------- |
+| `slug`                                                      | Article URL and directory name (`/writing/<slug>/`) | `feishu-<document token>`        |
+| `tags`                                                      | Flat tags                                           | none                             |
+| `draft`                                                     | Keep in the repo but hide from the site             | `false`                          |
+| `description`                                               | Listing summary                                     | first 160 characters of the body |
+| `category` / `subcategories`                                | Override the folder-derived category                | folder                           |
+| `publishedAt` / `updatedAt`                                 | Override document timestamps                        | document create/edit time        |
+| `order`, `neodbIds`, `imageCaptions`, `toc`, `presentation` | Same meaning as in `docs/content-model.md`          | site defaults                    |
 
 The whole block is optional. Without it an article still publishes with a
 token-based slug and no tags.
@@ -120,7 +141,7 @@ Images are downloaded into `<slug>/assets/` and rewritten to
 
 - pages that have child pages (they act as folders);
 - pages whose body is empty or only headings (category pages, empty drafts);
-- titles listed in `scripts/feishu/paths.json` → `ignoreTitles`.
+- titles listed in `scripts/feishu/config.json` → `ignoreTitles`.
 
 ## Local runs
 

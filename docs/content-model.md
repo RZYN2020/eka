@@ -47,7 +47,6 @@ draft: false
 toc: true
 imageCaptions: false
 neodbIds: []
-legacyUrls: []
 presentation:
   ambient: snow
   backdrop: lushan

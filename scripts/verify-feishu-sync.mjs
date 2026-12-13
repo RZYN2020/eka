@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
-import { categories } from '../src/config/taxonomy-data.js';
 import {
 	formatShanghaiDate,
+	toIso,
 	imageExtension,
 	imageTokens,
 	isPlaceholderBody,
@@ -24,22 +24,29 @@ const expect = (condition, message) => {
 	if (!condition) fail(message);
 };
 
-const pathsConfig = JSON.parse(await fs.readFile(path.resolve('scripts/feishu/paths.json'), 'utf8'));
-const categoryMap = new Map(categories.map((category) => [category.name, new Set(category.subcategories)]));
+const syncConfig = JSON.parse(await fs.readFile(path.resolve('scripts/feishu/config.json'), 'utf8'));
+expect(Array.isArray(syncConfig.ignoreTitles), 'scripts/feishu/config.json 缺少 ignoreTitles 数组。');
 
-// --- paths.json matches the content taxonomy ---------------------------------
-for (const [key, entry] of Object.entries(pathsConfig.paths ?? {})) {
-	const allowed = categoryMap.get(entry.category);
-	if (!allowed) {
-		fail(`scripts/feishu/paths.json 的 "${key}" 使用了未知分类 "${entry.category}"。`);
-		continue;
-	}
-	for (const subcategory of entry.subcategories ?? []) {
-		if (!allowed.has(subcategory)) {
-			fail(`scripts/feishu/paths.json 的 "${key}" 使用了非法子分类 "${subcategory}"。`);
-		}
-	}
+// --- taxonomy is generated from the wiki tree --------------------------------
+const { categories: generatedCategories } = await import('../src/config/taxonomy.generated.js');
+expect(
+	Array.isArray(generatedCategories) && generatedCategories.length > 0,
+	'taxonomy.generated.js 没有分类。',
+);
+for (const category of generatedCategories) {
+	expect(typeof category.name === 'string' && category.name.trim().length > 0, 'taxonomy 分类名不能为空。');
+	expect(
+		Array.isArray(category.subcategories),
+		`taxonomy 分类 "${category.name}" 的 subcategories 不是数组。`,
+	);
+	const unique = new Set(category.subcategories);
+	expect(unique.size === category.subcategories.length, `taxonomy 分类 "${category.name}" 有重复子分类。`);
 }
+const taxonomyDataSource = await fs.readFile(path.resolve('src/config/taxonomy-data.js'), 'utf8');
+expect(
+	taxonomyDataSource.includes('taxonomy.generated.js'),
+	'taxonomy-data.js 没有从 taxonomy.generated.js 读取分类。',
+);
 
 // --- slug resolution ---------------------------------------------------------
 expect(resolveSlug({ slug: 'My_Post' }, 'Tk123') === 'my-post', 'slug 归一化失败：My_Post 应为 my-post。');
@@ -51,6 +58,18 @@ expect(
 	/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(formatShanghaiDate('1797091945')),
 	'formatShanghaiDate 未输出 +08:00 ISO 时间。',
 );
+expect(toIso('2026-12-13', 't') === '2026-12-13T00:00:00+08:00', 'toIso 不支持 2026-12-13。');
+expect(toIso('2026-12-13 09:30', 't') === '2026-12-13T09:30:00+08:00', 'toIso 不支持 2026-12-13 09:30。');
+expect(toIso('2026/12/13', 't') === '2026-12-13T00:00:00+08:00', 'toIso 不支持 2026/12/13。');
+expect(toIso('2026年12月13日', 't') === '2026-12-13T00:00:00+08:00', 'toIso 不支持中文日期。');
+expect(toIso('2024-11-09T07:51:53Z', 't') === '2024-11-09T07:51:53Z', 'toIso 不应改写已有 ISO 时间。');
+let invalidTime = false;
+try {
+	toIso('2026-02-30', 't');
+} catch {
+	invalidTime = true;
+}
+expect(invalidTime, 'toIso 应拒绝 2026-02-30。');
 
 // --- title line + metadata block --------------------------------------------
 const exported = [
@@ -97,7 +116,7 @@ const node = {
 	obj_create_time: '1797091945',
 	obj_edit_time: '1797094448',
 };
-const article = parseArticle({ markdown: exported, node, ancestors: ['Life'], pathsConfig });
+const article = parseArticle({ markdown: exported, node, ancestors: ['Life'], syncConfig });
 expect(!article.skip, '带正文的文档被误判为跳过。');
 expect(article.slug === 'spike-post', 'parseArticle 未使用 yaml 代码块里的 slug。');
 expect(article.data.category === 'Life', 'parseArticle 未从父页面推断分类。');
@@ -112,7 +131,7 @@ const blankArticle = parseArticle({
 	markdown: '<title>空页面</title>\n\n',
 	node: { ...node, title: '空页面' },
 	ancestors: ['Life'],
-	pathsConfig,
+	syncConfig,
 });
 expect(blankArticle.skip === true, '空正文页面没有被判为跳过。');
 
@@ -126,7 +145,7 @@ const placeholderArticle = parseArticle({
 	markdown: '<title>分类页</title>\n\n# 分类页\n',
 	node: { ...node, title: '分类页' },
 	ancestors: ['Tech'],
-	pathsConfig,
+	syncConfig,
 });
 expect(placeholderArticle.skip === true, '只有标题的页面没有被判为跳过。');
 
@@ -136,7 +155,7 @@ try {
 		markdown: '<title>无分类</title>\n\n正文。\n',
 		node: { ...node, title: '无分类' },
 		ancestors: [],
-		pathsConfig,
+		syncConfig,
 	});
 } catch {
 	missingCategory = true;

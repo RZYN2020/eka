@@ -1,8 +1,5 @@
-export const categories = [
-	{ name: 'Tech', subcategories: ['AI', 'System', 'Backend', 'Application', 'Algorithm'] },
-	{ name: 'Human', subcategories: ['Sociology', 'Economics'] },
-	{ name: 'Life', subcategories: ['Instinct', 'Journal'] },
-];
+// Categories come from the Feishu wiki tree; form tags stay hand-written.
+export { categories } from './taxonomy.generated.js';
 
 export const formTags = [
 	'Book',

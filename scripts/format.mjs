@@ -18,6 +18,7 @@ const maintainedPaths = [
 	'scripts/verify-project-contracts.mjs',
 	'scripts/verify-repo-health.mjs',
 	'scripts/verify-visual-effects.mjs',
+	'src/config/taxonomy.generated.js',
 	'src/content.config.ts',
 	'src/components/effects',
 	'src/features/travel-map',

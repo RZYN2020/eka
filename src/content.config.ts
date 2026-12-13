@@ -19,7 +19,6 @@ const writing = defineCollection({
 			toc: z.boolean().default(true),
 			imageCaptions: z.boolean().default(false),
 			neodbIds: z.array(z.string()).default([]),
-			legacyUrls: z.array(z.string()).default([]),
 			presentation: z
 				.object({
 					ambient: z.enum(['snow']).optional(),

@@ -19,6 +19,8 @@ const SHANGHAI_FORMATTER = new Intl.DateTimeFormat('en-CA', {
 	second: '2-digit',
 	hour12: false,
 });
+const HUMAN_DATE_PATTERN =
+	/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/;
 
 export function normalizeSlug(value) {
 	return String(value ?? '')
@@ -74,6 +76,14 @@ export function formatShanghaiDate(seconds) {
 	return formatShanghai(new Date(value * 1000));
 }
 
+const pad = (value, length = 2) => String(value).padStart(length, '0');
+
+/**
+ * Accept both ISO timestamps and the human formats an author is likely to type in
+ * the Feishu metadata block (`2026-12-13`, `2026-12-13 09:30`, `2026/12/13`,
+ * `2026年12月13日`). Everything is normalised to Asia/Shanghai ISO so the content
+ * layer parses it deterministically.
+ */
 export function toIso(value, label = '时间') {
 	if (value === undefined || value === null || value === '') return undefined;
 	if (value instanceof Date) {
@@ -82,8 +92,40 @@ export function toIso(value, label = '时间') {
 	}
 	const text = String(value).trim();
 	if (!text) return undefined;
-	if (Number.isNaN(new Date(text).getTime())) throw new Error(`${label} 不是合法时间：${text}`);
-	return text;
+
+	if (/^\d{4}-\d{2}-\d{2}T/.test(text)) {
+		const candidate = /(?:Z|[+-]\d{2}:?\d{2})$/.test(text) ? text : `${text}+08:00`;
+		if (Number.isNaN(new Date(candidate).getTime())) throw new Error(`${label} 不是合法时间：${text}`);
+		return candidate;
+	}
+
+	const match = text.match(HUMAN_DATE_PATTERN);
+	if (match) {
+		const [, year, month, day, hour = '0', minute = '0', second = '0'] = match;
+		const parts = [Number(year), Number(month), Number(day), Number(hour), Number(minute), Number(second)];
+		const [y, m, d, h = 0, min = 0, s = 0] = parts;
+		const check = new Date(Date.UTC(y, m - 1, d));
+		const valid =
+			m >= 1 &&
+			m <= 12 &&
+			d >= 1 &&
+			check.getUTCFullYear() === y &&
+			check.getUTCMonth() === m - 1 &&
+			check.getUTCDate() === d &&
+			h >= 0 &&
+			h <= 23 &&
+			min >= 0 &&
+			min <= 59 &&
+			s >= 0 &&
+			s <= 59;
+		if (!valid) throw new Error(`${label} 不是合法日期：${text}`);
+		return `${y}-${pad(m)}-${pad(d)}T${pad(h)}:${pad(min)}:${pad(s)}+08:00`;
+	}
+
+	throw new Error(
+		`${label} 不是可识别的时间：${text}` +
+			'（可用 2026-12-13、2026-12-13 09:30、2026/12/13、2026年12月13日，或 ISO 时间）',
+	);
 }
 
 export function asArray(value) {
@@ -234,9 +276,4 @@ export function localSlug(relativePath) {
 		.replace(/\.mdx?$/, '')
 		.replace(/\/index$/, '')
 		.replace(/^algorithm\//, '');
-}
-
-export function findPathEntry(pathsConfig, titles) {
-	if (!titles.length) return pathsConfig?.root ?? null;
-	return pathsConfig?.paths?.[titles.join('/')] ?? pathsConfig?.root ?? null;
 }
