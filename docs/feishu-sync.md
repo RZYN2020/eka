@@ -1,27 +1,37 @@
 # Feishu wiki sync
 
-Articles can be written in the Feishu knowledge base **Blog** and synced into
-`src/content/writing/`. The sync is **one-way**: Feishu is the source of truth and
-the repository is its build artifact. Nothing is ever written back to Feishu.
+Articles are written in the Feishu knowledge base **Blog** and mirrored into
+`src/content/writing/`. The repository copy is plain Markdown: no source markers,
+no state files, no Feishu-specific front matter. If the sync is switched off, the
+directory keeps working as an ordinary hand-maintained Astro blog.
 
-## Pipeline
+## Model
 
-1. `.github/workflows/feishu-sync.yml` runs at 00:00 Asia/Shanghai or on demand.
-2. `scripts/sync-feishu.mjs` reads the wiki node tree with the app identity,
-   fetches changed pages as Markdown through the synchronous `docs_ai` fetch
-   endpoint, downloads their images, and writes
-   `src/content/writing/<slug>/index.md` plus `src/content/writing/<slug>/assets/`.
-3. `pnpm verify:fast` and `pnpm build` must pass before the bot commits.
-4. The commit triggers the regular Cloudflare Pages Git deployment.
+`src/content/writing/**` is treated as a mirror of the wiki. One pass of
+`scripts/sync-feishu.mjs`:
 
-`feishu-sync.json` is the committed manifest: it stores each document's edit
-timestamp, slug, path, and content hash, which is what makes the sync incremental
-and lets it detect manual edits.
+1. lists the wiki node tree under 「文章」 with the app identity;
+2. fetches every leaf page as Markdown (full fetch, no incremental cache);
+3. writes `<slug>/index.md` plus `<slug>/assets/` only when the content differs;
+4. removes articles that no longer exist in Feishu (`mirror` mode only);
+5. validates category, dates, image references and the 3 MiB image budget.
+
+`git diff` is the change detector: unchanged articles are never rewritten, so a
+run with no Feishu edits produces no commit.
+
+### Modes
+
+| `FEISHU_SYNC_MODE` | Behaviour                                       | Used for                           |
+| ------------------ | ----------------------------------------------- | ---------------------------------- |
+| `import` (default) | only creates and updates, never deletes         | first migration, local experiments |
+| `mirror`           | also deletes articles that Feishu no longer has | steady state                       |
+
+Set `FEISHU_SYNC_MODE=mirror` in the workflow once every article lives in Feishu.
 
 ## Writing in Feishu
 
-Everything lives under the 「文章」 page of the Blog wiki. Pages with children act
-as folders and are never published; only leaf pages become articles.
+Only pages under the 「文章」 page are considered. Pages with children act as
+folders and are never published; only leaf pages become articles.
 
 ```text
 Blog
@@ -41,9 +51,9 @@ no category, so they must declare one in the metadata block.
 
 ### Metadata block
 
-Metadata is an ordinary code block at the very top of the page. Feishu never
-reformats code blocks, so it survives export verbatim and is stripped from the
-article body. Insert a code block (language `yaml`) before the body:
+Metadata is an ordinary `yaml` code block at the very top of the page. Feishu
+never reformats code blocks, so it survives export verbatim and is stripped from
+the article body:
 
 ````text
 ```yaml
@@ -53,32 +63,47 @@ draft: false
 ```
 ````
 
-| Key                                                           | Meaning                                             | Default                          |
-| ------------------------------------------------------------- | --------------------------------------------------- | -------------------------------- |
-| `slug`                                                        | Article URL and directory name (`/writing/<slug>/`) | `feishu-<document token>`        |
-| `tags`                                                        | Flat tags                                           | none                             |
-| `draft`                                                       | Keep in the repo but hide from the site             | `false`                          |
-| `description`                                                 | Listing summary                                     | first 160 characters of the body |
-| `category` / `subcategories`                                  | Override the folder-derived category                | folder                           |
-| `publishedAt` / `updatedAt`                                   | Override document timestamps                        | document create/edit time        |
-| `toc`, `imageCaptions`, `order`, `legacyUrls`, `presentation` | Same meaning as in `docs/content-model.md`          | site defaults                    |
+| Key                                                                       | Meaning                                             | Default                          |
+| ------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------- |
+| `slug`                                                                    | Article URL and directory name (`/writing/<slug>/`) | `feishu-<document token>`        |
+| `tags`                                                                    | Flat tags                                           | none                             |
+| `draft`                                                                   | Keep in the repo but hide from the site             | `false`                          |
+| `description`                                                             | Listing summary                                     | first 160 characters of the body |
+| `category` / `subcategories`                                              | Override the folder-derived category                | folder                           |
+| `publishedAt` / `updatedAt`                                               | Override document timestamps                        | document create/edit time        |
+| `order`, `legacyUrls`, `neodbIds`, `imageCaptions`, `toc`, `presentation` | Same meaning as in `docs/content-model.md`          | site defaults                    |
 
 The whole block is optional. Without it an article still publishes with a
 token-based slug and no tags.
 
+### Escape hatch for site-only content
+
+Feishu rewrites some Markdown (footnotes, raw HTML blocks, table alignment) and
+cannot host the site's interactive embeds. Wrap anything that must reach the
+repository verbatim in an `eka-raw` code block; the sync removes the fence and
+keeps the content untouched:
+
+````text
+```eka-raw
+<div class="gps-route-map" data-route-id="sep25-east" ...></div>
+```
+````
+
+This is how the music player, the cycling route map and the embedded slide deck
+survive the round trip.
+
 ### Images
 
-Images inserted into a Feishu page are downloaded into the article's `assets/`
-directory and rewritten to `./assets/<token>.<ext>`, so Astro's image pipeline
-still optimizes them. Two limits apply:
+Images are downloaded into `<slug>/assets/` and rewritten to
+`./assets/<token>.<ext>`, so Astro's image pipeline still optimizes them.
 
-- a single image must stay under **3 MiB** (compress before publishing);
+- a single image must stay under **3 MiB** (the sync fails before committing);
 - deleting an image or a page removes the file on the next sync.
 
 ### Pages that are never published
 
 - pages that have child pages (they act as folders);
-- pages with an empty body (empty category pages, blank drafts);
+- pages whose body is empty or only headings (category pages, empty drafts);
 - titles listed in `scripts/feishu/paths.json` → `ignoreTitles`.
 
 ## Local runs
@@ -102,42 +127,73 @@ pnpm build
 
 The app must be a member of the knowledge base and needs the
 `wiki:wiki:readonly` (node tree) and `drive:drive:readonly` (image download)
-scopes. Page content is readable through that membership; no asynchronous
-export task or export permission is involved.
+scopes. Page content is readable through that membership; no asynchronous export
+task or export permission is involved.
 
-## Safety valves
+## Safety rails
 
-| Variable               | Effect                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| `FEISHU_ALLOW_EMPTY=1` | Allow a sync that returns zero documents to delete everything (otherwise it aborts). |
-| `FEISHU_ALLOW_DRIFT=1` | Overwrite a synced article that was edited by hand in the repository.                |
+| Variable                  | Effect                                                                  |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `FEISHU_SYNC_MODE=mirror` | enable deletion of articles that Feishu no longer has                   |
+| `FEISHU_ALLOW_EMPTY=1`    | allow a run that returns zero documents to empty the directory          |
+| `FEISHU_ALLOW_SHRINK=1`   | allow removing more than 25% (and more than 10) of the articles at once |
+| `FEISHU_ALLOW_DRIFT=1`    | overwrite or delete a file that has uncommitted local edits             |
 
-Manual edits are detected with the content hash in `feishu-sync.json`. Without
-`FEISHU_ALLOW_DRIFT`, a drifted article fails the run instead of being silently
-overwritten.
+Hand-edit protection is git-based: a run refuses to overwrite or delete a file
+that is modified in the working tree. Committed changes are treated as part of the
+repository and will be replaced by the next mirror run, so do not hand-edit a
+mirrored article and expect it to survive.
+
+## Migrating existing articles into Feishu
+
+`scripts/feishu/import-articles.mjs` imports repository articles into the wiki.
+It keeps `FEISHU_SYNC_MODE=import` semantics (nothing is deleted) and records the
+documents it created in `.feishu-import.json` (gitignored) so a re-run is
+idempotent.
+
+```sh
+node scripts/feishu/import-articles.mjs --dry-run       # plan only
+node scripts/feishu/import-articles.mjs --only mysql-notes
+node scripts/feishu/import-articles.mjs                 # everything left
+```
+
+Two details matter:
+
+- **Images**: Feishu's Markdown import silently drops some external images, so the
+  importer replaces every standalone image with a placeholder paragraph, then
+  uploads each image through DocxXML (`<img path="…"/>`) and replaces the
+  placeholder block. Every document is verified afterwards (image count must
+  match), and the bytes round-trip unchanged.
+- **Raw HTML**: contiguous HTML blocks are automatically wrapped in `eka-raw` so
+  custom embeds survive (see above).
+
+After the import finishes:
+
+1. `pnpm sync:feishu` rewrites every article to the canonical `<slug>/index.md`
+   path with Feishu image tokens in `<slug>/assets/`;
+2. `FEISHU_SYNC_MODE=mirror FEISHU_ALLOW_SHRINK=1 pnpm sync:feishu` removes the
+   legacy paths (for example the old flat `algorithm/<slug>.md` files);
+3. verify `pnpm verify:fast && pnpm build`, then switch the workflow to
+   `FEISHU_SYNC_MODE=mirror`.
 
 ## Stopping or rolling back
 
 Disable the workflow in the Actions tab (or revert its commit). The repository
-then behaves like a normal Astro site: synced articles are ordinary Markdown files
-that can be edited, moved, or deleted by hand, and the site keeps building.
+then behaves like a normal Astro site: every article is plain Markdown that can be
+edited, moved, or deleted by hand, and the site keeps building.
 
-To take a single article out of Feishu's control permanently:
-
-1. move or delete the page in Feishu, or add its title to `ignoreTitles`;
-2. run the sync once so the managed copy is removed or skipped;
-3. keep the Markdown you want by copying it to a normal article and deleting the
-   generated `feishu:` front matter key.
-
-Re-enabling the workflow later re-syncs everything that is still inside
-「文章」; hand edits made while it was off will be reported as drift.
+Re-enabling the sync later treats the Feishu wiki as authoritative again: articles
+that exist only in the repository are removed in `mirror` mode, and edited
+articles are overwritten unless they are dirty in the working tree.
 
 ## Troubleshooting
 
-- **`403` while downloading media** — grant the app download permission on the
-  knowledge base, or make the app a space member again.
-- **分类报错** — move the page under `Tech` / `Human` / `Life` or declare
+- **`403` while downloading media** — the app lost its knowledge base membership
+  or download permission.
+- **分类报错** — move the page under `Tech` / `Human` / `Life`, or declare
   `category` in the metadata block.
-- **slug 冲突** — two documents resolved to the same slug, or a handwritten
-  article owns that directory; set a distinct `slug` in the metadata block.
-- **front matter 被手改** — see `FEISHU_ALLOW_DRIFT` above.
+- **slug 冲突** — two pages resolved to the same slug; set a distinct `slug`.
+- **"工作区里有未提交的修改"** — commit or revert the file, or set
+  `FEISHU_ALLOW_DRIFT=1` when you really want Feishu to win.
+- **一次删除太多** — the shrink guard fired; review the diff and set
+  `FEISHU_ALLOW_SHRINK=1` only after confirming.

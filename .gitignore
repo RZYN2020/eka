@@ -35,3 +35,6 @@ log/app.log
 
 # Feishu sync credentials (local only)
 .elog.env
+
+# Feishu one-off migration state
+.feishu-import.json

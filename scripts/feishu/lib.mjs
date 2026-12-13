@@ -174,6 +174,17 @@ export function imageTokens(body) {
 	return tokens;
 }
 
+const EKA_RAW_PATTERN = /^```eka-raw[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
+
+/**
+ * Escape hatch for content Feishu cannot round-trip (custom HTML embeds, footnotes,
+ * any markdown it rewrites): the author keeps it in an `eka-raw` code block, which
+ * Feishu preserves verbatim, and the sync unwraps it again.
+ */
+export function unwrapEkaRaw(body) {
+	return String(body ?? '').replace(EKA_RAW_PATTERN, (_, content) => content);
+}
+
 export function rewriteFeishuImages(body, mapping) {
 	return String(body).replace(FEISHU_FILE_URL_PATTERN, (url, token) => mapping.get(token) ?? url);
 }
@@ -201,6 +212,18 @@ export function imageExtension(contentType, buffer) {
 	if (bytes[0] === 0x47 && bytes[1] === 0x49) return 'gif';
 	if (bytes[0] === 0x52 && bytes[1] === 0x49) return 'webp';
 	return 'bin';
+}
+
+/**
+ * Mirror of src/lib/content.ts `writingSlug`: the repository path determines the
+ * public URL, so the sync must derive the same slug the site does.
+ */
+export function localSlug(relativePath) {
+	return String(relativePath)
+		.replace(/\\/g, '/')
+		.replace(/\.mdx?$/, '')
+		.replace(/\/index$/, '')
+		.replace(/^algorithm\//, '');
 }
 
 export function findPathEntry(pathsConfig, titles) {

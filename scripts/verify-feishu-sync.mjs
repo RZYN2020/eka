@@ -7,10 +7,12 @@ import {
 	imageExtension,
 	imageTokens,
 	isPlaceholderBody,
+	localSlug,
 	rewriteFeishuImages,
 	resolveSlug,
 	stripTitleLine,
 	takeMetadataBlock,
+	unwrapEkaRaw,
 } from './feishu/lib.mjs';
 import { parseArticle } from './feishu/render.mjs';
 import { resolveSource } from './feishu/source.mjs';
@@ -100,7 +102,7 @@ expect(!article.skip, '带正文的文档被误判为跳过。');
 expect(article.slug === 'spike-post', 'parseArticle 未使用 yaml 代码块里的 slug。');
 expect(article.data.category === 'Life', 'parseArticle 未从父页面推断分类。');
 expect(Array.isArray(article.data.tags) && article.data.tags[0] === 'Code', 'parseArticle 未带出 tags。');
-expect(article.data.feishu.id === node.obj_token, 'parseArticle 未写入 feishu.id 标记。');
+expect(!('feishu' in article.data), '生成的 front matter 不应包含 feishu 标记。');
 expect(
 	/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(article.data.publishedAt),
 	'parseArticle 的 publishedAt 不是 +08:00 ISO。',
@@ -141,15 +143,24 @@ try {
 }
 expect(missingCategory, '根节点下没有分类的文档应当报错。');
 
-const rendered = matter(
-	matter.stringify('正文。\n', {
-		title: 'x',
-		publishedAt: article.data.publishedAt,
-		category: 'Life',
-		feishu: { id: 'a', slug: 'b' },
-	}),
+const rawWrapped = '正文\n\n```eka-raw\n<div class="gps-route-map"></div>\n```\n\n结尾\n';
+expect(
+	unwrapEkaRaw(rawWrapped).includes('<div class="gps-route-map"></div>'),
+	'eka-raw 代码块没有被原样展开。',
 );
+expect(!unwrapEkaRaw(rawWrapped).includes('```eka-raw'), 'eka-raw 围栏没有被移除。');
+expect(unwrapEkaRaw('```js\nconst a = 1;\n```\n').includes('```js'), '普通代码块不应被改写。');
+
+const rendered = matter(matter.stringify('正文。\n', article.data));
 expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter 丢失字段。');
+
+// --- local slug parity with src/lib/content.ts --------------------------------
+expect(localSlug('mysql-notes/index.md') === 'mysql-notes', 'localSlug 未剥离 /index。');
+expect(
+	localSlug('algorithm/leetcode-hot100-12.md') === 'leetcode-hot100-12',
+	'localSlug 未剥离 algorithm/ 前缀。',
+);
+expect(localSlug('bailu/index.md') === 'bailu', 'localSlug 对普通目录式文章处理错误。');
 
 // --- source resolution -------------------------------------------------------
 const wikiSource = resolveSource({
@@ -184,6 +195,7 @@ expect(workflow.includes('workflow_dispatch'), 'feishu-sync.yml 缺少 workflow_
 expect(workflow.includes('group: feishu-sync'), 'feishu-sync.yml 缺少 concurrency 锁。');
 expect(workflow.includes('pnpm sync:feishu'), 'feishu-sync.yml 未运行 pnpm sync:feishu。');
 expect(workflow.includes('secrets.FEISHU_APP_ID'), 'feishu-sync.yml 未注入 FEISHU_APP_ID。');
+expect(workflow.includes('FEISHU_SYNC_MODE'), 'feishu-sync.yml 未声明同步模式。');
 expect(workflow.includes('pnpm verify:fast'), 'feishu-sync.yml 缺少 verify:fast 门禁。');
 expect(workflow.includes('pnpm build'), 'feishu-sync.yml 缺少 build 门禁。');
 expect(

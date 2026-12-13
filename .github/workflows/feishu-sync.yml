@@ -22,6 +22,8 @@ jobs:
       FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
       FEISHU_WIKI_ID: ${{ secrets.FEISHU_WIKI_ID }}
       FEISHU_WIKI_SCOPE_TOKEN: ${{ secrets.FEISHU_WIKI_SCOPE_TOKEN }}
+      # Every article lives in Feishu now, so the sync mirrors the wiki.
+      FEISHU_SYNC_MODE: mirror
       TZ: Asia/Shanghai
     steps:
       - name: Check out repository
@@ -52,13 +54,13 @@ jobs:
 
       - name: Commit synced content
         run: |
-          if [ -z "$(git status --porcelain -- src/content feishu-sync.json)" ]; then
+          if [ -z "$(git status --porcelain -- src/content)" ]; then
             echo "Feishu content is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content feishu-sync.json
+          git add src/content
           git commit -m "Sync Feishu"
           git pull --rebase origin main
           git push

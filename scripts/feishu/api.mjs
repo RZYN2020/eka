@@ -1,4 +1,29 @@
 const BASE_URL = 'https://open.feishu.cn/open-apis';
+const RATE_LIMIT_CODES = new Set([99991400]);
+const RETRY_ATTEMPTS = 5;
+const RETRY_BASE_DELAY_MS = 1200;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function withRetry(operation) {
+	let lastError;
+	for (let attempt = 0; attempt < RETRY_ATTEMPTS; attempt += 1) {
+		try {
+			return await operation();
+		} catch (error) {
+			lastError = error;
+			if (
+				!(error instanceof FeishuError) ||
+				!RATE_LIMIT_CODES.has(error.code) ||
+				attempt === RETRY_ATTEMPTS - 1
+			) {
+				throw error;
+			}
+			await sleep(RETRY_BASE_DELAY_MS * (attempt + 1));
+		}
+	}
+	throw lastError;
+}
 
 export class FeishuError extends Error {
 	constructor(message, { code, status } = {}) {
@@ -87,10 +112,12 @@ export async function createFeishuClient({ appId, appSecret }) {
 	}
 
 	async function fetchMarkdown(documentToken) {
-		const payload = await requestJson(`/docs_ai/v1/documents/${documentToken}/fetch`, {
-			method: 'POST',
-			body: { format: 'markdown' },
-		});
+		const payload = await withRetry(() =>
+			requestJson(`/docs_ai/v1/documents/${documentToken}/fetch`, {
+				method: 'POST',
+				body: { format: 'markdown' },
+			}),
+		);
 		const content = payload.data?.document?.content;
 		if (typeof content !== 'string') {
 			throw new FeishuError(`读取文档 markdown 失败：${documentToken}`);
@@ -99,7 +126,7 @@ export async function createFeishuClient({ appId, appSecret }) {
 	}
 
 	async function downloadMedia(fileToken) {
-		return requestBinary(`/drive/v1/medias/${fileToken}/download`);
+		return withRetry(() => requestBinary(`/drive/v1/medias/${fileToken}/download`));
 	}
 
 	return { token, listNodes, fetchMarkdown, downloadMedia };

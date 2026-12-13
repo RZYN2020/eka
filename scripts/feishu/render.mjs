@@ -14,6 +14,7 @@ import {
 	rewriteFeishuImages,
 	stripTitleLine,
 	takeMetadataBlock,
+	unwrapEkaRaw,
 	toBoolean,
 	toIso,
 	toNumber,
@@ -26,11 +27,18 @@ const ASSETS_DIR = 'assets';
  * line, consume the yaml metadata block, and resolve category/slug/timestamps.
  */
 export function parseArticle({ markdown, node, ancestors, pathsConfig }) {
-	const { metadata, body } = takeMetadataBlock(stripTitleLine(markdown));
+	const nodeTitle = String(node.title ?? '').trim();
+	// Feishu renders the page title either as a <title> line or, depending on how
+	// the page was created, as a leading H1. Normalise both away before reading
+	// the metadata block.
+	let body = stripTitleLine(markdown);
+	const heading = body.match(/^#\s+(.+?)[ \t]*(?:\r?\n|$)/);
+	if (heading && heading[1] === nodeTitle) body = body.slice(heading[0].length).replace(/^\s*\n/, '');
+	const parsed = takeMetadataBlock(body);
+	const metadata = parsed.metadata;
+	body = unwrapEkaRaw(parsed.body);
 	const title =
-		typeof metadata.title === 'string' && metadata.title.trim()
-			? metadata.title.trim()
-			: String(node.title ?? '').trim();
+		typeof metadata.title === 'string' && metadata.title.trim() ? metadata.title.trim() : nodeTitle;
 	const slug = resolveSlug(metadata, node.obj_token);
 
 	const ignoreTitles = Array.isArray(pathsConfig.ignoreTitles) ? pathsConfig.ignoreTitles : [];
@@ -69,10 +77,10 @@ export function parseArticle({ markdown, node, ancestors, pathsConfig }) {
 		imageCaptions: toBoolean(metadata.imageCaptions, false),
 		order: toNumber(metadata.order, 999),
 		legacyUrls: asArray(metadata.legacyUrls),
+		neodbIds: asArray(metadata.neodbIds),
 		...(metadata.presentation && typeof metadata.presentation === 'object'
 			? { presentation: metadata.presentation }
 			: {}),
-		feishu: { id: String(node.obj_token), slug },
 	};
 
 	return { skip: false, slug, title, data, body };
@@ -91,7 +99,7 @@ async function findExistingAsset(assetsDir, token) {
  * Download Feishu images into `<slug>/assets/` and rewrite the links to relative
  * paths. Existing files are reused, which keeps re-syncs cheap.
  */
-export async function materializeArticle({ article, slug, directory, downloadMedia }) {
+export async function materializeArticle({ article, directory, downloadMedia }) {
 	const assetsDir = path.join(directory, ASSETS_DIR);
 	const mapping = new Map();
 	for (const token of imageTokens(article.body)) {
@@ -113,6 +121,5 @@ export async function materializeArticle({ article, slug, directory, downloadMed
 		body,
 		images: [...mapping.values()],
 		hasAssets: mapping.size > 0 || existsSync(assetsDir),
-		slug,
 	};
 }
