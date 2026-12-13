@@ -21,9 +21,22 @@ pnpm exec astro dev --background
 
 Use `pnpm exec astro dev status`, `pnpm exec astro dev logs`, and `pnpm exec astro dev stop` to manage the background server.
 
-文章直接维护在 `src/content/writing/`；分类定义在
-`src/config/taxonomy.ts`。新增文章时复制同目录下现有文章的 frontmatter，
-然后运行下方验证命令。历史站点迁移已经完成，当前仓库是唯一内容源。
+文章的唯一编辑源是飞书知识库（见下文「飞书知识库同步」）；
+`src/content/writing/` 与 `src/config/taxonomy.generated.js` 都是同步产物。
+如果停用同步，仓库仍然是一个普通的 Astro Markdown 博客，可以直接手写文章，
+只是需要自行维护分类文件。历史站点迁移已经完成。
+
+## 博客历史
+
+| 时间                    | 站点                       | 说明                                                                                                             |
+| ----------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 2021-03-06 ~ 2021-08-18 | Hexo + NexT                | 第一个博客，从零开始搭建                                                                                         |
+| 2021-08-18 ~ 2023-04-21 | Hexo + Keep                | 更换主题，写作量显著增加                                                                                         |
+| 2023-04-21 ~ 2024-11-01 | Hugo + Diary               | 从 Hexo 迁到 Hugo                                                                                                |
+| 2024-11-01 ~ 2025-05-11 | Hugo + PaperMod            | 更换为 PaperMod 主题                                                                                             |
+| 2025-05-11 ~ 2026-07-26 | Hugo + LoveIt              | 更换为 LoveIt 主题                                                                                               |
+| 2026-07-26 ~ 现在       | **自建 Astro**             | 四个旧站合并为本仓库：Writing、Categories、Tags、About/Media、人生足迹与简历                                     |
+| 2026-12-13 起           | **飞书知识库为唯一内容源** | 文章在飞书知识库 `Blog` 的「文章」下撰写，`scripts/sync-feishu.mjs` 单向镜像到本仓库，再由 Cloudflare Pages 发布 |
 
 ## Validation
 
@@ -77,6 +90,8 @@ pnpm sync:feishu
 见 `docs/feishu-sync.md`。定时任务 `.github/workflows/feishu-sync.yml` 每天
 北京时间 00:00 运行，提交后照常触发 Cloudflare Pages 部署；同步失败或仓库里的
 同步文章被手改时会报错而不是覆盖。
+
+本 README 本身也由飞书页面「Eka」同步而来：想改说明，请直接编辑这个页面；同步目标由 `scripts/feishu/config.json` 的 `pages` 配置决定。
 
 ## Terminal Easter egg
 

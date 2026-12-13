@@ -169,3 +169,26 @@ export async function materializeArticle({ article, directory, downloadMedia, do
 		hasAssets: mapping.size > 0 || existsSync(assetsDir),
 	};
 }
+
+/**
+ * Turn one wiki page into a repository document (README and friends). The page
+ * title becomes the H1, the body keeps whatever Markdown the export produced.
+ */
+export function renderDocPage({ markdown, title }) {
+	const pageTitle = String(title ?? '').trim();
+	let body = String(markdown ?? '');
+	const titleTag = body.match(/^<title>[\s\S]*?<\/title>[ \t]*\r?\n?/);
+	if (titleTag) body = body.slice(titleTag[0].length);
+	body = body.replace(/^\s+/, '');
+	const heading = body.match(/^#\s+(.+?)[ \t]*(?:\r?\n|$)/);
+	if (heading && heading[1].trim() === pageTitle) {
+		body = body.slice(heading[0].length).replace(/^\s*\n/, '');
+	}
+	body = body
+		.replace(/\\~/g, '~')
+		.split('\n')
+		.map((line) => line.replace(/[ \t]+$/, ''))
+		.join('\n')
+		.trim();
+	return body ? `# ${pageTitle}\n\n${body}\n` : `# ${pageTitle}\n`;
+}

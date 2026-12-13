@@ -197,6 +197,26 @@ that is modified in the working tree. Committed changes are treated as part of t
 repository and will be replaced by the next mirror run, so do not hand-edit a
 mirrored article and expect it to survive.
 
+## Repository pages (README and friends)
+
+Not every repository document is an article. `scripts/feishu/config.json` maps
+specific wiki pages to repository files:
+
+```json
+{
+	"pages": [{ "title": "Eka", "nodeToken": "UWj1w93WEiBxxZkUCxPcET03nPt", "target": "README.md" }]
+}
+```
+
+For each entry the sync reads the page, uses its title as the H1, strips Feishu's
+hard-wrap trailing spaces and `\~` escapes, formats the result with the
+repository's Prettier config, and writes it to `target` only when it changed. The
+page must be a docx node outside 「文章」 (the README page lives at the wiki root),
+and `target` must stay inside the repository. Nothing is deleted if a page is
+missing; the run fails instead.
+
+`README.md` is therefore edited in the wiki page 「Eka」, not in the repository.
+
 ## Automation
 
 `.github/workflows/feishu-sync.yml` runs daily and on demand. Each run does:

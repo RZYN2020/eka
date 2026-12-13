@@ -113,6 +113,15 @@ export async function createFeishuClient({ appId, appSecret }) {
 		return items;
 	}
 
+	async function getNode(nodeToken) {
+		const payload = await requestJson('/wiki/v2/spaces/get_node', {
+			query: { token: nodeToken },
+		});
+		const node = payload.data?.node;
+		if (!node) throw new FeishuError(`读取知识库节点失败：${nodeToken}`);
+		return node;
+	}
+
 	async function fetchMarkdown(documentToken) {
 		const payload = await withRetry(() =>
 			requestJson(`/docs_ai/v1/documents/${documentToken}/fetch`, {
@@ -141,5 +150,5 @@ export async function createFeishuClient({ appId, appSecret }) {
 		);
 	}
 
-	return { token, listNodes, fetchMarkdown, downloadMedia, downloadWhiteboard };
+	return { token, listNodes, getNode, fetchMarkdown, downloadMedia, downloadWhiteboard };
 }

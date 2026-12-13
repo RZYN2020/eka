@@ -18,7 +18,7 @@ import {
 	unwrapHtmlBlocks,
 	whiteboardTokens,
 } from './feishu/lib.mjs';
-import { parseArticle } from './feishu/render.mjs';
+import { parseArticle, renderDocPage } from './feishu/render.mjs';
 import { resolveSource } from './feishu/source.mjs';
 
 const root = path.resolve('.');
@@ -214,6 +214,14 @@ expect(
 	).includes('![画板](./assets/whiteboard-x.png)'),
 	'画板标签没有被改写成图片。',
 );
+
+const docPage = renderDocPage({
+	markdown: '<title>Eka</title>\n\n# Eka\n\n第一行  \n第二行\n',
+	title: 'Eka',
+});
+expect(docPage === '# Eka\n\n第一行\n第二行\n', '文档页标题/尾随空格处理错误。');
+const mismatchedTitle = renderDocPage({ markdown: '# 其他标题\n\n正文\n', title: 'Eka' });
+expect(mismatchedTitle.startsWith('# Eka\n\n# 其他标题'), '文档页标题不匹配时不应吞掉正文标题。');
 
 const rendered = matter(matter.stringify('正文。\n', article.data));
 expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter 丢失字段。');

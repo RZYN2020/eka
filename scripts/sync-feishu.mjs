@@ -5,7 +5,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { createFeishuClient } from './feishu/api.mjs';
 import { localSlug } from './feishu/lib.mjs';
-import { materializeArticle, parseArticle } from './feishu/render.mjs';
+import { materializeArticle, parseArticle, renderDocPage } from './feishu/render.mjs';
 import { loadLocalEnv, resolveSource } from './feishu/source.mjs';
 
 const CONTENT_DIR = path.resolve('src/content/writing');
@@ -311,6 +311,55 @@ function preview(items, limit = 5) {
 	return `（${shown}${items.length > limit ? `…共 ${items.length} 项` : ''}）`;
 }
 
+/**
+ * Mirror selected wiki pages into repository documents (README and friends).
+ * The page title becomes the H1; the rest is the exported Markdown, formatted
+ * with the repository's Prettier config so repeated syncs stay stable.
+ */
+async function applyDocPages({ client, syncConfig, stats, failures }) {
+	const pages = Array.isArray(syncConfig.pages) ? syncConfig.pages : [];
+	if (pages.length === 0) return;
+	const prettier = await import('prettier');
+	const repoRoot = path.resolve('.');
+
+	for (const page of pages) {
+		const target = String(page.target ?? '');
+		const label = target || String(page.title ?? page.nodeToken ?? '(未命名)');
+		if (!target.endsWith('.md')) {
+			failures.push(`文档页 ${label}：target 必须是 .md 文件`);
+			continue;
+		}
+		const absolute = path.resolve(target);
+		if (absolute !== repoRoot && !absolute.startsWith(`${repoRoot}${path.sep}`)) {
+			failures.push(`文档页 ${label}：target 必须位于仓库内`);
+			continue;
+		}
+
+		let node;
+		try {
+			if (!page.nodeToken) throw new Error('缺少 nodeToken');
+			node = await client.getNode(page.nodeToken);
+			if (node.obj_type !== 'docx') throw new Error(`节点类型不是 docx（${node.obj_type}）`);
+		} catch (error) {
+			failures.push(`文档页 ${label}：${error instanceof Error ? error.message : String(error)}`);
+			continue;
+		}
+
+		const markdown = await client.fetchMarkdown(node.obj_token);
+		const rendered = renderDocPage({ markdown, title: page.title ?? node.title });
+		const prettierConfig = (await prettier.resolveConfig(absolute)) ?? {};
+		const content = await prettier.format(rendered, { ...prettierConfig, filepath: absolute });
+		const current = existsSync(absolute) ? await fs.readFile(absolute, 'utf8') : null;
+		if (current === content) {
+			stats.pages.unchanged.push(label);
+			continue;
+		}
+		await fs.mkdir(path.dirname(absolute), { recursive: true });
+		await fs.writeFile(absolute, content, 'utf8');
+		(current === null ? stats.pages.created : stats.pages.updated).push(label);
+	}
+}
+
 function printSummary(stats) {
 	console.log('\n[feishu] 同步摘要');
 	console.log(`  模式：${MODE}`);
@@ -325,6 +374,10 @@ function printSummary(stats) {
 		);
 	}
 	console.log(`  清理图片：${stats.prunedAssets.length} 张`);
+	console.log(
+		`  文档：更新 ${stats.pages.updated.length}${preview(stats.pages.updated)}` +
+			`，未变 ${stats.pages.unchanged.length}`,
+	);
 }
 
 async function main() {
@@ -376,6 +429,7 @@ async function main() {
 		removed: [],
 		pendingRemoval: [],
 		prunedAssets: [],
+		pages: { created: [], updated: [], unchanged: [] },
 	};
 	const failures = [];
 	const remoteSlugs = new Set();
@@ -488,6 +542,7 @@ async function main() {
 	}
 
 	await removeEmptyDirectories(CONTENT_DIR);
+	await applyDocPages({ client, syncConfig, stats, failures });
 
 	if (taxonomyChanged) console.log('  分类文件：src/config/taxonomy.generated.js 已更新');
 	printSummary(stats);
