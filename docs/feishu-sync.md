@@ -97,37 +97,30 @@ draft: false
 The whole block is optional. Without it an article still publishes with a
 token-based slug and no tags.
 
-### Escape hatch for site-only content
+### HTML embeds and raw content
 
-Feishu rewrites some Markdown (footnotes, raw HTML blocks, table alignment) and
-cannot host the site's interactive embeds. Wrap anything that must reach the
-repository verbatim in an `eka-raw` code block; the sync removes the fence and
-keeps the content untouched:
+Feishu cannot render arbitrary HTML, so site-only markup lives in a code block.
+The normal way is an **`html` code block**: the sync removes the fence and keeps
+the HTML, and the site renders it.
 
 ````text
-```eka-raw
-<div class="gps-route-map" data-route-id="sep25-east" ...></div>
+```html
+<iframe src="/slides/number_intuition/index.html" width="100%" height="700px"></iframe>
 ```
 ````
 
-This is how the music player, the cycling route map and the embedded slide deck
-survive the round trip.
+`eka-raw` is the escape hatch for content Feishu would otherwise rewrite — raw
+Markdown such as footnotes, or a code sample that must stay code. It works as the
+fence language or as the first line of any code block:
 
-Two forms are accepted:
+````text
+```eka-raw
+一段飞书会改写的 Markdown，同步时原样进入仓库
+```
+````
 
-1. a code block with the language `eka-raw` (what the importer writes);
-2. **any** code block whose first line is `eka-raw` — this is the form to use in
-   the Feishu editor, because its language picker has no custom entries:
-
-   ````text
-   ```text
-   eka-raw
-   <iframe src="/slides/number_intuition/index.html" width="100%" height="700px"></iframe>
-   ```
-   ````
-
-Feishu shows these blocks as source code, never as rendered content; the site is
-what renders them after the sync.
+Because an `html` fence is always unwrapped, showing HTML _source_ in an article
+needs that sample wrapped in `eka-raw` as well.
 
 ### Images
 

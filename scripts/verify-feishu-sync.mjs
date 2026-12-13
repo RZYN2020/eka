@@ -169,6 +169,9 @@ expect(
 );
 expect(!unwrapEkaRaw(rawWrapped).includes('```eka-raw'), 'eka-raw 围栏没有被移除。');
 expect(unwrapEkaRaw('```js\nconst a = 1;\n```\n').includes('```js'), '普通代码块不应被改写。');
+const htmlFence = '```html\n<iframe src="/slides/x"></iframe>\n```\n';
+expect(unwrapEkaRaw(htmlFence).includes('<iframe src="/slides/x"></iframe>'), 'html 代码块没有被展开。');
+expect(!unwrapEkaRaw(htmlFence).includes('```html'), 'html 代码块围栏没有被移除。');
 const markerWrapped = '```text\neka-raw\n<iframe src="/slides/x"></iframe>\n```\n';
 expect(
 	unwrapEkaRaw(markerWrapped).includes('<iframe src="/slides/x"></iframe>'),

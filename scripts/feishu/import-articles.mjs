@@ -173,7 +173,7 @@ function wrapRawHtml(body) {
 	const flush = () => {
 		while (buffer.length && buffer[buffer.length - 1].trim() === '') buffer.pop();
 		if (!buffer.length) return;
-		out.push('```eka-raw', ...buffer, '```');
+		out.push('```html', ...buffer, '```');
 		buffer = [];
 	};
 	for (const line of lines) {

@@ -218,6 +218,7 @@ export function imageTokens(body) {
 
 const EKA_RAW_FENCE_PATTERN = /^```[^\n]*\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
 const EKA_RAW_MARKER = 'eka-raw';
+const RAW_FENCE_LANGUAGES = new Set(['eka-raw', 'html']);
 
 /**
  * Escape hatch for content Feishu cannot round-trip (custom HTML embeds, footnotes,
@@ -226,11 +227,11 @@ const EKA_RAW_MARKER = 'eka-raw';
  */
 export function unwrapEkaRaw(body) {
 	return String(body ?? '').replace(EKA_RAW_FENCE_PATTERN, (whole, content) => {
-		// The importer writes ```eka-raw fences; a human authoring in Feishu cannot
-		// pick a custom language, so a plain code block whose first line is
-		// `eka-raw` works the same way.
-		const info = whole.split('\n', 1)[0].replace(/^```/, '').trim();
-		if (info === EKA_RAW_MARKER) return content;
+		// An `html` code block is the normal way to add site-only HTML in Feishu.
+		// `eka-raw` (as the fence language or as the first line of any code block)
+		// is the escape hatch for raw Markdown or when HTML source must be shown.
+		const info = whole.split('\n', 1)[0].replace(/^```/, '').trim().toLowerCase();
+		if (RAW_FENCE_LANGUAGES.has(info)) return content;
 		const lines = content.split('\n');
 		if (lines[0]?.trim() === EKA_RAW_MARKER) return lines.slice(1).join('\n');
 		return whole;
