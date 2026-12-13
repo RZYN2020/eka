@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { effectNames } from '../src/config/effects-data.js';
 import { categories } from '../src/config/taxonomy-data.js';
 
 const contentRoot = path.resolve('src/content/writing');
@@ -36,8 +37,7 @@ const imageFiles = files.filter(
 const failures = [];
 const slugs = new Map();
 const sources = new Map();
-const allowedAmbientEffects = new Set(['snow']);
-const allowedBackdrops = new Set(['lushan']);
+const allowedEffects = new Set(effectNames);
 
 for (const file of markdownFiles) {
 	const raw = await fs.readFile(file, 'utf8');
@@ -62,12 +62,8 @@ for (const file of markdownFiles) {
 
 	if ('featured' in parsed.data) failures.push(`${relative}: obsolete "featured" field`);
 
-	const presentation = parsed.data.presentation ?? {};
-	if (presentation.ambient && !allowedAmbientEffects.has(presentation.ambient)) {
-		failures.push(`${relative}: unknown ambient effect "${presentation.ambient}"`);
-	}
-	if (presentation.backdrop && !allowedBackdrops.has(presentation.backdrop)) {
-		failures.push(`${relative}: unknown backdrop "${presentation.backdrop}"`);
+	for (const effect of parsed.data.effects ?? []) {
+		if (!allowedEffects.has(effect)) failures.push(`${relative}: unknown effect "${effect}"`);
 	}
 
 	const publishedAt = parsed.data.publishedAt && new Date(parsed.data.publishedAt);

@@ -127,7 +127,7 @@ function metadataFor(article, placementRequired) {
 	if (data.imageCaptions === true) metadata.imageCaptions = true;
 	if (Number.isFinite(data.order) && data.order !== 999) metadata.order = data.order;
 	if ((data.neodbIds ?? []).length) metadata.neodbIds = data.neodbIds;
-	if (data.presentation && Object.keys(data.presentation).length) metadata.presentation = data.presentation;
+	if ((data.effects ?? []).length) metadata.effects = data.effects;
 	return metadata;
 }
 

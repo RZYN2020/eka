@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { effectNames } from './config/effects';
 import { categories } from './config/taxonomy';
 
 const writing = defineCollection({
@@ -19,12 +20,7 @@ const writing = defineCollection({
 			toc: z.boolean().default(true),
 			imageCaptions: z.boolean().default(false),
 			neodbIds: z.array(z.string()).default([]),
-			presentation: z
-				.object({
-					ambient: z.enum(['snow']).optional(),
-					backdrop: z.enum(['lushan']).optional(),
-				})
-				.default({}),
+			effects: z.array(z.enum(effectNames as [string, ...string[]])).default([]),
 		})
 		.superRefine((entry, context) => {
 			const category = categories.find((candidate) => candidate.name === entry.category);

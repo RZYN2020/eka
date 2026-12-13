@@ -84,15 +84,15 @@ draft: false
 ```
 ````
 
-| Key                                                         | Meaning                                             | Default                          |
-| ----------------------------------------------------------- | --------------------------------------------------- | -------------------------------- |
-| `slug`                                                      | Article URL and directory name (`/writing/<slug>/`) | `feishu-<document token>`        |
-| `tags`                                                      | Flat tags                                           | none                             |
-| `draft`                                                     | Keep in the repo but hide from the site             | `false`                          |
-| `description`                                               | Listing summary                                     | first 160 characters of the body |
-| `category` / `subcategories`                                | Override the folder-derived category                | folder                           |
-| `publishedAt` / `updatedAt`                                 | Override document timestamps                        | document create/edit time        |
-| `order`, `neodbIds`, `imageCaptions`, `toc`, `presentation` | Same meaning as in `docs/content-model.md`          | site defaults                    |
+| Key                                                    | Meaning                                             | Default                          |
+| ------------------------------------------------------ | --------------------------------------------------- | -------------------------------- |
+| `slug`                                                 | Article URL and directory name (`/writing/<slug>/`) | `feishu-<document token>`        |
+| `tags`                                                 | Flat tags                                           | none                             |
+| `draft`                                                | Keep in the repo but hide from the site             | `false`                          |
+| `description`                                          | Listing summary                                     | first 160 characters of the body |
+| `category` / `subcategories`                           | Override the folder-derived category                | folder                           |
+| `publishedAt` / `updatedAt`                            | Override document timestamps                        | document create/edit time        |
+| `order`, `neodbIds`, `imageCaptions`, `toc`, `effects` | Same meaning as in `docs/content-model.md`          | site defaults                    |
 
 The whole block is optional. Without it an article still publishes with a
 token-based slug and no tags.

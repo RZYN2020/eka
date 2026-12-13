@@ -47,9 +47,7 @@ draft: false
 toc: true
 imageCaptions: false
 neodbIds: []
-presentation:
-  ambient: snow
-  backdrop: lushan
+effects: []
 ```
 
 Only `title` and `category` are required. Dates are optional so continuously maintained and imported algorithm articles use the same model.
@@ -57,4 +55,7 @@ The table of contents appears automatically when an article has at least three l
 
 Set `imageCaptions: true` to show concise captions derived from an article's image alt text. Leave it disabled when the alt text is only decorative or is not suitable as a visible caption.
 
-`presentation` is optional and accepts only schema-registered decorative effects. Most articles should omit it. See `docs/visual-effects.md` before adding a new value.
+`effects` is optional and accepts only registered decorative effects (`snow`,
+`lushan`). Each effect declares the layer it renders in (`ambient` or
+`backdrop`); most articles should omit it. See `docs/visual-effects.md` before
+adding a new value.

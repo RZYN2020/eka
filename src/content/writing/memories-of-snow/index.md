@@ -2,6 +2,7 @@
 title: 关于雪的回忆……
 description: ''
 publishedAt: '2026-08-22T00:00:00.000Z'
+updatedAt: '2026-12-13T13:35:36+08:00'
 category: Life
 subcategories:
   - Journal
@@ -12,8 +13,8 @@ toc: true
 imageCaptions: false
 order: 999
 neodbIds: []
-presentation:
-  ambient: snow
+effects:
+  - snow
 ---
 昨天刷到有人怀念南京 23 年的雪。但我一时竟想不起来，那一年的雪是什么样子。
 

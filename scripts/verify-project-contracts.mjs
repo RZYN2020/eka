@@ -121,8 +121,8 @@ requireContract(
 );
 requireContract(packageJson.scripts?.['format:check'], 'The repository does not expose the formatting gate.');
 requireContract(
-	/presentation:\s*z\s*\.object/.test(contentConfig),
-	'Article presentation is not part of the typed content model.',
+	/effects:\s*z\s*\.array/.test(contentConfig),
+	'Article effects are not part of the typed content model.',
 );
 requireContract(
 	!articleLayout.includes('memories-of-snow') && !articleLayout.includes("=== 'lushan'"),

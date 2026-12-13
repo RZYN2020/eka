@@ -12,7 +12,7 @@ Visual effects are decorative: they must never make content harder to read or be
 
 ## Snowfall
 
-- Enabled only through `presentation.ambient: snow`.
+- Enabled only through `effects: [snow]` (ambient layer).
 - Uses a deterministic particle generator so builds and screenshots remain reproducible.
 - Masks out the complete reading column plus breathing room.
 - Is disabled at 720px and below and when reduced motion is requested.
@@ -20,15 +20,15 @@ Visual effects are decorative: they must never make content harder to read or be
 
 ## Lushan backdrop
 
-- Enabled only through `presentation.backdrop: lushan`.
+- Enabled only through `effects: [lushan]` (backdrop layer).
 - Lives inside `.article-visual-boundary`, which stops before article navigation.
 - Keeps the reading column transparent and is hidden below the desktop breakpoint.
 - Uses the optimized transparent WebP in `public/images/`.
 
 ## Adding an effect
 
-1. Add the constrained value to `src/content.config.ts`.
-2. Register it in `ArticleEffects.astro`.
+1. Add `{ name, layer }` to `src/config/effects.ts` (the schema and renderer read it).
+2. Register the component in `components/effects/registry.ts`.
 3. Implement a pointer-inert, `aria-hidden` component under `components/effects/`.
 4. Define mobile, dark-theme, and reduced-motion behavior.
 5. Add runtime assertions to `scripts/verify-visual-effects.mjs`.

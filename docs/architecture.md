@@ -21,15 +21,19 @@ Eka is a static Astro publication. The repository has one content source and kee
 
 ## Article presentation
 
-Article-specific decoration is declared in frontmatter and validated by the content schema:
+Article decoration is declared in frontmatter as a list of effect names and
+validated by the content schema:
 
 ```yaml
-presentation:
-  ambient: snow
-  backdrop: lushan
+effects: [snow, lushan]
 ```
 
-`ArticleEffects.astro` is the only registry that maps these values to components. A new effect requires a schema value, a component, documentation, and a runtime assertion.
+`src/config/effects.ts` is the single table (name → layer) that the schema and the
+renderer read, and `components/effects/registry.ts` maps names to components. The
+two layers are `ambient` (page-level atmosphere, rendered before `<article>`) and
+`backdrop` (inside the article visual boundary, behind the text). A new effect
+means a row in the table, a component in the registry, documentation, and a
+runtime assertion in `scripts/verify-visual-effects.mjs`.
 
 ## Travel map
 

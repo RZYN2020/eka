@@ -73,9 +73,7 @@ export function parseArticle({ markdown, node, ancestors, syncConfig = {} }) {
 		imageCaptions: toBoolean(metadata.imageCaptions, false),
 		order: toNumber(metadata.order, 999),
 		neodbIds: asArray(metadata.neodbIds),
-		...(metadata.presentation && typeof metadata.presentation === 'object'
-			? { presentation: metadata.presentation }
-			: {}),
+		...(asArray(metadata.effects).length ? { effects: asArray(metadata.effects) } : {}),
 	};
 
 	return { skip: false, slug, title, data, body };

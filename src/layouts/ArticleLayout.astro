@@ -7,6 +7,7 @@ import ArticleImages from '../components/ArticleImages.astro';
 import Comments from '../components/Comments.astro';
 import ArticleNavigation from '../components/ArticleNavigation.astro';
 import ArticleEffects from '../components/effects/ArticleEffects.astro';
+import { effectLayer } from '../config/effects';
 import { formatDate, writingDescription } from '../lib/content';
 import type { CollectionEntry } from 'astro:content';
 import 'katex/dist/katex.min.css';
@@ -20,12 +21,12 @@ interface Props {
 
 const { entry, headings, newer, older } = Astro.props;
 const description = writingDescription(entry);
-const { presentation } = entry.data;
-const hasBackdrop = Boolean(presentation.backdrop);
+const effects = entry.data.effects;
+const hasBackdrop = effects.some((name) => effectLayer(name) === 'backdrop');
 ---
 
 <BaseLayout title={entry.data.title} description={description} article>
-	<ArticleEffects presentation={presentation} region="ambient" />
+	<ArticleEffects effects={effects} layer="ambient" />
 	<article>
 		<header class="article-header">
 			<div class="article-kicker">
@@ -53,7 +54,7 @@ const hasBackdrop = Boolean(presentation.backdrop);
 			<TagList tags={entry.data.tags} />
 		</header>
 		<div class:list={['article-visual-boundary', { 'article-visual-boundary--backdrop': hasBackdrop }]}>
-			<ArticleEffects presentation={presentation} region="backdrop" />
+			<ArticleEffects effects={effects} layer="backdrop" />
 			<div class="article-shell">
 				{entry.data.toc && <TableOfContents headings={headings} />}
 				<div class:list={['prose prose-eka', { 'prose-eka--image-captions': entry.data.imageCaptions }]}>

@@ -1,17 +1,19 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import LushanBackdrop from './LushanBackdrop.astro';
-import Snowfall from './Snowfall.astro';
-
-type Presentation = CollectionEntry<'writing'>['data']['presentation'];
+import { isEffectLayerEnabled, type EffectLayer } from '../../config/effects';
+import { effectComponents } from './registry';
 
 interface Props {
-	presentation: Presentation;
-	region: 'ambient' | 'backdrop';
+	effects: string[];
+	layer: EffectLayer;
 }
 
-const { presentation, region } = Astro.props;
+const { effects, layer } = Astro.props;
+const active = effects.filter((name) => isEffectLayerEnabled(name, layer));
 ---
 
-{region === 'ambient' && presentation.ambient === 'snow' && <Snowfall />}
-{region === 'backdrop' && presentation.backdrop === 'lushan' && <LushanBackdrop />}
+{
+	active.map((name) => {
+		const Effect = effectComponents[name as keyof typeof effectComponents];
+		return Effect ? <Effect /> : null;
+	})
+}
