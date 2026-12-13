@@ -10,8 +10,6 @@ draft: true
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/where-are-we-going/
 neodbIds: []
 ---
 > 1968年1月12日

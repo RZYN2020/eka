@@ -13,8 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/bittorrent-protocol/
 neodbIds: []
 ---
 “I call architecture frozen music...” - Goethe

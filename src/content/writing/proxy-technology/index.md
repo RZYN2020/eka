@@ -14,8 +14,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/proxy-technology/
 neodbIds: []
 ---
 查看本文配套的 slide 点这里

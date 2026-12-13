@@ -13,9 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/compiler-structure/
-  - /notes/knowledge/compiler-structure/
 neodbIds: []
 ---
 > Surely all this is not without meaning.

@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /journal/posts/庐山游记/
-  - /journal/posts/lushan/
 neodbIds: []
 presentation:
   backdrop: lushan

@@ -11,11 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 11
-legacyUrls:
-  - /algorithm/leetcode-zunxiang-19/
-  - /notes/algorithm/leetcode-zunxiang-19/
-  - /algorithm/leetcode-zunxiang-36/
-  - /notes/algorithm/leetcode-zunxiang-36/
 neodbIds: []
 ---
 ## 数组/字符串

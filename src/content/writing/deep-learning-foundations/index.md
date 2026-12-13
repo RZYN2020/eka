@@ -13,9 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/deep-learning-foundations/
-  - /notes/knowledge/deep-learning-foundations/
 neodbIds: []
 ---
 - [cheat sheet](https://stanford.edu/~shervine/teaching/)

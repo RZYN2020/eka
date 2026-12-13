@@ -14,9 +14,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/java-8-streams/
-  - /notes/knowledge/java-8-streams/
 neodbIds: []
 ---
 > 万物皆流，无物常驻

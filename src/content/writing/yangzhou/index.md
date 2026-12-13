@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /journal/posts/扬州游记/
-  - /journal/posts/yangzhou/
 neodbIds: []
 ---
 清代大运河衰落前，扬州因运河之利而繁华富庶。"腰缠十万贯，骑鹤下扬州"诉说着当时的繁华盛景，"春风十里扬州路"中的"扬州瘦马"更是声名远播。然而到了清末，扬州日渐衰落，虽然狎妓之风逐渐消散，但浮夸享乐的风气依然存在，以致有"扬虚子"之称。衰落的扬州，恰似当时的清帝国。

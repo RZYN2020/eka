@@ -12,9 +12,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/multiplication/
-  - /notes/knowledge/multiplication/
 neodbIds: []
 ---
 > 凡治众如治寡，分数是也；斗众如斗寡，形名是也。

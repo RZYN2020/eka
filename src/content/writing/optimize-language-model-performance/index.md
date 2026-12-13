@@ -14,8 +14,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/optimize-language-model-performance/
 neodbIds: []
 ---
 > Time is money.

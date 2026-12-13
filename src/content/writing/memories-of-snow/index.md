@@ -12,7 +12,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls: []
 neodbIds: []
 presentation:
   ambient: snow

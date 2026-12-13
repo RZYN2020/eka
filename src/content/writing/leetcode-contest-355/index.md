@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 0
-legacyUrls:
-  - /algorithm/leetcode-contest-355/
-  - /notes/algorithm/leetcode-contest-355/
 neodbIds: []
 ---
 2023.8.23

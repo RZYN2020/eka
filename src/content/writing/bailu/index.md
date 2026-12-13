@@ -2,7 +2,7 @@
 title: 白露
 description: ''
 publishedAt: '2026-09-06T00:00:00.000Z'
-updatedAt: '2026-12-13T12:05:58+08:00'
+updatedAt: '2026-12-13T12:53:14+08:00'
 category: Life
 subcategories:
   - Journal
@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /journal/posts/白露/
-  - /journal/posts/bailu/
 neodbIds: []
 ---
 明天又是白露，难怪天气一下子凉快了起来。

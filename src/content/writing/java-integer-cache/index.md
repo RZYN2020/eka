@@ -14,9 +14,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/java-integer-cache/
-  - /notes/knowledge/java-integer-cache/
 neodbIds: []
 ---
 > When you are on the dancefloor, there is nothing to do but dance.

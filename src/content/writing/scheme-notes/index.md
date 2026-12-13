@@ -14,9 +14,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/scheme-notes/
-  - /notes/knowledge/scheme-notes/
 neodbIds: []
 ---
 > Programming languages should be designed not by piling feature on top of feature, but by removing the weaknesses and restrictions that make additional features appear necessary

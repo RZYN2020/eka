@@ -11,8 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /journal/posts/caesar-refuses-bullshit-work/
 neodbIds: []
 ---
 这个世界上的工作，很多都是狗屁工作。

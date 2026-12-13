@@ -13,8 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/building-a-transformer-lm/
 neodbIds: []
 ---
 > Once upon a time, there was a mountain.

@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 3
-legacyUrls:
-  - /algorithm/leetcode-hot100-12/
-  - /notes/algorithm/leetcode-hot100-12/
 neodbIds: []
 ---
 > 2024.11.22

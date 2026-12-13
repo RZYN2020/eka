@@ -13,9 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/jmp-buf/
-  - /notes/knowledge/jmp-buf/
 neodbIds: []
 ---
 `int setjmp(jmp_buf env)`

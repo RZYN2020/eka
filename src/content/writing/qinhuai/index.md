@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /journal/posts/秦淮/
-  - /journal/posts/qinhuai/
 neodbIds: []
 ---
 ![19a5056c351d09885ef1e99209c26c53](./assets/TPMmbNeyKoO3mBxsXAFcBcamnKO.jpg)

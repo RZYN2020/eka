@@ -12,9 +12,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/iterative-tree-traversal/
-  - /notes/knowledge/iterative-tree-traversal/
 neodbIds: []
 ---
 由于树本身定义的递归性，置于树上的操作往往也是递归性的的。

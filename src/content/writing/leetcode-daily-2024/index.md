@@ -11,11 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 2
-legacyUrls:
-  - /algorithm/leetcode-2024-jan/
-  - /notes/algorithm/leetcode-2024-jan/
-  - /algorithm/leetcode-2024-feb/
-  - /notes/algorithm/leetcode-2024-feb/
 neodbIds: []
 ---
 ## 1.14 [822. 翻转卡片游戏](https://leetcode.cn/problems/card-flipping-game/)

@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 9
-legacyUrls:
-  - /algorithm/leetcode-tencent/
-  - /notes/algorithm/leetcode-tencent/
 neodbIds: []
 ---
 ## [546. 移除盒子](https://leetcode.cn/problems/remove-boxes/)

@@ -12,8 +12,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/brainwaves-and-signal-processing/
 neodbIds: []
 ---
 > Der Verstand schöpft seine Gesetze nicht aus der Natur, sondern schreibt sie dieser vor.

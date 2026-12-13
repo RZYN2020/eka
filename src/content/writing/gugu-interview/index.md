@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 10
-legacyUrls:
-  - /algorithm/gugu-interview/
-  - /notes/algorithm/gugu-interview/
 neodbIds: []
 ---
 > 2025.7.1

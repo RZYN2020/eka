@@ -11,8 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /journal/posts/phantom-light/
 neodbIds: []
 ---
 昨天晚上和孙宇喝了点酒。喝到有些发晕时，我忽然想起 18 岁那年，和他一起去网吧通宵的那个晚上。算起来，已经过去六年了。

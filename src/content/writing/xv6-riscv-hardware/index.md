@@ -14,9 +14,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 500
-legacyUrls:
-  - /posts/xv6-riscv-hardware/
-  - /notes/knowledge/xv6-riscv-hardware/
 neodbIds: []
 ---
 > ```

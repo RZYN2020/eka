@@ -13,8 +13,6 @@ draft: true
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/agent-social-simulation/
 neodbIds: []
 ---
 [https://joonspk-research.github.io/cs222-fall24/](https://joonspk-research.github.io/cs222-fall24/)

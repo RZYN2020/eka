@@ -13,8 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/compiler-reflections/
 neodbIds: []
 ---
 > 纵横计不就，慷慨志犹存

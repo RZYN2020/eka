@@ -13,7 +13,6 @@ draft: false
 toc: true
 imageCaptions: true
 order: 999
-legacyUrls: []
 neodbIds: []
 ---
 ## 缘起

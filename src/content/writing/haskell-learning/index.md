@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 1
-legacyUrls:
-  - /algorithm/haskell-learning/
-  - /notes/algorithm/haskell-learning/
 neodbIds: []
 ---
 2023.10.5

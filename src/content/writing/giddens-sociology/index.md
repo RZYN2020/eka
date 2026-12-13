@@ -12,8 +12,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/giddens-sociology/
 neodbIds:
   - 0aRMIDLyWn2RbDgk6IXTyu
 ---

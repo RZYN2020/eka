@@ -12,8 +12,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/digital-intuition/
 neodbIds: []
 ---
 > 本文由 Gemini 辅助生成

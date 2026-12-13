@@ -13,8 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/adaptation-in-action/
 neodbIds: []
 ---
 > Gott ist tot... Wir müssen selbst zu Göttern werden.

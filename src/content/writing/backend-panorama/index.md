@@ -13,8 +13,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 999
-legacyUrls:
-  - /posts/backend-panorama/
 neodbIds: []
 ---
 > Ein Schritt wirklicher Bewegung ist wichtiger als ein Dutzend Programme.  

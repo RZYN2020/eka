@@ -11,9 +11,6 @@ draft: false
 toc: true
 imageCaptions: false
 order: 5
-legacyUrls:
-  - /algorithm/leetcode-bytedance-2023/
-  - /notes/algorithm/leetcode-bytedance-2023/
 neodbIds: []
 ---
 ## 2023 7月
