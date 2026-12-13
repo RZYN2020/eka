@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T10:33:14.581Z",
+  "syncedAt": "2026-12-13T08:36:45.154Z",
   "source": "https://neodb.social",
   "shelves": {
     "progress": [
@@ -41,6 +41,18 @@
       }
     ],
     "complete": [
+      {
+        "createdTime": "2026-12-12T15:22:27.792Z",
+        "comment": "",
+        "ratingGrade": 8,
+        "item": {
+          "uuid": "2U8yMOgmiYTtZdxyvrCmBU",
+          "url": "https://neodb.social/movie/2U8yMOgmiYTtZdxyvrCmBU",
+          "category": "movie",
+          "title": "Look Back",
+          "cover": "https://neodb.social/m/item/doubanmovie/2024/08/06/71c12e16-49c9-4ea8-bc7c-13626acc4ce2.jpg"
+        }
+      },
       {
         "createdTime": "2026-12-09T14:00:00Z",
         "comment": "",
