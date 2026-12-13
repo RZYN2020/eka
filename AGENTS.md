@@ -27,16 +27,17 @@ the repository is an artifact for them. Everything else is normal code.
 
 ### Ownership
 
-| Surface                                                                                                                           | Owned by           | Where                                                                             |
-| --------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------- |
-| Article body, title, images, whiteboards, per-article metadata (`slug`, `tags`, `order`, `draft`, `effects`, `neodbIds`, dates …) | Feishu             | wiki `Blog` → 「文章」 subtree                                                    |
-| Categories / subcategories                                                                                                        | Feishu (page tree) | 「文章」 first-level pages, generated into `src/generated/taxonomy.js`            |
-| `README.md`                                                                                                                       | Feishu             | wiki page 「Eka」, mapped by `scripts/feishu/config.json` → `pages`               |
-| Site `title` / `fullTitle` / description (the poem)                                                                               | Feishu             | wiki page 「站点信息」 → `src/generated/site.js` (`site` in config.json)          |
-| About prose                                                                                                                       | Feishu             | wiki page 「About（关于）」 → `src/content/pages/about.md`; the layout stays code |
-| Layout, components, effects, styles, nav, site URL, home category                                                                 | Code               | `src/layouts`, `src/components`, `src/config/site.ts` …                           |
-| Media shelf                                                                                                                       | NeoDB              | `src/data/neodb/shelf.json` (daily sync)                                          |
-| Map, resume, slides, shared assets                                                                                                | Code / build       | `src/data/travel.js`, `public/`, `resume/`                                        |
+| Surface                                                                                                                           | Owned by             | Where                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------- |
+| Article body, title, images, whiteboards, per-article metadata (`slug`, `tags`, `order`, `draft`, `effects`, `neodbIds`, dates …) | Feishu               | wiki `Blog` → 「文章」 subtree                                                    |
+| Categories / subcategories                                                                                                        | Feishu (page tree)   | 「文章」 first-level pages, generated into `src/generated/taxonomy.js`            |
+| `README.md`                                                                                                                       | Feishu               | wiki page 「Eka」, mapped by `scripts/feishu/config.json` → `pages`               |
+| Site `title` / `fullTitle` / description (the poem)                                                                               | Feishu               | wiki page 「站点信息」 → `src/generated/site.js` (`site` in config.json)          |
+| About prose                                                                                                                       | Feishu               | wiki page 「About（关于）」 → `src/content/pages/about.md`; the layout stays code |
+| Layout, components, effects, styles, nav, site URL, home category                                                                 | Code                 | `src/layouts`, `src/components`, `src/config/site.ts` …                           |
+| Media shelf                                                                                                                       | NeoDB                | `src/data/neodb/shelf.json` (daily sync)                                          |
+| Map, resume, slides, shared assets                                                                                                | Code / build         | `src/data/travel.js`, `public/`, `resume/`                                        |
+| Templates, architecture notes, drafts                                                                                             | Feishu, never synced | wiki 「参考文档」 and 「草稿箱」                                                  |
 
 Do **not** hand-edit `src/content/writing/`, `README.md` or
 `src/generated/taxonomy.js`; the next sync overwrites them (or aborts when

@@ -9,21 +9,29 @@ directory keeps working as an ordinary hand-maintained Astro blog.
 
 ```text
 Blog (wiki space)
-├── 首页                    space home, not synced
-├── 文章/                    every published article; the only synced subtree
-├── 站点管理/                site pages, not published
+├── 首页                    space home
+├── 文章/                    every published article (sync zone)
+├── 站点管理/                site pages, all synced (sync zone)
 │   ├── 站点信息             title / fullTitle / description → src/generated/site.js
 │   ├── About（关于）         About prose + meta description → src/content/pages/about.md
-│   ├── Eka                  README → README.md
+│   └── Eka                  README → README.md
+├── 参考文档/                never synced (reference zone)
 │   ├── 文章模板（写作示例）   copy-paste metadata template
 │   └── 博客系统架构           this document's long form
-└── 草稿箱/                  personal drafts, never synced
+└── 草稿箱/                  never synced (draft zone)
 ```
 
-Only 「文章」 is traversed as articles. The pages under 「站点管理」 are mapped
-explicitly by `scripts/feishu/config.json`; everything else in the space is
-ignored. Keep new system pages under 「站点管理」 and unfinished drafts under
-「草稿箱」 so the space stays meaningful.
+The space is split by sync behaviour:
+
+- **sync zone**: 「文章」 is traversed as articles; the pages under 「站点管理」 are
+  mapped by `scripts/feishu/config.json`. Everything here must be either an
+  article or an explicitly mapped page.
+- **reference zone**: 「参考文档」 and 「草稿箱」 are ignored by the sync. Keep
+  templates, architecture notes and unfinished drafts there, so 「站点管理」 can
+  stay "everything here is mirrored".
+
+`draft: true` inside an article is a temporary "publish nothing" switch, not a
+place for unfinished work — those belong in 「草稿箱」.
 
 ## Model
 
