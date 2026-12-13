@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { assertTravelTree, sortByTravelDate } from '../src/lib/travel-time.js';
+import { assertTravelTree, sortByTravelDate } from '../../src/lib/travel-time.js';
 
 const validTree = [
 	{

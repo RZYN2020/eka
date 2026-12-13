@@ -2,22 +2,22 @@ import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 
 const checks = [
-	['NeoDB 数据', 'scripts/verify-neodb.mjs', 'fast'],
-	['NeoDB 同步逻辑', 'scripts/verify-neodb-sync.mjs', 'fast'],
-	['内容模型', 'scripts/verify-content-model.mjs', 'fast'],
-	['飞书同步', 'scripts/verify-feishu-sync.mjs', 'fast'],
-	['Markdown 富文本块', 'scripts/verify-markdown.mjs', 'fast'],
-	['项目契约', 'scripts/verify-project-contracts.mjs', 'fast'],
-	['仓库健康度', 'scripts/verify-repo-health.mjs', 'fast'],
-	['地图存储', 'scripts/verify-map-storage.mjs', 'fast'],
-	['旅行时间', 'scripts/verify-travel-time.mjs', 'fast'],
-	['人生轨迹', 'scripts/verify-travel-journey.mjs', 'fast'],
-	['内容样式', 'scripts/verify-content-styles.mjs', 'fast'],
-	['构建产物', 'scripts/verify-build.mjs', 'runtime'],
-	['Terminal', 'scripts/verify-terminal.mjs', 'runtime'],
-	['站点运行时', 'scripts/verify-site-runtime.mjs', 'runtime'],
-	['视觉效果', 'scripts/verify-visual-effects.mjs', 'runtime'],
-	['地图运行时', 'scripts/verify-map-runtime.mjs', 'runtime'],
+	['NeoDB 数据', 'scripts/verify/verify-neodb.mjs', 'fast'],
+	['NeoDB 同步逻辑', 'scripts/verify/verify-neodb-sync.mjs', 'fast'],
+	['内容模型', 'scripts/verify/verify-content-model.mjs', 'fast'],
+	['飞书同步', 'scripts/verify/verify-feishu-sync.mjs', 'fast'],
+	['Markdown 富文本块', 'scripts/verify/verify-markdown.mjs', 'fast'],
+	['项目契约', 'scripts/verify/verify-project-contracts.mjs', 'fast'],
+	['仓库健康度', 'scripts/verify/verify-repo-health.mjs', 'fast'],
+	['地图存储', 'scripts/verify/verify-map-storage.mjs', 'fast'],
+	['旅行时间', 'scripts/verify/verify-travel-time.mjs', 'fast'],
+	['人生轨迹', 'scripts/verify/verify-travel-journey.mjs', 'fast'],
+	['内容样式', 'scripts/verify/verify-content-styles.mjs', 'fast'],
+	['构建产物', 'scripts/verify/verify-build.mjs', 'runtime'],
+	['Terminal', 'scripts/verify/verify-terminal.mjs', 'runtime'],
+	['站点运行时', 'scripts/verify/verify-site-runtime.mjs', 'runtime'],
+	['视觉效果', 'scripts/verify/verify-visual-effects.mjs', 'runtime'],
+	['地图运行时', 'scripts/verify/verify-map-runtime.mjs', 'runtime'],
 ];
 
 const requestedMode = process.argv.includes('--fast')

@@ -15,6 +15,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Read `docs/testing.md` to select the required verification scope.
 - Article-specific visuals are content metadata; do not add slug checks to layouts.
 - `src/scripts/travel-map.ts` is a composition root. Put map behavior in `src/features/travel-map/`.
+- Synced content lives in `src/content/writing/`, `src/content/pages/` and `src/generated/`; everything else under `src/` is code. Verifiers live in `scripts/verify/` and are registered in `scripts/verify.mjs`.
 - Preserve reduced-motion, mobile visibility, reading-column clearance, and article-boundary contracts.
 
 Run `pnpm format`, `pnpm lint`, and `pnpm check` before the runtime verification required by the change.

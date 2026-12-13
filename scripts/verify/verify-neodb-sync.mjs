@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createSyncPayload, fetchJsonWithRetry, isSameSyncData } from './lib/neodb-sync.mjs';
+import { createSyncPayload, fetchJsonWithRetry, isSameSyncData } from '../lib/neodb-sync.mjs';
 
 const existing = {
 	syncedAt: '2026-01-01T00:00:00.000Z',

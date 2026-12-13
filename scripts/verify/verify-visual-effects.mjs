@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { launchBrowser } from './lib/browser.mjs';
-import { startStaticServer } from './lib/static-server.mjs';
+import { launchBrowser } from '../lib/browser.mjs';
+import { startStaticServer } from '../lib/static-server.mjs';
 
 const server = await startStaticServer(join(process.cwd(), 'dist'));
 let browser;

@@ -17,9 +17,9 @@ import {
 	takeMetadataBlock,
 	unwrapHtmlBlocks,
 	whiteboardTokens,
-} from './feishu/lib.mjs';
-import { parseArticle, renderDocPage, renderSiteConfig } from './feishu/render.mjs';
-import { resolveSource } from './feishu/source.mjs';
+} from '../feishu/lib.mjs';
+import { parseArticle, renderDocPage, renderSiteConfig } from '../feishu/render.mjs';
+import { resolveSource } from '../feishu/source.mjs';
 
 const root = path.resolve('.');
 const failures = [];
@@ -32,7 +32,7 @@ const syncConfig = JSON.parse(await fs.readFile(path.resolve('scripts/feishu/con
 expect(Array.isArray(syncConfig.ignoreTitles), 'scripts/feishu/config.json 缺少 ignoreTitles 数组。');
 
 // --- taxonomy is generated from the wiki tree --------------------------------
-const { categories: generatedCategories } = await import('../src/generated/taxonomy.js');
+const { categories: generatedCategories } = await import('../../src/generated/taxonomy.js');
 expect(
 	Array.isArray(generatedCategories) && generatedCategories.length > 0,
 	'src/generated/taxonomy.js 没有分类。',

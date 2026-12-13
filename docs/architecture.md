@@ -12,12 +12,15 @@ Eka is a static Astro publication. The repository has one content source and kee
   the layouts around it stay code.
 - `src/generated/`: every artifact the sync produces (`taxonomy.js`, `site.js`).
   Nothing here is hand-edited; `src/config/` contains only hand-written config.
+- `scripts/`: sync entry points (`sync-feishu.mjs`, `sync-neodb.mjs`), the Feishu
+  client under `scripts/feishu/`, verifiers under `scripts/verify/`, archived
+  one-offs under `scripts/archive/`, and shared test helpers under `scripts/lib/`.
 - `src/content.config.ts`: the authoritative writing schema.
 - `src/layouts/`: page composition; layouts must not contain article-slug special cases.
 - `src/components/`: reusable Astro UI. Article decorations live under `components/effects/`.
 - `src/features/travel-map/`: map domain, rendering controllers, and motion policy.
 - `src/scripts/`: browser composition roots. They assemble feature modules but do not own domain logic.
-- `scripts/verify*.mjs`: executable repository, content, and runtime contracts.
+- `scripts/verify/`: executable repository, content, and runtime contracts, registered in `scripts/verify.mjs`.
 
 ## Homepage
 
@@ -37,7 +40,7 @@ renderer read, and `components/effects/registry.ts` maps names to components. Th
 two layers are `ambient` (page-level atmosphere, rendered before `<article>`) and
 `backdrop` (inside the article visual boundary, behind the text). A new effect
 means a row in the table, a component in the registry, documentation, and a
-runtime assertion in `scripts/verify-visual-effects.mjs`.
+runtime assertion in `scripts/verify/verify-visual-effects.mjs`.
 
 ## Travel map
 

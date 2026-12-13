@@ -29,7 +29,7 @@ const [
 	read('src/pages/map/index.astro'),
 	read('src/pages/search.astro'),
 	read('src/components/ArticleImages.astro'),
-	read('scripts/verify-content-model.mjs'),
+	read('scripts/verify/verify-content-model.mjs'),
 	read('src/content.config.ts'),
 	read('src/layouts/ArticleLayout.astro'),
 	read('scripts/verify.mjs'),

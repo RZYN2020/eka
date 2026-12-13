@@ -35,6 +35,22 @@ Use `pnpm exec astro dev status`, `pnpm exec astro dev logs`, and `pnpm exec ast
 | 2026-07-26 ~ 现在       | **自建 Astro**             | 四个旧站合并为本仓库：Writing、Categories、Tags、About/Media、人生足迹与简历                                     |
 | 2026-12-13 起           | **飞书知识库为唯一内容源** | 文章在飞书知识库 `Blog` 的「文章」下撰写，`scripts/sync-feishu.mjs` 单向镜像到本仓库，再由 Cloudflare Pages 发布 |
 
+## 目录结构
+
+飞书知识库（Blog 空间）：
+
+- `文章/`：所有发布文章（唯一会同步的子树）
+- `站点管理/`：站点信息、About、README、文章模板、架构说明（不同步发布，按需映射到仓库）
+- `草稿箱/`：未完成文档（不同步）
+
+仓库：
+
+- `src/content/writing/`：文章正文与图片（同步产物）
+- `src/content/pages/`：页面正文，如 About（同步产物）
+- `src/generated/`：`taxonomy.js`、`site.js`（同步产物，勿手改）
+- `src/config/`：手写配置（站点结构、特效、重定向）
+- `scripts/verify/`：内容、构建与浏览器校验脚本
+
 ## Validation
 
 ```sh

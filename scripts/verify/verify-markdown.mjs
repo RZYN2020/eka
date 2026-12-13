@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { transformFeishuBlocks } from '../src/lib/feishu-blocks.js';
+import { transformFeishuBlocks } from '../../src/lib/feishu-blocks.js';
 
 const element = (tagName, properties = {}, children = []) => ({
 	type: 'element',

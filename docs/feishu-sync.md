@@ -5,6 +5,26 @@ Articles are written in the Feishu knowledge base **Blog** and mirrored into
 no state files, no Feishu-specific front matter. If the sync is switched off, the
 directory keeps working as an ordinary hand-maintained Astro blog.
 
+## Wiki layout
+
+```text
+Blog (wiki space)
+├── 首页                    space home, not synced
+├── 文章/                    every published article; the only synced subtree
+├── 站点管理/                site pages, not published
+│   ├── 站点信息             title / fullTitle / description → src/generated/site.js
+│   ├── About（关于）         About prose + meta description → src/content/pages/about.md
+│   ├── Eka                  README → README.md
+│   ├── 文章模板（写作示例）   copy-paste metadata template
+│   └── 博客系统架构           this document's long form
+└── 草稿箱/                  personal drafts, never synced
+```
+
+Only 「文章」 is traversed as articles. The pages under 「站点管理」 are mapped
+explicitly by `scripts/feishu/config.json`; everything else in the space is
+ignored. Keep new system pages under 「站点管理」 and unfinished drafts under
+「草稿箱」 so the space stays meaningful.
+
 ## Model
 
 `src/content/writing/**` is treated as a mirror of the wiki. One pass of

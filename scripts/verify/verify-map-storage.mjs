@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readMapView, writeMapView } from '../src/lib/map-storage.js';
+import { readMapView, writeMapView } from '../../src/lib/map-storage.js';
 
 function memoryStorage(initialValue = null) {
 	let value = initialValue;

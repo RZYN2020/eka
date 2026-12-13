@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { isTerminalRequest, onRequest } from '../functions/_middleware.js';
+import { isTerminalRequest, onRequest } from '../../functions/_middleware.js';
 
 const request = (path = '/', userAgent = '') =>
 	new Request(`https://yongzhen.space${path}`, {

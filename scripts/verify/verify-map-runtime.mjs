@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { bases } from '../src/data/travel.js';
-import { buildJourneyStops } from '../src/lib/travel-journey.js';
-import { launchBrowser } from './lib/browser.mjs';
-import { startStaticServer } from './lib/static-server.mjs';
+import { bases } from '../../src/data/travel.js';
+import { buildJourneyStops } from '../../src/lib/travel-journey.js';
+import { launchBrowser } from '../lib/browser.mjs';
+import { startStaticServer } from '../lib/static-server.mjs';
 
 const DIST_DIR = join(process.cwd(), 'dist');
 const places = [];

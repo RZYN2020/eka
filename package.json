@@ -20,11 +20,11 @@
 		"format": "node scripts/format.mjs --write",
 		"format:check": "node scripts/format.mjs --check",
 		"lint": "eslint .",
-		"check:map": "node scripts/verify-map-runtime.mjs",
+		"check:map": "node scripts/verify/verify-map-runtime.mjs",
 		"verify": "node scripts/verify.mjs",
 		"verify:fast": "node scripts/verify.mjs --fast",
 		"verify:runtime": "node scripts/verify.mjs --runtime",
-		"verify:terminal": "node scripts/verify-terminal.mjs"
+		"verify:terminal": "node scripts/verify/verify-terminal.mjs"
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "^7.2.1",

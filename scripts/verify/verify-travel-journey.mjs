@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { bases as actualBases } from '../src/data/travel.js';
-import { buildJourneyStops } from '../src/lib/travel-journey.js';
-import { compareTravelDates } from '../src/lib/travel-time.js';
+import { bases as actualBases } from '../../src/data/travel.js';
+import { buildJourneyStops } from '../../src/lib/travel-journey.js';
+import { compareTravelDates } from '../../src/lib/travel-time.js';
 
 const intervalStops = buildJourneyStops([
 	{

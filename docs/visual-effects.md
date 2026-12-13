@@ -31,5 +31,5 @@ Visual effects are decorative: they must never make content harder to read or be
 2. Register the component in `components/effects/registry.ts`.
 3. Implement a pointer-inert, `aria-hidden` component under `components/effects/`.
 4. Define mobile, dark-theme, and reduced-motion behavior.
-5. Add runtime assertions to `scripts/verify-visual-effects.mjs`.
+5. Add runtime assertions to `scripts/verify/verify-visual-effects.mjs`.
 6. Run the complete validation suite.
