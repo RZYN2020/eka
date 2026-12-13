@@ -3,13 +3,13 @@ import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
-import { createFeishuClient } from './api.mjs';
-import { localSlug } from './lib.mjs';
-import { loadLocalEnv, resolveSource } from './source.mjs';
+import { createFeishuClient } from '../feishu/api.mjs';
+import { localSlug } from '../feishu/lib.mjs';
+import { loadLocalEnv, resolveSource } from '../feishu/source.mjs';
 
 /**
- * One-off migration helper: import existing repository articles into the Feishu
- * wiki.
+ * Archived one-off migration helper: import existing repository articles into
+ * the Feishu wiki. Kept for the record; the wiki is the source of truth now.
  *
  * Markdown import is unreliable for images (Feishu silently drops some external
  * URLs), so the body is imported with placeholder paragraphs and each image is

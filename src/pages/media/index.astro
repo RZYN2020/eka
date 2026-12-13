@@ -1,50 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
-import shelfDataJson from '../../data/neodb/shelf.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { writingSlug } from '../../lib/content';
-import { resolveNeoDBUrl } from '../../lib/neodb.js';
+import { categoryLabels, resolveNeoDBUrl, shelfData } from '../../lib/neodb-shelf';
 import '../../styles/neodb.css';
-
-interface ShelfMark {
-	createdTime: string;
-	comment: string;
-	ratingGrade: number | null;
-	item: {
-		uuid: string;
-		url: string;
-		category: string;
-		title: string;
-		cover: string;
-	};
-}
-
-interface ShelfData {
-	syncedAt: string | null;
-	source: string;
-	shelves: Record<'progress' | 'complete' | 'wishlist' | 'dropped', ShelfMark[]>;
-	reviews?: Array<{
-		url: string;
-		title: string;
-		createdTime: string;
-		itemUuid: string;
-	}>;
-}
-
-const shelfData = shelfDataJson as ShelfData;
 
 const statusLabels = {
 	progress: '进行中',
 	complete: '已完成',
 	wishlist: '想看',
 } as const;
-
-const categoryLabels: Record<string, string> = {
-	book: '书籍',
-	movie: '电影',
-	tv: '剧集',
-	performance: '演出',
-};
 
 const statuses = Object.keys(statusLabels) as Array<keyof typeof statusLabels>;
 const allowedCategories = ['book', 'movie', 'tv', 'performance'];
@@ -72,7 +37,7 @@ for (const entry of (await getCollection('writing')).filter((entry) => !entry.da
 		reviewLinks.set(neodbId, links);
 	}
 }
-const neodbReviews = new Map<string, NonNullable<ShelfData['reviews']>>();
+const neodbReviews = new Map<string, NonNullable<typeof shelfData.reviews>>();
 for (const review of shelfData.reviews ?? []) {
 	const reviews = neodbReviews.get(review.itemUuid) ?? [];
 	reviews.push(review);

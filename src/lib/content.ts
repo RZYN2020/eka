@@ -37,7 +37,7 @@ export function writingDescription(entry: WritingEntry, maxLength = 160) {
 }
 
 export function writingSlug(id: string) {
-	return id.replace(/\/index$/, '').replace(/^algorithm\//, '');
+	return id.replace(/\/index$/, '');
 }
 
 export const tagSlug = taxonomySlug;

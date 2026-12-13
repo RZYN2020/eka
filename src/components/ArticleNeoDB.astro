@@ -1,44 +1,15 @@
 ---
-import shelfDataJson from '../data/neodb/shelf.json';
-import { resolveNeoDBUrl } from '../lib/neodb.js';
-
-interface ShelfMark {
-	ratingGrade: number | null;
-	item: {
-		uuid: string;
-		url: string;
-		category: string;
-		title: string;
-		cover: string;
-	};
-}
+import { categoryLabels, resolveNeoDBUrl, shelfData, shelfMarksByIds } from '../lib/neodb-shelf';
 
 interface Props {
 	ids: string[];
 }
 
 const { ids } = Astro.props;
-const shelf = shelfDataJson as {
-	source: string;
-	shelves: Record<string, ShelfMark[]>;
-};
-const marks = new Map(
-	Object.values(shelf.shelves)
-		.flat()
-		.map((mark) => [mark.item.uuid, mark]),
-);
-const items = ids.map((id) => marks.get(id)).filter((mark): mark is ShelfMark => Boolean(mark));
-const missing = ids.filter((id) => !marks.has(id));
+const { marks: items, missing } = shelfMarksByIds(ids);
 if (missing.length) {
 	console.warn(`[neodb] neodbIds 指向了不在公开书架里的条目，已跳过：${missing.join(', ')}`);
 }
-
-const categoryLabels: Record<string, string> = {
-	book: '书籍',
-	movie: '电影',
-	tv: '剧集',
-	performance: '演出',
-};
 ---
 
 {
@@ -50,7 +21,7 @@ const categoryLabels: Record<string, string> = {
 					<li>
 						<a
 							class="article-neodb__item"
-							href={resolveNeoDBUrl(mark.item.url, shelf.source)}
+							href={resolveNeoDBUrl(mark.item.url, shelfData.source)}
 							target="_blank"
 							rel="noreferrer"
 						>

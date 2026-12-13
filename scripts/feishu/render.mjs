@@ -3,6 +3,7 @@ import path from 'node:path';
 import { existsSync } from 'node:fs';
 import {
 	asArray,
+	findMisplacedMetadata,
 	formatShanghaiDate,
 	imageExtension,
 	imageTokens,
@@ -36,6 +37,13 @@ export function parseArticle({ markdown, node, ancestors, syncConfig = {} }) {
 	const heading = body.match(/^#\s+(.+?)[ \t]*(?:\r?\n|$)/);
 	if (heading && heading[1] === nodeTitle) body = body.slice(heading[0].length).replace(/^\s*\n/, '');
 	const parsed = takeMetadataBlock(body);
+	const misplaced = findMisplacedMetadata(parsed.body);
+	if (misplaced) {
+		throw new Error(
+			`文档「${nodeTitle || '未命名'}」正文里出现了疑似元数据块（${misplaced.join('、')}）。` +
+				'元数据必须放在文档最前面，且代码块语言选 yaml；如果只是代码示例，请换一个键名或改成普通代码块。',
+		);
+	}
 	const metadata = parsed.metadata;
 	body = unwrapHtmlBlocks(parsed.body);
 	const title =

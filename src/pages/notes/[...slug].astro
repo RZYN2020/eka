@@ -1,8 +1,10 @@
 ---
+import { notesRedirects } from '../../config/redirects';
+
 export function getStaticPaths() {
-	return ['algorithm', 'algorithm/leetcode-ali', 'algorithm/leetcode-feb-2025'].map((slug) => ({
+	return Object.entries(notesRedirects).map(([slug, destination]) => ({
 		params: { slug },
-		props: { destination: '/categories/tech/algorithm/' },
+		props: { destination },
 	}));
 }
 

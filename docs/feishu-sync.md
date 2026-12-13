@@ -72,6 +72,11 @@ repository. Notes:
 
 ### Metadata block
 
+The block must be the **first** content of the document (after the title) and its
+code block language must be `yaml`; a yaml code block that looks like metadata but
+appears later in the body is rejected by the sync instead of being published as
+text.
+
 Metadata is an ordinary `yaml` code block at the very top of the page. Feishu
 never reformats code blocks, so it survives export verbatim and is stripped from
 the article body:
@@ -187,17 +192,25 @@ that is modified in the working tree. Committed changes are treated as part of t
 repository and will be replaced by the next mirror run, so do not hand-edit a
 mirrored article and expect it to survive.
 
+## Automation
+
+`.github/workflows/feishu-sync.yml` runs daily and on demand. Each run does:
+sync → `pnpm format:check` → `pnpm build` → `pnpm verify:fast` →
+`pnpm verify:runtime` → commit. The browser pass is part of the workflow because
+bot commits do not trigger CI, so this is the only place runtime checks run on
+synced content.
+
 ## Migrating existing articles into Feishu
 
-`scripts/feishu/import-articles.mjs` imports repository articles into the wiki.
+`scripts/archive/import-articles.mjs` (archived, one-off) imported the repository articles into the wiki.
 It keeps `FEISHU_SYNC_MODE=import` semantics (nothing is deleted) and records the
 documents it created in `.feishu-import.json` (gitignored) so a re-run is
 idempotent.
 
 ```sh
-node scripts/feishu/import-articles.mjs --dry-run       # plan only
-node scripts/feishu/import-articles.mjs --only mysql-notes
-node scripts/feishu/import-articles.mjs                 # everything left
+node scripts/archive/import-articles.mjs --dry-run       # plan only
+node scripts/archive/import-articles.mjs --only mysql-notes
+node scripts/archive/import-articles.mjs                 # everything left
 ```
 
 Two details matter:

@@ -173,6 +173,43 @@ export function stripTitleLine(markdown) {
  * Metadata lives in a yaml code block at the top of the Feishu document. It is
  * the only block type Feishu never rewrites, so it survives export verbatim.
  */
+const METADATA_KEYS = new Set([
+	'title',
+	'description',
+	'slug',
+	'urlname',
+	'category',
+	'subcategories',
+	'tags',
+	'draft',
+	'toc',
+	'imageCaptions',
+	'order',
+	'neodbIds',
+	'effects',
+	'publishedAt',
+	'updatedAt',
+]);
+
+const FENCED_YAML_PATTERN = /^(`{3,})(?:yaml|yml)[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gim;
+
+/**
+ * Metadata must be the first block of a document. A yaml code block that shows
+ * up later is almost always a metadata block the author placed wrong (or whose
+ * language was not yaml), and silently publishing it as body text hides the bug.
+ */
+export function findMisplacedMetadata(markdown) {
+	for (const match of String(markdown ?? '').matchAll(FENCED_YAML_PATTERN)) {
+		const keys = match[2]
+			.split('\n')
+			.map((line) => line.match(/^([A-Za-z][\w-]*)\s*:/)?.[1])
+			.filter(Boolean);
+		const known = keys.filter((key) => METADATA_KEYS.has(key));
+		if (known.length >= 2) return known;
+	}
+	return null;
+}
+
 export function takeMetadataBlock(markdown) {
 	const match = String(markdown ?? '').match(METADATA_BLOCK_PATTERN);
 	if (!match) return { metadata: {}, body: String(markdown ?? '') };
@@ -286,6 +323,5 @@ export function localSlug(relativePath) {
 	return String(relativePath)
 		.replace(/\\/g, '/')
 		.replace(/\.mdx?$/, '')
-		.replace(/\/index$/, '')
-		.replace(/^algorithm\//, '');
+		.replace(/\/index$/, '');
 }

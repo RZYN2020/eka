@@ -129,6 +129,21 @@ expect(
 	'parseArticle 的 publishedAt 不是 +08:00 ISO。',
 );
 
+const misplacedMetadata =
+	'<title>元数据放错位置</title>\n\n正文。\n\n```yaml\nslug: misplaced\ncategory: Tech\n```\n';
+let misplacedRejected = false;
+try {
+	parseArticle({
+		markdown: misplacedMetadata,
+		node: { ...node, title: '元数据放错位置' },
+		ancestors: ['Tech'],
+		syncConfig,
+	});
+} catch {
+	misplacedRejected = true;
+}
+expect(misplacedRejected, '正文里的元数据块应当报错，而不是当正文发布。');
+
 const blankArticle = parseArticle({
 	markdown: '<title>空页面</title>\n\n',
 	node: { ...node, title: '空页面' },
@@ -188,10 +203,6 @@ expect(rendered.data.category === 'Life', 'gray-matter 往返后 front matter �
 
 // --- local slug parity with src/lib/content.ts --------------------------------
 expect(localSlug('mysql-notes/index.md') === 'mysql-notes', 'localSlug 未剥离 /index。');
-expect(
-	localSlug('algorithm/leetcode-hot100-12.md') === 'leetcode-hot100-12',
-	'localSlug 未剥离 algorithm/ 前缀。',
-);
 expect(localSlug('bailu/index.md') === 'bailu', 'localSlug 对普通目录式文章处理错误。');
 
 // --- source resolution -------------------------------------------------------

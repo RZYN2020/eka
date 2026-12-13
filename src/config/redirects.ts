@@ -7,3 +7,10 @@ export const writingRedirects = {
 	'leetcode-ali': '/categories/tech/algorithm/',
 	'leetcode-feb-2025': '/categories/tech/algorithm/',
 } as const;
+
+/** Legacy /notes/* shortcuts from the old algorithm section. */
+export const notesRedirects = {
+	algorithm: '/categories/tech/algorithm/',
+	'algorithm/leetcode-ali': '/categories/tech/algorithm/',
+	'algorithm/leetcode-feb-2025': '/categories/tech/algorithm/',
+} as const;
